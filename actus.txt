@@ -18,12 +18,13 @@ ACTUS_ECHECS = `
 
   Ne mettez jamais de point-virgule dans le titre ou dans le texte.
   Ne recopiez pas les articles ni les photos des autres sites.
-  Les lignes qui commencent par # sont ignorées. Deux cartes au maximum (les deux plus récentes).
+  Les lignes qui commencent par # sont ignorées. Trois cartes au maximum (les trois plus récentes).
   Après modification : enregistrez (Ctrl + S), puis rechargez la page.
   Ne touchez pas à la première ni à la dernière ligne du fichier.
 
 =====================================================================
 
+21/11/2026 ; 20/12/2026 ; Alireza Firouzja remporte le Total Chess Pilot 2026 ; À Budapest, le Français Alireza Firouzja s'impose en finale face à Anish Giri, au terme d'un Armageddon remporté avec les Noirs. Il avait éliminé Fabiano Caruana en demi-finale et repart avec 80 000 dollars. ; https://www.capakaspa.info/2026/11/21/alireza-firouzja-remporte-le-total-chess-pilot-2026/ ; CapaKaspa
 15/11/2026 ; 12/12/2026 ; Championnat du monde : Gukesh face à Sindarov à Genève ; Le tenant du titre, l'Indien Gukesh Dommaraju, défend sa couronne contre l'Ouzbek Javokhir Sindarov, vainqueur du tournoi des Candidats. Match en 14 parties classiques au maximum, du 24 novembre au 11 décembre, avec départage le 12 en cas d'égalité. ; https://www.fide.com/salesforce-fide-world-championship-match-2026-schedule-format-and-prize-fund-confirmed/ ; FIDE
 12/11/2026 ; 30/11/2026 ; Han Nam Pham, champion d'Europe des moins de 10 ans ; À 9 ans, Han Nam Pham, du club parisien Palamède Échecs, remporte le titre européen des moins de 10 ans avec 9 victoires en 9 parties, titre assuré dès l'avant-dernière ronde. Le championnat d'Europe de la jeunesse vient de s'achever en Crète. ; https://www.palamede-echecs.fr/post/han-nam-champion-d-europe-avec-9-9-ella-dans-le-top-15-europ%C3%A9en ; Palamède Échecs
 
