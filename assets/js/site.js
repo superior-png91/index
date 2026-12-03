@@ -19,6 +19,7 @@ var MENU = [
     ["c5", "Cours du samedi", "14 h – 15 h, tous niveaux",         "Coursdusamedi.html"],
     ["e5", "Apprendre",     "Les bases et les ouvertures",          "Lesfousdetrechy.html#apprendre"],
     ["f6", "Applications",  "Dix outils pour s'entraîner",          "Lesfousdetrechy.html#applications"],
+    ["f7", "Goodies",       "Plaquette et grille de notation",      "Goodies.html"],
     ["e4", "Le local & le matériel", "Nos deux salles, échiquiers, pendule", "Materiel.html"]
   ]],
   ["Infos pratiques", [
