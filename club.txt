@@ -1,0 +1,44 @@
+CLUB_ACTUS = `
+
+=====================================================================
+  DANS L'ACTUALITÉ DU CLUB  (page d'accueil, au-dessus des
+  actualités des échecs)
+  Résultats internes, vie du club, annonces, inscriptions...
+=====================================================================
+
+  UNE LIGNE PAR ACTUALITÉ, six champs séparés par un point-virgule :
+
+  du ; au ; étiquette ; titre ; texte ; lien
+
+  - du / au   : première et dernière date d'affichage, jour/mois/année
+                (la carte disparaît seule le lendemain de la date « au »)
+  - étiquette : un ou deux mots, par exemple Résultats, Vie du club,
+                Inscriptions, Annonce
+  - titre     : court
+  - texte     : une ou deux phrases
+  - lien      : facultatif. Une page du site (par exemple Tarifs.html),
+                une affiche du site (assets/img/....jpg, le lien devient
+                « Voir l'affiche ») ou une adresse complète (https://...). Laissez vide
+                s'il n'y a pas de lien (le dernier « ; » reste).
+
+  Trois cartes au maximum, en post-it, dans l'ordre des lignes :
+  la 1re ligne valable en jaune, la 2e en vert, la 3e en violet.
+  Les informations de calendrier (séances, fermetures, cours) sont
+  déjà dans agenda.txt et cours.txt : ne les répétez pas ici.
+  Ne mettez jamais de point-virgule dans le titre ou dans le texte.
+  Les lignes qui commencent par # sont ignorées.
+  Après modification : enregistrez (Ctrl + S), puis rechargez la page.
+  Ne touchez pas à la première ni à la dernière ligne du fichier.
+
+  Exemples (enlevez le # au début de la ligne pour l'activer) :
+# 01/12/2026 ; 31/12/2026 ; Vie du club ; Titre de l'annonce ; Une ou deux phrases. ; Tarifs.html
+# 01/12/2026 ; 15/12/2026 ; Résultats ; Titre du résultat ; Une ou deux phrases. ;
+# 01/12/2026 ; 20/12/2026 ; Annonce ; Titre ; Une ou deux phrases. ; https://www.exemple.fr/page
+
+=====================================================================
+
+02/12/2026 ; 31/12/2026 ; Livres d'échecs ; Livres d'échecs d'occasion à 10 € ; Fabrice, membre du club, vend une partie de sa collection de livres d'échecs sur Vinted, à 10 € l'unité. Intéressé ? Le secrétaire du club vous met en relation. ;
+03/12/2026 ; 12/12/2026 ; Tournoi de Noël ; La date approche ! ; Tournoi amical le samedi 12 décembre, de 14 h à 18 h : 7 à 8 rondes de 5 à 10 minutes KO. Inscrivez-vous auprès du secrétaire. ; assets/img/affiche-tournoi-noel-2026.jpg
+03/12/2026 ; 31/10/2027 ; Sortie culturelle ; « Fous d'échecs ! » au musée de Rouen ; Du 17 avril au 31 octobre 2027, le musée des Beaux-Arts de Rouen retrace l'histoire du roi des jeux, avec les célèbres pièces de Lewis prêtées par le British Museum. ; https://www.culture.gouv.fr/presse/dossiers-de-presse/presentation-des-expositions-autour-des-tresors-du-british-museum
+
+`
