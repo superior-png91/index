@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Goodies du club · Les Fous d&#x27;Étréchy</title>
-<meta name="description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier » à feuilleter et la grille de notation du club à imprimer.">
+<meta name="description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club et la pendule d&#x27;échecs pour téléphone.">
 <link rel="canonical" href="https://lesfousdetrechy.fr/Goodies.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Les Fous d'Étréchy">
 <meta property="og:title" content="Goodies du club · Les Fous d&#x27;Étréchy">
-<meta property="og:description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier » à feuilleter et la grille de notation du club à imprimer.">
+<meta property="og:description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club et la pendule d&#x27;échecs pour téléphone.">
 <meta property="og:url" content="https://lesfousdetrechy.fr/Goodies.html">
 <meta property="og:image" content="https://lesfousdetrechy.fr/assets/img/partage-club.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,34 +23,68 @@
 <link rel="stylesheet" href="assets/css/site.css?v=4">
 <link rel="stylesheet" href="assets/css/entete.css?v=2">
 <style>
-/* ---------- GOODIES : deux fiches ivoire et bordeaux ---------- */
-:root{--ivoire-g:#F4EDE0;--bordeaux:#6E2A33;--bordeaux-2:#8B3A44}
-.g-hero{padding-block:clamp(56px,8vw,110px) clamp(20px,3vw,36px);background:radial-gradient(ellipse 70% 90% at 15% 0%,#2e1d13 0%,var(--noyer) 70%)}
+/* ---------- GOODIES : en-tête sombre, vague dorée, fond érable, fiches ivoire encadrées d'ébène ---------- */
+:root{--ivoire-g:#F5EFE0;--ivoire-g2:#FBF6E9;--bordeaux:#722F37;--bordeaux-2:#4F1F25;--ligne-g:#D8CDB8}
+.g-hero{position:relative;overflow:hidden;padding-block:clamp(56px,8vw,110px) clamp(20px,3vw,36px);background:radial-gradient(ellipse 70% 90% at 15% 0%,#2e1d13 0%,var(--noyer) 70%)}
+.g-hero .board{position:absolute;right:-60px;top:-30px;width:460px;height:460px;opacity:.10;pointer-events:none;
+  background-image:linear-gradient(45deg,var(--or) 25%,transparent 25%),linear-gradient(-45deg,var(--or) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--or) 75%),linear-gradient(-45deg,transparent 75%,var(--or) 75%);
+  background-size:64px 64px;background-position:0 0,0 32px,32px -32px,-32px 0;
+  -webkit-mask-image:radial-gradient(circle at 70% 30%,#000 25%,transparent 68%);mask-image:radial-gradient(circle at 70% 30%,#000 25%,transparent 68%)}
 .g-hero h1{margin-top:22px;font-size:clamp(2.6rem,6.4vw,5.4rem);letter-spacing:-.02em}
 .g-hero h1 em{color:var(--or-pale)}
 .g-hero .lead{margin-top:22px;max-width:60ch;color:var(--sepia)}
-/* fond érable et fiches encadrées d'ébène, comme le calendrier de l'agenda du club */
-.g-list{padding-bottom:var(--section);padding-top:calc(clamp(40px,5vw,72px) + clamp(36px,6vw,90px))!important;background:var(--erable);color:var(--ink-on-light,#1A110C)}
-.goodies{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}
-.good{display:flex;flex-direction:column;overflow:hidden;background:var(--ivoire-g);color:#241812;border:8px solid var(--ebene);box-shadow:0 0 0 1px var(--palissandre),0 30px 50px -30px rgba(40,20,8,.6)}
-.good .bar{max-width:none;margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:var(--ebene);color:var(--erable);font-family:"Bodoni Moda",Georgia,serif;font-size:1.25rem}
-.good .bar b{font-weight:400}
+.g-hero nav.g-som{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.g-hero nav.g-som a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;color:var(--ivoire);text-decoration:none;font-size:.9rem}
+.g-hero nav.g-som a:hover,.g-hero nav.g-som a:focus-visible{border-color:var(--or);color:var(--or-pale)}
+.g-hero nav.g-som b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--or);color:var(--ebene);font-family:"Bodoni Moda",serif;font-style:italic;font-size:.85rem}
+
+.g-list{background:var(--erable);color:var(--ink-on-light,#1A110C);padding-bottom:var(--section);padding-top:calc(clamp(40px,5vw,72px) + clamp(36px,6vw,90px))!important}
+.goodies{display:grid;gap:clamp(30px,4vw,52px)}
+/* fiche : cadre ébène + bandeau de titre (comme le calendrier de l'agenda), intérieur ivoire avec équerres bordeaux */
+.good{scroll-margin-top:90px;border:8px solid var(--ebene);background:var(--ivoire-g2);box-shadow:0 0 0 1px var(--palissandre),0 30px 50px -30px rgba(40,20,8,.6)}
+.good .bar{max-width:none;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:12px 20px;background:var(--ebene);color:var(--erable);font-family:"Bodoni Moda",Georgia,serif;font-size:1.2rem}
 .good .bar span{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or-pale)}
-.good figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#E8DDCB;border-bottom:1px solid rgba(110,42,51,.25)}
-.good figure img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s ease}
-.good:hover figure img{transform:scale(1.03)}
-.good .in{display:flex;flex-direction:column;gap:10px;padding:clamp(20px,2.4vw,30px)}
-.good .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bordeaux)}
-.good h2{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15;color:#1c1410}
+.good .corps{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,52px);align-items:center;padding:clamp(26px,3.4vw,46px)}
+.good .corps::before,.good .corps::after{content:"";position:absolute;width:28px;height:28px;border:1.5px solid var(--bordeaux);opacity:.5;pointer-events:none}
+.good .corps::before{top:12px;left:12px;border-right:0;border-bottom:0}
+.good .corps::after{bottom:12px;right:12px;border-left:0;border-top:0}
+.good.alt .corps{grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr)}
+.good .num{font-family:"Bodoni Moda",serif;font-style:italic;color:#8C6F4D;font-size:.95rem}
+.good .k{display:inline-flex;align-items:center;gap:12px;margin-top:6px;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bordeaux)}
+.good .k::before{content:"";width:28px;height:1px;background:var(--bordeaux)}
+.good h2{margin:10px 0 14px;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.1;color:#1c1410}
 .good h2 em{color:var(--bordeaux)}
-.good p{color:#3E2D22;max-width:52ch}
-.good .meta{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:#7A6656}
-.good .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.good .acts a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:.92rem;text-decoration:none;border:1.5px solid var(--bordeaux);color:var(--bordeaux);transition:background .2s,color .2s}
-.good .acts a.plein{background:var(--bordeaux);color:var(--ivoire-g)}
+.good .corps p{color:#3E2D22;max-width:60ch}
+.good p + p{margin-top:12px}
+.good .facts{display:flex;flex-wrap:wrap;gap:12px 30px;margin:22px 0 24px;padding-top:18px;border-top:1px solid var(--ligne-g)}
+.good .facts div{display:flex;flex-direction:column}
+.good .facts small{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#7A6656}
+.good .facts b{font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;color:#1c1410}
+.good .acts{display:flex;flex-wrap:wrap;gap:10px}
+.good .acts a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:.92rem;text-decoration:none;border:1.5px solid var(--bordeaux);color:var(--bordeaux);transition:background .2s,color .2s,border-color .2s}
+.good .acts a.plein{background:var(--bordeaux);color:var(--ivoire-g2)}
 .good .acts a:hover,.good .acts a:focus-visible{background:var(--bordeaux-2);border-color:var(--bordeaux-2);color:#fff}
-@media (max-width:760px){.goodies{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.good figure img{transition:none}}
+.good .hint{margin-top:14px;font-size:.86rem;color:#7A6656}
+/* visuels : couverture dessinée, feuille A4 posée de travers, téléphone */
+.cover{display:block;aspect-ratio:16/9;position:relative;overflow:hidden;text-decoration:none;color:inherit;container-type:inline-size;background:linear-gradient(135deg,var(--ivoire-g) 0%,#EDE4D0 100%);box-shadow:0 1px 2px rgba(42,37,32,.12),0 18px 40px -18px rgba(79,31,37,.45);transition:transform .3s ease,box-shadow .3s ease}
+.cover:hover,.cover:focus-visible{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 1px 2px rgba(42,37,32,.12),0 26px 50px -18px rgba(79,31,37,.55)}
+.cover .grid{position:absolute;inset:0 0 0 auto;width:45%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:2px;padding:2px;background:var(--bordeaux-2)}
+.cover .grid span{display:grid;place-items:center;background:#2A2520;font-family:"Bodoni Moda",serif;font-style:italic;font-weight:700;color:#8C6F4D;font-size:4.2cqw}
+.cover .txt{position:absolute;left:6.5%;top:50%;transform:translateY(-50%);width:50%}
+.cover .txt small{display:block;margin-bottom:2.4cqw;font-family:var(--mono);font-size:1.2cqw;letter-spacing:.2em;text-transform:uppercase;color:var(--bordeaux)}
+.cover .txt strong{display:block;font-family:"Bodoni Moda",serif;font-weight:700;font-size:6.2cqw;line-height:1;color:#1A1A1A}
+.cover .txt strong em{color:var(--bordeaux)}
+.cover .txt i{display:block;margin-top:2.4cqw;font-family:"Bodoni Moda",serif;font-size:1.9cqw;line-height:1.35;color:#2A2520}
+.cover .tag{position:absolute;left:6.5%;bottom:6%;font-family:var(--mono);font-size:1.15cqw;letter-spacing:.16em;text-transform:uppercase;color:#6B6157}
+.sheet{display:block;justify-self:center;width:min(100%,330px);background:#fff;box-shadow:0 1px 2px rgba(42,37,32,.12),0 18px 40px -18px rgba(79,31,37,.45);transform:rotate(-1.5deg);transition:transform .3s ease,box-shadow .3s ease}
+.sheet:hover,.sheet:focus-visible{transform:rotate(0) translateY(-4px)}
+.sheet img{display:block;width:100%;height:auto}
+.phone{display:block;justify-self:center;width:min(100%,250px);padding:10px;border-radius:34px;background:linear-gradient(160deg,#2A2520,#120D0B);box-shadow:inset 0 0 0 1px rgba(184,149,106,.45),0 18px 40px -18px rgba(79,31,37,.6);transform:rotate(1.5deg);transition:transform .3s ease}
+.phone:hover,.phone:focus-visible{transform:rotate(0) translateY(-4px)}
+.phone img{display:block;width:100%;height:auto;border-radius:24px}
+.cover:focus-visible,.sheet:focus-visible,.phone:focus-visible{outline:2px solid var(--bordeaux);outline-offset:4px}
+@media (max-width:860px){.good .corps,.good.alt .corps{grid-template-columns:1fr;gap:26px}.sheet{width:min(100%,280px)}.phone{width:min(100%,220px)}.good .acts a{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){.cover,.sheet,.phone{transition:none}.cover:hover,.sheet:hover,.phone:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -59,49 +93,96 @@
 
 <main>
   <section class="g-hero">
+    <div class="board" aria-hidden="true"></div>
     <div class="wrap">
       <p class="eyebrow"><span class="sq">f7</span>Les Fous d'Étréchy · Goodies</p>
       <h1>Les goodies <em>du club</em></h1>
-      <p class="lead">Deux documents réalisés par le club, libres d'accès : une plaquette à feuilleter sur l'histoire des grands joueurs, et notre grille de notation à imprimer pour vos parties.</p>
+      <p class="lead">Plaquette, feuille de partie et pendule : de petits objets des Fous d'Étréchy, à feuilleter, à imprimer et à partager avec celles et ceux qui ont envie de pousser leur premier pion.</p>
+      <nav class="g-som" aria-label="Les goodies de la page">
+        <a href="#les-64-legendes"><b>1</b>La plaquette</a>
+        <a href="#grille-de-notation"><b>2</b>La grille de notation</a>
+        <a href="#pendule"><b>3</b>La pendule</a>
+      </nav>
     </div>
   </section>
 
-  <section class="g-list has-wave">
+  <section class="g-list has-wave" aria-label="Les goodies">
     <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
       <path class="wave-fill" d="M0 0H1440V70C1340 88 1230 60 1100 36C970 12 860 30 720 62C580 94 450 100 320 76C200 54 90 30 0 38Z"/>
       <path class="wave-line" d="M0 38C90 30 200 54 320 76C450 100 580 94 720 62C860 30 970 12 1100 36C1230 60 1340 88 1440 70"/>
     </svg>
-    <div class="wrap">
-      <ul class="goodies">
-        <li class="good">
-          <p class="bar"><b>La plaquette</b><span>À feuilleter</span></p>
-          <figure><img src="assets/img/goodies-plaquette.webp" width="640" height="658" alt="Couverture de la plaquette « Les 64 Légendes de l'Échiquier »" loading="lazy" decoding="async"></figure>
-          <div class="in">
-            <p class="k">Plaquette · Forum des Associations 2026</p>
-            <h2>Les 64 <em>Légendes</em> de l'Échiquier</h2>
-            <p>De Ruy López à Gukesh, quatre siècles d'histoire des échecs : soixante-quatre joueuses et joueurs, leurs anecdotes, leurs citations et leur palmarès.</p>
-            <p class="meta">142 diapositives · à lire en ligne, de préférence sur ordinateur ou tablette</p>
+    <div class="wrap goodies">
+
+      <article class="good" id="les-64-legendes">
+        <p class="bar">La plaquette<span>À feuilleter</span></p>
+        <div class="corps">
+          <a class="cover" href="Plaquette64legendes.html" target="_blank" rel="noopener" aria-label="Ouvrir la plaquette Les 64 Légendes de l'Échiquier">
+            <div class="txt">
+              <small>Forum des Associations · 2026</small>
+              <strong>Les <em>64 Légendes</em><br>de l'Échiquier</strong>
+              <i>De Ruy López à l'ère de l'intelligence artificielle.</i>
+            </div>
+            <div class="grid" aria-hidden="true"><span>FP</span><span>LB</span><span>PM</span><span>WS</span><span>EL</span><span>JC</span><span>AA</span><span>MB</span><span>MT</span><span>BF</span><span>GK</span><span>MC</span></div>
+            <span class="tag">Les Fous d'Étréchy</span>
+          </a>
+          <div>
+            <p class="num">Goodies n° 1</p>
+            <p class="k">La plaquette du Forum</p>
+            <h2>Les <em>64 Légendes</em> de l'Échiquier</h2>
+            <p>Quatre siècles d'histoire des échecs en soixante-quatre portraits, de Ruy López à Gukesh : parcours, citations, anecdotes et styles de jeu, avec une frise des règnes et un encart sur l'arrivée de l'intelligence artificielle.</p>
+            <p>Réalisée pour le Forum des Associations 2026, elle se feuillette à l'écran, se projette en séance et s'imprime au format paysage.</p>
+            <div class="facts"><div><small>Période</small><b>≈1560 — 2026</b></div><div><small>Champions</small><b>64 légendes</b></div><div><small>Format</small><b>142 diapositives</b></div></div>
             <div class="acts"><a class="plein" href="Plaquette64legendes.html" target="_blank" rel="noopener">Feuilleter la plaquette →</a></div>
+            <p class="hint">À lire de préférence sur ordinateur ou tablette. Pour l'imprimer, ouvrez-la puis utilisez « Imprimer » (Ctrl + P, ou ⌘ + P sur Mac).</p>
           </div>
-        </li>
-        <li class="good">
-          <p class="bar"><b>La grille</b><span>À imprimer</span></p>
-          <figure><img src="assets/img/goodies-grille.webp" width="637" height="900" alt="Grille de notation du club, 80 coups, avec le logo des Fous d'Étréchy" loading="lazy" decoding="async"></figure>
-          <div class="in">
-            <p class="k">À imprimer · format A4</p>
-            <h2>La grille de <em>notation</em></h2>
-            <p>La feuille de partie officielle du club : 80 coups, joueurs, Elo, ronde et résultat. Idéale pour noter vos parties du samedi et les rejouer ensuite.</p>
-            <p class="meta">PDF · 1 page · 1,9 Mo</p>
-            <div class="acts"><a class="plein" href="assets/docs/grille-de-notation-80-coups.pdf" target="_blank" rel="noopener">Ouvrir la grille →</a><a href="assets/docs/grille-de-notation-80-coups.pdf" download="Grille-de-notation-Les-Fous-d-Etrechy.pdf">Télécharger</a></div>
+        </div>
+      </article>
+
+      <article class="good alt" id="grille-de-notation">
+        <p class="bar">La grille<span>À imprimer</span></p>
+        <div class="corps">
+          <a class="sheet" href="assets/docs/grille-de-notation-80-coups.pdf" target="_blank" rel="noopener" aria-label="Ouvrir la grille de notation (PDF)">
+            <img src="assets/img/goodies-grille.webp" width="637" height="900" loading="lazy" decoding="async" alt="Aperçu de la grille de notation des Fous d'Étréchy : en-tête de partie et trois colonnes de coups numérotés de 1 à 80.">
+          </a>
+          <div>
+            <p class="num">Goodies n° 2</p>
+            <p class="k">À imprimer</p>
+            <h2>La grille de <em>notation</em> du club</h2>
+            <p>La feuille officielle des Fous d'Étréchy pour noter vos parties, aux couleurs du club. Elle tient sur une page A4 et compte 80 coups répartis en trois colonnes, assez pour les longues finales.</p>
+            <p>En haut, la compétition, le lieu, la date, la ronde, la table, puis le nom, l'Elo et le club de chaque joueur.</p>
+            <div class="facts"><div><small>Format</small><b>A4 portrait</b></div><div><small>Coups</small><b>80</b></div><div><small>Fichier</small><b>PDF · 1,9 Mo</b></div></div>
+            <div class="acts"><a class="plein" href="assets/docs/grille-de-notation-80-coups.pdf" target="_blank" rel="noopener">Ouvrir le PDF →</a><a href="assets/docs/grille-de-notation-80-coups.pdf" download="Grille-de-notation-Les-Fous-d-Etrechy.pdf">Télécharger</a></div>
+            <p class="hint">Imprimez-la en taille réelle (100 %), une partie par feuille.</p>
           </div>
-        </li>
-      </ul>
+        </div>
+      </article>
+
+      <article class="good alt" id="pendule">
+        <p class="bar">La pendule<span>Application</span></p>
+        <div class="corps">
+          <a class="phone" href="goodies/pendule/" aria-label="Ouvrir la pendule d'échecs">
+            <img src="goodies/pendule/apercu.jpg" width="540" height="1098" loading="lazy" decoding="async" alt="La pendule des Fous d'Étréchy sur un téléphone : deux rangées de tubes Nixie ambrés face à face, avec les commandes au centre.">
+          </a>
+          <div>
+            <p class="num">Goodies n° 3</p>
+            <p class="k">Application pour téléphone</p>
+            <h2>La <em>pendule</em> du club</h2>
+            <p>Une pendule d'échecs à la lueur des tubes Nixie. On pose le téléphone entre les deux joueurs : chacun touche sa moitié de l'écran après son coup, et celle d'en face est retournée pour se lire à l'endroit.</p>
+            <p>Cadence Fischer réglable, quinze cadences prêtes de 1 + 0 à 90 + 30, handicap, pause, bip à 10 secondes, son et vibration. L'éclairage des tubes se règle : ambre, rouge, rose, violet, bleu, vert ou arc-en-ciel.</p>
+            <div class="facts"><div><small>Cadence</small><b>Fischer</b></div><div><small>Joueurs</small><b>2 sur 1 téléphone</b></div><div><small>Installation</small><b>Sans store</b></div></div>
+            <div class="acts"><a class="plein" href="goodies/pendule/">Lancer la pendule →</a></div>
+            <p class="hint">Pour l'installer, ouvrez-la sur votre téléphone puis choisissez « Sur l'écran d'accueil » (iPhone, menu Partager) ou « Installer l'application » (Android, menu ⋮). Elle fonctionne ensuite sans connexion.</p>
+          </div>
+        </div>
+      </article>
+
+
     </div>
   </section>
 </main>
 
 <footer data-site="foot"></footer>
 <script src="agenda.txt"></script>
-<script src="assets/js/site.js?v=15"></script>
+<script src="assets/js/site.js?v=16"></script>
 </body>
 </html>
