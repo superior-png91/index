@@ -38,7 +38,7 @@
 .g-hero nav.g-som a:hover,.g-hero nav.g-som a:focus-visible{border-color:var(--or);color:var(--or-pale)}
 .g-hero nav.g-som b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--or);color:var(--ebene);font-family:"Bodoni Moda",serif;font-style:italic;font-size:.85rem}
 
-.g-list{background:var(--erable);color:var(--ink-on-light,#1A110C);padding-bottom:var(--section);padding-top:calc(clamp(40px,5vw,72px) + clamp(36px,6vw,90px))!important}
+.g-list{--sky:clamp(54px,7vw,104px);position:relative;background:var(--erable);color:var(--ink-on-light,#1A110C);padding-bottom:calc(var(--section) + var(--sky));padding-top:calc(clamp(40px,5vw,72px) + clamp(36px,6vw,90px))!important}
 .goodies{display:grid;gap:clamp(30px,4vw,52px)}
 /* fiche : cadre ébène + bandeau de titre (comme le calendrier de l'agenda), intérieur ivoire avec équerres bordeaux */
 .good{scroll-margin-top:90px;border:8px solid var(--ebene);background:var(--ivoire-g2);box-shadow:0 0 0 1px var(--palissandre),0 30px 50px -30px rgba(40,20,8,.6)}
@@ -83,12 +83,46 @@
 .phone:hover,.phone:focus-visible{transform:rotate(0) translateY(-4px)}
 .phone img{display:block;width:100%;height:auto;border-radius:24px}
 .cover:focus-visible,.sheet:focus-visible,.phone:focus-visible{outline:2px solid var(--bordeaux);outline-offset:4px}
+/* rangée de pièces en ombre chinoise au bas de la partie beige, comme la rubrique Applications */
+.skyline{position:absolute;left:0;right:0;bottom:-2px;z-index:1;display:flex;justify-content:space-evenly;align-items:flex-end;color:var(--ebene);pointer-events:none;padding-inline:max(16px,3vw)}
+.skyline svg{display:block;width:auto;flex:none}
+.skyline::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ebene)}
 @media (max-width:860px){.good .corps,.good.alt .corps{grid-template-columns:1fr;gap:26px}.sheet{width:min(100%,280px)}.phone{width:min(100%,220px)}.good .acts a{flex:1 1 auto}}
 @media (prefers-reduced-motion:reduce){.cover,.sheet,.phone{transition:none}.cover:hover,.sheet:hover,.phone:hover{transform:none}}
 </style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tour" viewBox="0 0 100 140">
+      <path fill="currentColor" d="M16 134h68v-7c0-5-4-8-8-9H24c-4 1-8 4-8 9z"/>
+      <path fill="currentColor" d="M30 118l5-52h30l5 52z"/>
+      <path fill="currentColor" d="M27 68V36h10v9h8v-9h10v9h8v-9h10v32z"/>
+    </symbol><symbol id="cavalier" viewBox="0 0 100 140">
+      <path fill="currentColor" d="M16 134h68v-7c0-5-4-8-8-9H24c-4 1-8 4-8 9z"/>
+      <path fill="currentColor" d="M28 118h48c3-22 0-44-8-60-6-13-17-24-32-29l-3 9c-9 5-17 16-21 29-2 6 2 11 8 9l11-4c5 2 8 0 10-5 2 11-7 19-15 29-6 8-6 15 2 22z"/>
+      <circle cx="44" cy="50" r="3" fill="var(--noyer)" stroke="none"/>
+    </symbol><symbol id="sym-fou" viewBox="0 0 100 140">
+      <path fill="currentColor" d="M16 134h68v-7c0-5-4-8-8-9H24c-4 1-8 4-8 9z"/>
+      <rect fill="currentColor" x="25" y="104" width="50" height="11" rx="3"/>
+      <path fill="currentColor" d="M31 105c2-20 8-31 12-38h14c4 7 10 18 12 38z"/>
+      <ellipse fill="currentColor" cx="50" cy="67" rx="19" ry="5.5"/>
+      <path fill="currentColor" d="M50 18C35 28 29 42 31 53c2 7 9 10 19 10s17-3 19-10c2-11-4-25-19-35z"/>
+      <circle fill="currentColor" cx="50" cy="12" r="6.5"/>
+      <path class="cut" d="M58 29 45 45"/>
+    </symbol><symbol id="dame" viewBox="0 0 100 140">
+      <path fill="currentColor" d="M16 134h68v-7c0-5-4-8-8-9H24c-4 1-8 4-8 9z"/>
+      <path fill="currentColor" d="M30 118c2-22 8-36 12-46h16c4 10 10 24 12 46z"/>
+      <ellipse fill="currentColor" cx="50" cy="71" rx="21" ry="5.5"/>
+      <path fill="currentColor" d="M30 68 24 34l14 18 5-26 7 24 7-24 5 26 14-18-6 34z"/>
+      <circle fill="currentColor" cx="24" cy="31" r="4.5"/><circle fill="currentColor" cx="43" cy="23" r="4.5"/><circle fill="currentColor" cx="57" cy="23" r="4.5"/><circle fill="currentColor" cx="76" cy="31" r="4.5"/>
+    </symbol><symbol id="roi" viewBox="0 0 100 140">
+      <path fill="currentColor" d="M16 134h68v-7c0-5-4-8-8-9H24c-4 1-8 4-8 9z"/>
+      <path fill="currentColor" d="M30 118c2-22 8-36 12-46h16c4 10 10 24 12 46z"/>
+      <ellipse fill="currentColor" cx="50" cy="71" rx="21" ry="5.5"/>
+      <path fill="currentColor" d="M30 68c-7-20 4-30 14-27 3 1 5 3 6 6 1-3 3-5 6-6 10-3 21 7 14 27z"/>
+      <rect fill="currentColor" x="46.5" y="6" width="7" height="30" rx="1.5"/>
+      <rect fill="currentColor" x="38" y="13" width="24" height="7" rx="1.5"/>
+    </symbol></svg>
 <nav data-site="nav"></nav>
 
 <main>
@@ -176,8 +210,8 @@
         </div>
       </article>
 
-
     </div>
+    <div class="skyline" aria-hidden="true"><svg viewBox="0 0 100 140" style="height:calc(var(--sky) * 0.82)"><use href="#tour"/></svg><svg viewBox="0 0 100 140" style="height:calc(var(--sky) * 0.8)"><use href="#cavalier"/></svg><svg viewBox="0 0 100 140" style="height:calc(var(--sky) * 0.86)"><use href="#sym-fou"/></svg><svg viewBox="0 0 100 140" style="height:calc(var(--sky) * 0.95)"><use href="#dame"/></svg><svg viewBox="0 0 100 140" style="height:calc(var(--sky) * 1)"><use href="#roi"/></svg><svg viewBox="0 0 100 140" style="height:calc(var(--sky) * 0.86)"><use href="#sym-fou"/></svg><svg viewBox="0 0 100 140" style="height:calc(var(--sky) * 0.8)"><use href="#cavalier"/></svg><svg viewBox="0 0 100 140" style="height:calc(var(--sky) * 0.82)"><use href="#tour"/></svg></div>
   </section>
 </main>
 
