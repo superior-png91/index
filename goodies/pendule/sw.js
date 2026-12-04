@@ -1,5 +1,5 @@
 /* Pendule des Fous d'Étréchy : fonctionne hors connexion une fois ouverte une fois. */
-const CACHE = 'fde-pendule-v9';
+const CACHE = 'fde-pendule-v10';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
