@@ -80,6 +80,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold-light);out
 .hot{transition:opacity .3s}
 .hot use{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .hot .halo{stroke:var(--neon-halo);stroke-width:9;opacity:.5;filter:url(#blur)}
+/* Paysage : certains téléphones Android (puces graphiques Mali, ex. Xiaomi Redmi) affichent des bandes parasites
+   avec le flou SVG sur les tubes agrandis. Halo sans filtre : deux traits larges et transparents. */
+@media (orientation:landscape){
+  .hot .halo{filter:none;stroke-width:7;opacity:.32}
+}
 .hot .mid{stroke:var(--neon);stroke-width:3.6}
 .hot .core{stroke:var(--neon-core);stroke-width:1.4}
 .sep{position:relative;width:calc(var(--tw,64px)*.32);height:var(--th,112px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--th,112px)*.2);transition:opacity .3s}
