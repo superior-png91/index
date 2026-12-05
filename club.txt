@@ -18,7 +18,9 @@ CLUB_ACTUS = `
   - texte     : une ou deux phrases
   - lien      : facultatif. Une page du site (par exemple Tarifs.html),
                 une affiche du site (assets/img/....jpg, le lien devient
-                « Voir l'affiche ») ou une adresse complète (https://...). Laissez vide
+                « Voir l'affiche ») ou une adresse complète (https://...).
+                Pour choisir le texte du lien : adresse | texte
+                (exemple : Tarifs.html | Voir les tarifs). Laissez vide
                 s'il n'y a pas de lien (le dernier « ; » reste).
 
   Trois cartes au maximum, en post-it, dans l'ordre des lignes :
@@ -37,7 +39,7 @@ CLUB_ACTUS = `
 
 =====================================================================
 
-02/12/2026 ; 31/12/2026 ; Livres d'échecs ; Livres d'échecs d'occasion à 10 € ; Fabrice, membre du club, vend une partie de sa collection de livres d'échecs sur Vinted, à 10 € l'unité. Intéressé ? Le secrétaire du club vous met en relation. ;
+02/12/2026 ; 31/12/2026 ; Livres d'échecs ; Livres et revues d'échecs d'occasion ; Fabrice, membre du club, vend sur Vinted une partie de sa collection : livres, logiciels sur CD et revues, de 2 € à 22 €. Intéressé ? Le secrétaire du club vous met en relation. ; Bourse-aux-livres.html | Voir la liste
 03/12/2026 ; 12/12/2026 ; Tournoi de Noël ; La date approche ! ; Tournoi amical le samedi 12 décembre, de 14 h à 18 h : 7 à 8 rondes de 5 à 10 minutes KO. Inscrivez-vous auprès du secrétaire. ; assets/img/affiche-tournoi-noel-2026.jpg
 03/12/2026 ; 31/10/2027 ; Sortie culturelle ; « Fous d'échecs ! » au musée de Rouen ; Du 17 avril au 31 octobre 2027, le musée des Beaux-Arts de Rouen retrace l'histoire du roi des jeux, avec les célèbres pièces de Lewis prêtées par le British Museum. ; https://www.culture.gouv.fr/presse/dossiers-de-presse/presentation-des-expositions-autour-des-tresors-du-british-museum
 
