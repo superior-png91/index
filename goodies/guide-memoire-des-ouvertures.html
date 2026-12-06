@@ -73,6 +73,11 @@ b { font-weight: 700; }
 .mini { margin: 0; }
 .bd { display: block; width: 100%; height: auto; border-radius: 1px; box-shadow: 0 1px 3px rgba(42,37,32,.35); }
 .bd .hl { fill: #722F37; fill-opacity: .38; }
+/* Rejeu à l'écran : cases du dernier coup encadrées, coup en cours encadré dans la ligne, coups à venir estompés */
+.mini.rejeu .bd .hl { fill-opacity: .45; stroke: #722F37; stroke-width: 7; }
+.mv span { transition: opacity .2s; }
+.card.rejeu .mv span.cur { outline: 1.5px solid var(--c-bordeaux); outline-offset: 1px; border-radius: 2px; background: rgba(114,47,55,.12); }
+.card.rejeu .mv span.fut { opacity: .3; }
 .ctl { display: flex; justify-content: center; gap: 2px; margin-top: 1.4mm; }
 .ctl button { font: 600 11px/1 var(--font-sans); width: 24px; height: 18px; border: 1px solid var(--c-line); background: var(--c-ivory);
   color: var(--c-bordeaux); cursor: pointer; border-radius: 2px; }
@@ -842,10 +847,11 @@ b { font-weight: 700; }
 </main>
 <script>(function () {
   var NAMES = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
-  function draw(fen, mv) {
+  function draw(fen, mv, inset) {
     var s = '<svg class="bd" viewBox="0 0 638 638" role="img" aria-label="Diagramme"><use href="#plateau"/>', rows = fen.split('/');
     if (mv) mv.forEach(function (sq) {
-      s += '<rect class="hl" x="' + (19 + (sq % 8) * 75) + '" y="' + (19 + (7 - (sq >> 3)) * 75) + '" width="75" height="75"/>';
+      var e = inset ? 3.5 : 0;
+      s += '<rect class="hl" x="' + (19 + (sq % 8) * 75 + e) + '" y="' + (19 + (7 - (sq >> 3)) * 75 + e) + '" width="' + (75 - 2 * e) + '" height="' + (75 - 2 * e) + '"/>';
     });
     for (var r = 0; r < 8; r++) {
       var x = 0;
@@ -866,8 +872,19 @@ b { font-weight: 700; }
     var n = data.f.length - 1, i = +fig.getAttribute('data-i'), d = +btn.getAttribute('data-d');
     i = d === 0 ? (i === 0 ? n : 0) : Math.max(0, Math.min(n, i + d));
     fig.setAttribute('data-i', i);
-    fig.querySelector('svg').outerHTML = draw(data.f[i], i > 0 ? data.m[i - 1] : null);
+    fig.querySelector('svg').outerHTML = draw(data.f[i], i > 0 ? data.m[i - 1] : null, true);
+    mark(fig, i);
   });
+  function mark(fig, i) {
+    var card = fig.closest('.card'), on = i !== null;
+    fig.classList.toggle('rejeu', on);
+    if (!card) return;
+    card.classList.toggle('rejeu', on);
+    card.querySelectorAll('.mv span').forEach(function (sp, k) {
+      sp.classList.toggle('cur', on && k === i - 1);
+      sp.classList.toggle('fut', on && k >= i);
+    });
+  }
   // Remet la position finale avant l'impression
   window.addEventListener('beforeprint', function () {
     document.querySelectorAll('.mini').forEach(function (fig) {
@@ -876,6 +893,7 @@ b { font-weight: 700; }
         fig.setAttribute('data-i', n);
         fig.querySelector('svg').outerHTML = draw(data.f[n], data.m[n - 1]);
       }
+      mark(fig, null);
     });
   });
   // Feuilles A4 à la largeur des petits écrans
