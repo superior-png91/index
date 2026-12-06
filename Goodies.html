@@ -89,7 +89,13 @@
 .skyline svg{display:block;width:auto;flex:none}
 .skyline::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ebene)}
 @media (max-width:860px){.good .corps,.good.alt .corps{grid-template-columns:1fr;gap:26px}.sheet{width:min(100%,280px)}.phone{width:min(100%,220px)}.good .acts a{flex:1 1 auto}}
-@media (prefers-reduced-motion:reduce){.cover,.sheet,.phone{transition:none}.cover:hover,.sheet:hover,.phone:hover{transform:none}}
+/* bouton « retour en haut », même modèle que la page d'accueil */
+.to-top{position:fixed;right:clamp(16px,3vw,32px);bottom:calc(env(safe-area-inset-bottom,0px) + clamp(16px,3vw,32px) + var(--lift,0px));z-index:45;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ebene);background:linear-gradient(160deg,var(--or-pale),var(--or));border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 30px -10px rgba(0,0,0,.6);transition:opacity .3s,transform .3s}
+.to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.to-top:hover{transform:translateY(-3px)}
+.to-top:focus-visible{outline:2px solid var(--or-pale);outline-offset:3px}
+.to-top.off{opacity:0;transform:translateY(12px);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.cover,.sheet,.phone,.to-top{transition:none}.cover:hover,.sheet:hover,.phone:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -234,5 +240,7 @@
 <footer data-site="foot"></footer>
 <script src="agenda.txt"></script>
 <script src="assets/js/site.js?v=16"></script>
+<button type="button" class="to-top off" id="toTop" aria-label="Revenir en haut de la page" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>!function(){var b=document.getElementById("toTop");if(!b)return;b.hidden=!1;var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches,w=!1;function f(){w=!1;(function(t){var g=document.querySelector(".sf-diag"),l=0;if(g){t.style.setProperty("--lift","0px");var a=t.getBoundingClientRect(),c=g.getBoundingClientRect();if(c.right>a.left-8&&c.left<a.right+8&&c.bottom>a.top-8&&c.top<a.bottom+8)l=a.bottom-c.top+10}t.style.setProperty("--lift",Math.max(0,l)+"px")})(b);var m=document.querySelector('[aria-controls="siteMenu"]');b.classList.toggle("off",window.scrollY<.9*window.innerHeight||!!(m&&m.getAttribute("aria-expanded")==="true"))}window.addEventListener("scroll",function(){w||(w=!0,requestAnimationFrame(f))},{passive:!0});window.addEventListener("resize",f);var m0=document.querySelector('[aria-controls="siteMenu"]');m0&&window.MutationObserver&&new MutationObserver(f).observe(m0,{attributes:!0,attributeFilter:["aria-expanded"]});b.addEventListener("click",function(){window.scrollTo({top:0,behavior:r?"auto":"smooth"})});f()}();</script>
 </body>
 </html>
