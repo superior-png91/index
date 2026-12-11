@@ -19,13 +19,14 @@ ACTUS_ECHECS = `
   Ne mettez jamais de point-virgule dans le titre ou dans le texte.
   Ne recopiez pas les articles ni les photos des autres sites.
   Les lignes qui commencent par # sont ignorées. Trois cartes au maximum (les trois plus récentes).
+  Rotation : mise à jour chaque semaine, une carte reste affichée deux semaines au plus.
   Après modification : enregistrez (Ctrl + S), puis rechargez la page.
   Ne touchez pas à la première ni à la dernière ligne du fichier.
 
 =====================================================================
 
-30/11/2026 ; 12/12/2026 ; Championnat du monde : Sindarov mène 4 à 2 face à Gukesh ; Au 30 novembre, après 6 des 14 parties prévues au maximum à Genève, l'Ouzbek Javokhir Sindarov mène 4 à 2 contre le tenant du titre, l'Indien Gukesh Dommaraju. Le match est en cours, avec un éventuel départage le 12 décembre. ; https://www.fide.com/salesforce-fide-world-championship-match-2026-game-6-sindarov-strikes-again-with-a-spectacular-victory/ ; FIDE
-29/11/2026 ; 20/12/2026 ; Marc Llari vice-champion du monde des moins de 12 ans ; À Batoumi, en Géorgie, le Français Marc Llari prend la deuxième place du championnat du monde cadets dans le tournoi open des moins de 12 ans. En tête avant la dernière ronde, il s'y incline et le Polonais Oleksii Nakonechnyi obtient le titre grâce à leur confrontation directe. ; https://www.fide.com/winners-crowned-at-fide-world-cadet-chess-championship-2026/ ; FIDE
-21/11/2026 ; 20/12/2026 ; Alireza Firouzja remporte le Total Chess Pilot 2026 ; À Budapest, le Français Alireza Firouzja s'impose en finale face à Anish Giri, au terme d'un Armageddon remporté avec les Noirs. Il avait éliminé Fabiano Caruana en demi-finale et repart avec 80 000 dollars. ; https://www.capakaspa.info/2026/11/21/alireza-firouzja-remporte-le-total-chess-pilot-2026/ ; CapaKaspa
+02/12/2026 ; 17/12/2026 ; Classement mondial : Carlsen ne compte plus que 12 points d'avance ; Sur la liste FIDE de décembre, Magnus Carlsen reste numéro un mondial à 2804 points, devant Fabiano Caruana et Hikaru Nakamura, tous deux à 2792. Premier Français, Maxime Vachier-Lagrave est 26e à 2712. ; https://www.europe-echecs.com/art/carlsen-n-a-plus-que-12-petits-points-d-avance-au-classement-mondial-10168.html ; Europe Échecs
+10/12/2026 ; 24/12/2026 ; Javokhir Sindarov sacré champion du monde ; Près de Genève, l'Ouzbek Javokhir Sindarov, 21 ans, bat le tenant du titre Gukesh Dommaraju sur le score de 7,5 à 5,5. Une nulle dans la 13e partie, le 10 décembre, lui suffit pour devenir le 19e champion du monde d'échecs, la 14e partie n'étant pas jouée. ; https://www.fide.com/javokhir-sindarov-is-the-new-world-champion/ ; FIDE
+11/12/2026 ; 24/12/2026 ; Championnats du monde de rapide et de blitz à Istanbul ; Du 26 au 30 décembre, la FIDE organise à Istanbul, en Turquie, les championnats du monde de parties rapides (15 minutes plus 10 secondes par coup) et de blitz (3 minutes plus 2 secondes). Magnus Carlsen avait remporté les deux titres en 2025. ; https://www.capakaspa.info/evenement/championnat-du-monde-echecs-rapide-et-blitz-2026/ ; CapaKaspa
 
 `
