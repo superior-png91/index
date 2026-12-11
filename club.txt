@@ -40,7 +40,7 @@ CLUB_ACTUS = `
 =====================================================================
 
 02/12/2026 ; 31/12/2026 ; Livres d'échecs ; Livres et revues d'échecs d'occasion ; Fabrice, membre du club, vend sur Vinted une partie de sa collection : livres, logiciels sur CD et revues, de 2 € à 22 €. Intéressé ? Le secrétaire du club vous met en relation. ; Bourse-aux-livres.html | Voir la liste
-03/12/2026 ; 12/12/2026 ; Tournoi de Noël ; La date approche ! ; Tournoi amical le samedi 12 décembre, de 14 h à 18 h : 7 à 8 rondes de 5 à 10 minutes KO. Inscrivez-vous auprès du secrétaire. ; assets/img/affiche-tournoi-noel-2026.jpg
+12/12/2026 ; 12/12/2026 ; Tournoi de Noël ; C'est aujourd'hui, à vos pendules ! ; Le tournoi de Noël commence cet après-midi à 14 h : 8 à 9 rondes en blitz, 5 minutes plus 3 secondes par coup. Les pièces sont en place, venez jouer ou encourager. Bonne chance à tous ! ; assets/img/affiche-tournoi-noel-2026.jpg
 03/12/2026 ; 31/10/2027 ; Sortie culturelle ; « Fous d'échecs ! » au musée de Rouen ; Du 17 avril au 31 octobre 2027, le musée des Beaux-Arts de Rouen retrace l'histoire du roi des jeux, avec les célèbres pièces de Lewis prêtées par le British Museum. ; https://www.culture.gouv.fr/presse/dossiers-de-presse/presentation-des-expositions-autour-des-tresors-du-british-museum
 
 `
