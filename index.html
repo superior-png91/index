@@ -543,6 +543,14 @@ for(i=0;i<F.length;i++){s=F[i];c=s.k;s.el.style.transform=tr;s.el.style.opacity=
 .op.mat .op.fade .op-board{opacity:0;transition:opacity .7s}
 .op-board{transition:opacity .7s}
 @media (prefers-reduced-motion:reduce){.pc{transition:none}.pc.hop .g{animation:none}}
+
+/* bouton « retour en haut », même modèle que les pages Le club et Goodies */
+.to-top{position:fixed;right:clamp(16px,3vw,32px);bottom:calc(env(safe-area-inset-bottom,0px) + clamp(16px,3vw,32px) + var(--lift,0px));z-index:45;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ebene);background:linear-gradient(160deg,var(--or-pale),var(--or));border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 30px -10px rgba(0,0,0,.6);transition:opacity .3s,transform .3s}
+.to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.to-top:hover{transform:translateY(-3px)}
+.to-top:focus-visible{outline:2px solid var(--or-pale);outline-offset:3px}
+.to-top.off{opacity:0;transform:translateY(12px);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.to-top{transition:none}}
 </style>
 <section id="ouverture" class="op" aria-label="Les Fous d'Étréchy : la partie de l'Opéra, jouée sur l'échiquier">
     <div class="op-stage">
@@ -829,6 +837,8 @@ if(a.length||b.length)s.hidden=!1}();</script>
 <script src="agenda.txt"></script>
 <script src="cours.txt"></script>
 <script src="assets/js/site.js?v=17"></script>
+<button type="button" class="to-top off" id="toTop" aria-label="Revenir en haut de la page" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>!function(){var b=document.getElementById("toTop");if(!b)return;b.hidden=!1;var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches,w=!1;function f(){w=!1;(function(t){var g=document.querySelector(".sf-diag"),l=0;if(g){t.style.setProperty("--lift","0px");var a=t.getBoundingClientRect(),c=g.getBoundingClientRect();if(c.right>a.left-8&&c.left<a.right+8&&c.bottom>a.top-8&&c.top<a.bottom+8)l=a.bottom-c.top+10}t.style.setProperty("--lift",Math.max(0,l)+"px")})(b);var m=document.querySelector('[aria-controls="siteMenu"]');b.classList.toggle("off",window.scrollY<.9*window.innerHeight||!!(m&&m.getAttribute("aria-expanded")==="true"))}window.addEventListener("scroll",function(){w||(w=!0,requestAnimationFrame(f))},{passive:!0});window.addEventListener("resize",f);var m0=document.querySelector('[aria-controls="siteMenu"]');m0&&window.MutationObserver&&new MutationObserver(f).observe(m0,{attributes:!0,attributeFilter:["aria-expanded"]});b.addEventListener("click",function(){window.scrollTo({top:0,behavior:r?"auto":"smooth"})});f()}();</script>
 <script src="assets/js/opera.js?v=6"></script>
 <script src="assets/js/colonne.js?v=14"></script>
 <script>
