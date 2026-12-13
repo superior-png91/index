@@ -54,6 +54,8 @@
 .good .k::before{content:"";width:28px;height:1px;background:var(--bordeaux)}
 .good h2{margin:10px 0 14px;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.1;color:#1c1410}
 .good h2 em{color:var(--bordeaux)}
+/* tiret lisible : dans le Bodoni italique, le trait d'union est un filet très fin */
+.good h2 .tiret{font-family:var(--body);font-style:normal;font-weight:700;margin:0 .02em}
 .good .corps p{color:#3E2D22;max-width:60ch}
 .good p + p{margin-top:12px}
 .good .facts{display:flex;flex-wrap:wrap;gap:12px 30px;margin:22px 0 24px;padding-top:18px;border-top:1px solid var(--ligne-g)}
@@ -245,7 +247,7 @@
           <div>
             <p class="num">Goodies n° 5</p>
             <p class="k">À glisser dans un livre</p>
-            <h2>Le <em>marque-page</em> 2027</h2>
+            <h2>Le <em>marque<span class="tiret">-</span>page</em> 2027</h2>
             <p>Le marque-page 2027 du club : l'échiquier géant dans la mer, le joueur en costume qui pousse ses pièces sous l'eau et le panneau d'Étréchy, entre des rubans orange et violets.</p>
             <p>En bas, l'essentiel pour nous trouver : l'adresse du club et un QR code qui mène directement au site. Un petit cadeau à offrir aux nouveaux venus, ou à laisser dans un livre d'échecs.</p>
             <div class="facts"><div><small>Format</small><b>4 × 21 cm</b></div><div><small>Planche</small><b>4 par feuille A4</b></div><div><small>Papier</small><b>200 à 250 g</b></div></div>
