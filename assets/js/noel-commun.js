@@ -3,7 +3,9 @@
    Chargé par toutes les pages de Noël (accueil compris), avant noel.js sur l'accueil.
    - les dégradés et dessins partagés (flocon doré, bonnet de Père Noël) ;
    La période d'affichage est réglée dans noel-dates.js (classe « noel » posée sur <html>).
-   - le bandeau du haut : neige posée sur son bord, bonnet sur « Nous rejoindre » ;
+   - le bandeau du haut : neige posée sur son bord, bonnet sur « Nous rejoindre »,
+     guirlande LED en festons et boules de Noël qui se balancent ;
+   - la neige qui tombe et virevolte, sur toutes les pages (moteur NX_NEIGE, repris par noel.js) ;
    - la bande au-dessus du bandeau : le haut du décor peint, toujours visible ;
    - les couleurs « bleu nuit » pour les fonds qui changent au défilement (data-bg) ;
    - sur les autres pages : décor peint en tête de page, neige qui tombe, flocons dorés,
@@ -68,6 +70,356 @@
   defs.setAttribute("style", "position:absolute;width:0;height:0");
   document.body.appendChild(defs);
 
+  /* =====================================================================
+     LA GUIRLANDE LED ET LES BOULES DE NOËL DU BANDEAU
+     - une guirlande en festons le long du bas du bandeau : des LED de couleur qui scintillent
+       en vague, comme une vraie guirlande à programme ;
+     - des boules de Noël suspendues dans les espaces libres du bandeau (jamais sur le texte
+       ni sur les boutons) : elles se balancent doucement, et plus fort quand la souris les frôle
+       ou quand on fait défiler la page.
+     Rien de tout cela ne capte les clics.
+     ===================================================================== */
+  function guirlande(nav, deco){
+    var COUL = ["#ffd36b", "#ff4d5e", "#8dffb0", "#7fd3ff", "#fff1cf", "#ff9f43"];
+    var led = document.createElementNS(NS, "svg"); led.setAttribute("class", "nx-led"); led.setAttribute("aria-hidden", "true"); led.setAttribute("focusable", "false");
+    deco.appendChild(led);
+    var boules = document.createElement("div"); boules.className = "nx-boules"; boules.setAttribute("aria-hidden", "true");
+    deco.insertBefore(boules, deco.firstChild);           // les fils passent derrière la neige du bandeau
+    var liste = [], creux = [], sagG = 0;
+
+    function construireLed(){
+      var w = nav.clientWidth; if (!w) return;
+      var mob = w < 761, seg0 = mob ? 120 : 180, sag = mob ? 9 : 14, n = Math.max(2, Math.round(w / seg0)), seg = w / n;
+      var fil = "", bulbes = "", k = 0, par = mob ? 5 : 7;
+      creux = []; sagG = sag;
+      for (var i = 0; i < n; i++) {
+        var x0 = i * seg, x1 = x0 + seg, cxq = x0 + seg / 2, cy = 2 * sag;
+        fil += (i ? "" : "M0 0") + "Q" + cxq.toFixed(1) + " " + cy + " " + x1.toFixed(1) + " 0";
+        creux.push(cxq);
+        for (var j = 0; j < par; j++) {
+          var t = (j + .5) / par, u = 1 - t;
+          var x = u * u * x0 + 2 * u * t * cxq + t * t * x1, y = 2 * u * t * cy;
+          var dx = 2 * u * (cxq - x0) + 2 * t * (x1 - cxq), dy = 2 * u * cy - 2 * t * cy;
+          var a = Math.atan2(dy, dx) * 180 / Math.PI + 90, c = COUL[k % COUL.length];
+          // la vague : chaque LED s'allume un peu après sa voisine ; quelques-unes scintillent à leur rythme
+          var style = "--c:" + c + ";--d:-" + (k * .14).toFixed(2) + "s" + (k % 5 === 2 ? ";--t:.9s" : "");
+          bulbes += '<g class="nx-bulbe" style="' + style + '" transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + a.toFixed(1) + ')">' +
+            '<circle class="h" cx="0" cy="8" r="10"/>' +
+            '<rect x="-2.2" y="-1" width="4.4" height="4" rx="1" fill="#1d2a1d"/>' +
+            '<path class="b" d="M0 2.6c3.1 0 3.4 3.6 3.4 6 0 2.8-1.6 4.9-3.4 4.9S-3.4 11.4-3.4 8.6c0-2.4.3-6 3.4-6z"/>' +
+            '<ellipse cx="-1.1" cy="6.4" rx=".9" ry="1.8" fill="#fff" opacity=".55"/></g>';
+          k++;
+        }
+      }
+      led.setAttribute("viewBox", "0 -4 " + w.toFixed(1) + " " + (2 * sag + 22));
+      led.setAttribute("style", "width:" + w + "px;height:" + (2 * sag + 22) + "px");
+      led.innerHTML = '<path d="' + fil + '" fill="none" stroke="#15301f" stroke-width="1.6"/><path d="' + fil + '" fill="none" stroke="#3b6b45" stroke-width=".6" opacity=".6"/>' + bulbes;
+    }
+
+    // une boule de Noël (dessin vectoriel) : rouge à bande dorée, or à pois rouges, bleu glacé à flocon, vert sapin
+    function dessinBoule(v){
+      var g = {r: ["#ff8a8a", "#d3152f", "#6a0614"], o: ["#fff2c4", "#e2b04f", "#8a5a18"], b: ["#e6f6ff", "#6fb6e6", "#1d4f86"], v: ["#9be3a9", "#1f7a3d", "#0b3a1c"]}[v];
+      var id = "nxb" + Math.random().toString(36).slice(2, 7);
+      var deco = {
+        r: '<path d="M-15.6-3.5Q0-.5 15.6-3.5L15.9 2.5Q0 5.5-15.9 2.5z" fill="#ecc97f"/><path d="M-15.6-3.5Q0-.5 15.6-3.5" stroke="#fff3c8" stroke-width=".7" fill="none" opacity=".8"/>',
+        o: '<g fill="#c8102e"><circle cx="-8" cy="-5" r="2.2"/><circle cx="3" cy="-9" r="1.8"/><circle cx="8" cy="2" r="2.4"/><circle cx="-3" cy="6" r="2"/><circle cx="-10" cy="5" r="1.4"/></g>',
+        b: '<g stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".9">' + [0, 60, 120].map(function(a){ return '<path transform="rotate(' + a + ')" d="M0-8V8M-2.5-6 0-4 2.5-6M-2.5 6 0 4 2.5 6"/>'; }).join("") + '</g>',
+        v: '<path d="M-16 0Q0 4 16 0" stroke="#ecc97f" stroke-width="2.2" fill="none"/><g fill="#fff6d8" opacity=".9"><circle cx="-6" cy="-7" r=".9"/><circle cx="5" cy="-10" r=".7"/><circle cx="9" cy="6" r=".8"/><circle cx="-9" cy="7" r=".7"/></g>'
+      }[v];
+      return '<svg viewBox="-20 -27 40 47" aria-hidden="true" focusable="false"><defs><radialGradient id="' + id + '" cx=".35" cy=".3" r=".8">' +
+        '<stop offset="0" stop-color="' + g[0] + '"/><stop offset=".45" stop-color="' + g[1] + '"/><stop offset="1" stop-color="' + g[2] + '"/></radialGradient></defs>' +
+        '<rect x="-4.5" y="-24" width="9" height="7" rx="1.5" fill="url(#nxGold)"/><path d="M-4.5-20.5h9" stroke="#8a5a18" stroke-width=".8"/>' +
+        '<circle r="16" fill="url(#' + id + ')"/>' + deco +
+        '<ellipse cx="-6" cy="-8" rx="4.5" ry="2.6" transform="rotate(-35 -6 -8)" fill="#fff" opacity=".7"/><circle cx="-10" cy="-2" r="1.2" fill="#fff" opacity=".5"/>' +
+        '<circle r="16" fill="none" stroke="#000" stroke-opacity=".18"/></svg>';
+    }
+
+    // les espaces libres du bandeau : à gauche du logo, entre le nom du club et les rubriques, après le dernier bouton
+    function espaces(){
+      var r = nav.getBoundingClientRect(), out = [];
+      function vis(el){ if (!el) return null; var b = el.getBoundingClientRect(); return b.width && b.height ? b : null; }
+      var brand = vis(nav.querySelector(".sn-brand")), g = vis(nav.querySelector(".sn-gnav")), burg = vis(nav.querySelector(".sn-burger"));
+      var droite = g || burg, items = [].slice.call(nav.querySelectorAll(".sn-gnav > *, .sn-burger")).map(vis).filter(Boolean);
+      var fin = items.reduce(function(m, b){ return Math.max(m, b.right); }, droite ? droite.right : r.right);
+      if (brand) out.push([r.left + 6, brand.left - 8]);
+      if (brand && droite) out.push([brand.right + 14, droite.left - 14]);
+      out.push([fin + 10, r.right - 6]);
+      return out.map(function(a){ return [a[0] - r.left, a[1] - r.left]; }).filter(function(a){ return a[1] - a[0] >= 30; });
+    }
+
+    var VAR = ["r", "o", "b", "v"], top0 = 0, aRefaire = false;
+    // une boule : accrochée en (x, haut) dans le repère du bandeau, au bout d'un fil de longueur « fil »
+    function boule(x, haut, fil, d, k, ySouris, sous){
+      var b = document.createElement("div"); b.className = "nx-boule" + (sous ? " sous" : "");
+      b.style.left = x.toFixed(1) + "px"; b.style.top = haut.toFixed(1) + "px";
+      b.style.setProperty("--fil", fil.toFixed(1) + "px"); b.style.setProperty("--d", d + "px");
+      b.style.setProperty("--p", (2.8 + (k % 4) * .45).toFixed(2) + "s"); b.style.setProperty("--q", (-k * .7).toFixed(1) + "s");
+      b.innerHTML = '<div class="nx-boule-in"><i class="fil"></i>' + dessinBoule(VAR[k % 4]) + '</div>';
+      boules.appendChild(b);
+      liste.push({el: b, x: x, y: ySouris, a: 0, w: 0});
+    }
+    // sous la guirlande, une zone est libre si aucun texte, bouton ou image ne s'y trouve (au chargement de la page)
+    // sous la guirlande, une zone est libre si aucun texte, bouton ou image ne s'y trouve (au chargement de la page)
+    var INLINE = /^(A|BUTTON|IMG|INPUT|SELECT|TEXTAREA|VIDEO|PICTURE|LABEL)$/, BLOC = /^(P|H[1-6]|LI|SPAN|EM|B|STRONG|SMALL|FIGURE|DD|DT|BLOCKQUOTE)$/;
+    // pendant le test, tous les éléments répondent au pointeur (certains textes l'ignorent d'habitude)
+    function zoneLibre(x0, y0, x1, y1){
+      var h = document.documentElement; h.classList.add("nx-sonde");
+      try { return sonde(x0, y0, x1, y1); } finally { h.classList.remove("nx-sonde"); }
+    }
+    function touche(r, x0, y0, x1, y1){ return r.width && r.height && r.right > x0 - 14 && r.left < x1 + 14 && r.bottom > y0 - 8 && r.top < y1 + 8; }
+    var BLOCS_PLEINS = ".op-board, .op-card, .fi-skip, .ticker, .nx-board-back, .op-wrap, #moA";
+    function sonde(x0, y0, x1, y1){
+      var vus = [];
+      for (var i = 0; i <= 2; i++) for (var j = 0; j <= 3; j++) {
+        var px = x0 + (x1 - x0) * i / 2, py = y0 + (y1 - y0) * j / 3;
+        if (px < 0 || px > innerWidth || py > innerHeight) return false;
+        document.elementsFromPoint(px, py).forEach(function(el){ if (vus.indexOf(el) < 0) vus.push(el); });
+      }
+      var pleins = document.querySelectorAll(BLOCS_PLEINS);
+      for (var z = 0; z < pleins.length; z++) if (!pleins[z].closest('[aria-hidden="true"]') || pleins[z].matches(".nx-board-back")) { if (touche(pleins[z].getBoundingClientRect(), x0, y0, x1, y1)) return false; }
+      for (var e = 0; e < vus.length; e++) {
+        var el = vus[e];
+        if (el.matches && el.matches(BLOCS_PLEINS) && touche(el.getBoundingClientRect(), x0, y0, x1, y1)) return false;   // échiquier, carte, bandeau des dates…
+        if (nav.contains(el) || (el.closest && el.closest('#intro, .intro, .site-menu, [aria-hidden="true"]'))) continue;   // l'intro, le menu et les décors ne comptent pas
+        if (INLINE.test(el.tagName)) return false;
+        if (BLOC.test(el.tagName)) {
+          // un paragraphe peut être bien plus large que son texte : on regarde le texte lui-même
+          var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+          while ((n = tw.nextNode())) {
+            if (!/\S/.test(n.nodeValue)) continue;
+            rg.selectNodeContents(n);
+            var rs = rg.getClientRects();
+            for (var q = 0; q < rs.length; q++) if (touche(rs[q], x0, y0, x1, y1)) return false;
+          }
+          var cs = el.querySelectorAll("span, img, a, b, i");   // pastilles et icônes dans la ligne (ex. « a1 »)
+          for (var c = 0; c < cs.length; c++) if (touche(cs[c].getBoundingClientRect(), x0, y0, x1, y1)) return false;
+        }
+      }
+      return true;
+    }
+    function construireBoules(){
+      boules.innerHTML = ""; liste = [];
+      var r = nav.getBoundingClientRect(), mob = nav.clientWidth < 761, d = mob ? 21 : 32, hb = nav.offsetHeight, k = 0;
+      top0 = r.top;                                         // les fils partent du haut de l'écran
+      // 1. dans les espaces libres du bandeau
+      espaces().forEach(function(a){
+        var w = a[1] - a[0], nb = Math.min(mob ? 2 : 3, Math.floor(w / (d + 14)));
+        for (var i = 0; i < nb; i++) {
+          var x = a[0] + w * (i + .5) / nb, fil = top0 + hb * (.12 + .2 * (k % 3) / 2);
+          fil = Math.min(fil, top0 + hb - d * 1.05 - 4);
+          boule(x, -top0, fil, d, k, fil + d * .6);
+          k++;
+        }
+      });
+      // 2. accrochées aux festons de la guirlande, sous le bandeau (sur ordinateur, et seulement là où rien n'est dessous)
+      aRefaire = scrollY > 60;                              // page déjà descendue : on placera ces boules en revenant en haut
+      if (mob || aRefaire) return;
+      var d2 = 36, pris = [], L = [10, 24, 16, 30];
+      creux.forEach(function(x, i){
+        if (pris.length >= 4) return;
+        if (pris.length && x - pris[pris.length - 1] < 300) return;
+        var fil = L[(i + k) % L.length], yb = r.top + hb + sagG - 2;
+        if (!zoneLibre(r.left + x - d2 * .6, yb, r.left + x + d2 * .6, yb + fil + d2 * 1.2 + 8)) return;
+        pris.push(x);
+        boule(x, hb + sagG - 2, fil, d2, k + i, yb + fil + d2 * .6, true);
+      });
+    }
+
+    function tout(){ construireLed(); construireBoules(); boules.classList.toggle("replie", scrollY > 60); }
+    // les boules accrochées sous le bandeau s'effacent dès qu'on descend dans la page (elles ne gênent pas la lecture)
+    addEventListener("scroll", function(){
+      boules.classList.toggle("replie", scrollY > 60);
+      if (aRefaire && scrollY <= 60) construireBoules();
+    }, {passive: true});
+    tout();
+    var rt; addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(tout, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(tout);
+    addEventListener("load", tout);
+    if (reduce) return;
+
+    // le balancement : un petit ressort par boule, réveillé par la souris ou le défilement
+    var actif = false, prev = 0;
+    function pousser(i, v){ var b = liste[i]; b.w = Math.max(-6, Math.min(6, b.w + v)); if (!actif) { actif = true; prev = 0; requestAnimationFrame(pas); } }
+    function pas(now){
+      var dt = prev ? Math.min(.05, (now - prev) / 1000) : .016; prev = now;
+      var vivant = false;
+      liste.forEach(function(b){
+        b.w += (-38 * b.a - 1.6 * b.w) * dt; b.a += b.w * dt;
+        if (b.a > .9) { b.a = .9; b.w *= -.4; } else if (b.a < -.9) { b.a = -.9; b.w *= -.4; }
+        if (Math.abs(b.a) > .002 || Math.abs(b.w) > .01) vivant = true;
+        b.el.style.transform = "rotate(" + (b.a * 57.3).toFixed(2) + "deg)";
+      });
+      if (vivant) requestAnimationFrame(pas); else actif = false;
+    }
+    var px = null, pt = 0;
+    addEventListener("pointermove", function(e){
+      var now = performance.now(), vx = 0;
+      if (px !== null && now > pt) vx = (e.clientX - px) / (now - pt);      // pixels par milliseconde
+      px = e.clientX; pt = now;
+      if (!liste.length || e.clientY > liste.reduce(function(m, b){ return Math.max(m, b.y); }, 0) + 40) return;
+      var r = nav.getBoundingClientRect();
+      liste.forEach(function(b, i){
+        var dx = e.clientX - (r.left + b.x), dy = e.clientY - (b.y);
+        if (Math.abs(dx) < 28 && Math.abs(dy) < 30) pousser(i, Math.max(-3, Math.min(3, vx * 2.2)) || (dx < 0 ? .8 : -.8));
+      });
+    }, {passive: true});
+    var sy = scrollY;
+    addEventListener("scroll", function(){
+      var d = scrollY - sy; sy = scrollY; if (!d) return;
+      var v = Math.max(-1.2, Math.min(1.2, d * .012));
+      liste.forEach(function(b, i){ pousser(i, v * (.7 + .3 * ((i % 3) / 2))); });
+    }, {passive: true});
+  }
+
+  /* =====================================================================
+     LA NEIGE QUI TOMBE ET VIREVOLTE
+     - des flocons ronds et doux, près ou loin, et des cristaux qui tournoient sur eux-mêmes en tombant ;
+     - un vent qui change doucement, des rafales de temps en temps, et des tourbillons
+       (un courant tournant qui ne pousse jamais tout dans le même sens) ;
+     - la souris ou le doigt font tourbillonner les flocons proches ;
+     - quand on fait défiler la page, les flocons glissent selon leur distance (effet de profondeur).
+     Une seule boucle d'animation pour toutes les couches ; elle s'arrête quand l'onglet est caché.
+     Avec « réduire les animations », la neige reste immobile.
+     ===================================================================== */
+  var couches = [], vent = {t: 0, a: 0, cible: 0, fin: 0, proch: 5 + Math.random() * 5, turb: 0}, souris = {x: -9999, y: -9999, vx: 0, vy: 0, t: 0};
+  function sprite(n, dessin){ var c = document.createElement("canvas"); c.width = c.height = n; dessin(c.getContext("2d"), n); return c; }
+  var ROND = sprite(64, function(g){ var r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(.35, "rgba(240,246,255,.78)"); r.addColorStop(1, "rgba(220,232,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
+  var FLOU = sprite(64, function(g){ var r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, "rgba(255,255,255,.75)"); r.addColorStop(.6, "rgba(235,244,255,.35)"); r.addColorStop(1, "rgba(220,232,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
+  function cristal(v){
+    return sprite(96, function(g){
+      g.translate(48, 48); g.strokeStyle = "rgba(255,255,255,.96)"; g.lineCap = "round"; g.lineJoin = "round";
+      g.shadowColor = "rgba(190,220,255,.95)"; g.shadowBlur = 5;
+      var br = [[[-15, 9], [-27, 7]], [[-11, 10], [-21, 9], [-30, 6]], [[-19, 13]]][v];
+      for (var i = 0; i < 6; i++) {
+        g.save(); g.rotate(i * Math.PI / 3); g.lineWidth = v === 2 ? 4 : 3.2;
+        g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -38);
+        br.forEach(function(b){ g.moveTo(0, b[0]); g.lineTo(-b[1] * .85, b[0] - b[1]); g.moveTo(0, b[0]); g.lineTo(b[1] * .85, b[0] - b[1]); });
+        g.stroke(); g.restore();
+      }
+      if (v === 2) { g.beginPath(); for (var j = 0; j < 6; j++) { var a = j * Math.PI / 3; g.lineTo(Math.sin(a) * 9, -Math.cos(a) * 9); } g.closePath(); g.lineWidth = 2.4; g.stroke(); }
+      g.beginPath(); g.arc(0, 0, 3.6, 0, 6.3); g.fillStyle = "#fff"; g.fill();
+    });
+  }
+  var CRIST = [cristal(0), cristal(1), cristal(2)];
+
+  // le tourbillon : un courant sans « source » ni « puits » (dérivé d'une fonction de courant), qui forme des remous
+  function remous(x, y, t, o){
+    var f = 1 + .7 * vent.turb, k1 = 1 / 300, k2 = 1 / 380, k3 = 1 / 250;
+    var a = x * k1 + t * .11, b = y * k2 - t * .08, c = (x - y) * k3 + t * .14, U1 = 11 * f, U2 = 6 * f;
+    o.u = U1 * Math.sin(a) * Math.cos(b) - U2 * Math.cos(c);
+    o.v = -U1 * (k1 / k2) * Math.cos(a) * Math.sin(b) - U2 * Math.cos(c);
+  }
+
+  function NX_NEIGE(cv, o){
+    o = o || {};
+    var cx = cv.getContext && cv.getContext("2d"); if (!cx) return null;
+    var c = {cv: cv, cx: cx, host: o.host || null, zMin: o.zMin == null ? 0 : o.zMin, zMax: o.zMax == null ? 1 : o.zMax,
+             dens: o.densite || 1, defile: o.defile !== false, W: 0, H: 0, fl: [], vis: true, dpr: Math.min(2, window.devicePixelRatio || 1)};
+    function mk(p, debut){
+      var z = c.zMin + (c.zMax - c.zMin) * Math.pow(Math.random(), 1.5), r = Math.random();
+      p = p || {};
+      p.z = z; p.type = 0;
+      if (z > .55 && r < .3) { p.type = 1 + (Math.random() * 3 | 0); p.s = 8 + z * 15 + Math.random() * 6; }   // cristal qui tournoie
+      else if (z > .88 && r > .8) { p.type = -1; p.s = 13 + Math.random() * 15; }                                // gros flocon flou, tout près
+      else p.s = 1.3 + z * 5.2 + Math.random() * 1.6;
+      p.x = Math.random() * c.W; p.y = debut ? Math.random() * c.H : -20 - Math.random() * 60;
+      p.vx = 0; p.vy = 0; p.chute = 13 + z * 36 + Math.random() * 9;
+      p.bal = .35 + Math.random() * .7; p.ph = Math.random() * 6.28;
+      p.rot = Math.random() * 6.28; p.spin = (Math.random() < .5 ? -1 : 1) * (.15 + Math.random() * .6);
+      p.flip = Math.random() * 6.28; p.flipV = .25 + Math.random() * .7;
+      p.o = p.type === -1 ? .2 + Math.random() * .2 : .42 + z * .48;
+      return p;
+    }
+    c.taille = function(){
+      var W = c.host ? c.host.clientWidth : innerWidth, H = c.host ? c.host.clientHeight : innerHeight;
+      if (!W || !H) return;
+      if (c.W && c.fl.length) c.fl.forEach(function(p){ p.x *= W / c.W; p.y *= H / c.H; });
+      c.W = W; c.H = H;
+      cv.width = Math.round(W * c.dpr); cv.height = Math.round(H * c.dpr);
+      var n = Math.round(Math.min(230, W * H / (c.host ? 8500 : 6200)) * c.dens);
+      while (c.fl.length < n) c.fl.push(mk(null, true));
+      if (c.fl.length > n) c.fl.length = n;
+      c.fl.sort(function(a, b){ return a.z - b.z; });
+      c.dessin();
+    };
+    var R = {u: 0, v: 0};
+    c.pas = function(dt, t, dy){
+      var W = c.W, H = c.H, ox = 0, oy = 0;
+      if (c.host) { var hr = c.host.getBoundingClientRect(); ox = hr.left; oy = hr.top; }
+      var wv = 7 * Math.sin(t * .05) + 4 * Math.sin(t * .13 + 1.3) + vent.a, k = Math.min(1, dt * 1.3);
+      var msp = Math.min(1400, Math.sqrt(souris.vx * souris.vx + souris.vy * souris.vy));
+      var mx = souris.x - ox, my = souris.y - oy, mfr = t - souris.t < .25 && msp > 40;
+      for (var i = 0; i < c.fl.length; i++) {
+        var p = c.fl[i], pz = .45 + p.z;
+        if (dy && c.defile) { p.y -= dy * (.25 + .75 * p.z); p.vy -= Math.max(-70, Math.min(70, dy * 1.1)) * p.z * .4; }
+        remous(p.x, p.y, t, R);
+        var tx = wv * (.35 + .65 * p.z) + R.u * pz + Math.sin(t * p.bal + p.ph) * (4 + 6 * p.z);
+        var ty = p.chute + R.v * pz * .75;
+        p.vx += (tx - p.vx) * k; p.vy += (ty - p.vy) * k;
+        if (mfr) {                                            // la souris fait tourbillonner les flocons proches
+          var ddx = p.x - mx, ddy = p.y - my, d2 = ddx * ddx + ddy * ddy;
+          if (d2 < 25600) {
+            var d = Math.sqrt(d2) + .01, f = (1 - d / 160), s = msp * f * f * dt * 2.6 * (.4 + p.z);
+            p.vx += (-ddy / d * .9 + ddx / d * .5) * s * (souris.vx >= 0 ? 1 : -1) + souris.vx * f * dt * 2;
+            p.vy += (ddx / d * .9 + ddy / d * .5) * s * (souris.vx >= 0 ? 1 : -1) + souris.vy * f * dt * 2;
+          }
+        }
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        var tour = 1 + Math.min(.8, Math.abs(p.vx - wv * .5) / 80);
+        p.rot += p.spin * dt * tour; p.flip += p.flipV * dt * tour;
+        if (p.y > H + 40) mk(p, false);
+        else if (p.y < -90) { p.y = H + 30; p.x = Math.random() * W; }
+        if (p.x > W + 40) p.x = -30; else if (p.x < -40) p.x = W + 30;
+      }
+    };
+    c.dessin = function(){
+      var g = c.cx, dp = c.dpr;
+      g.setTransform(dp, 0, 0, dp, 0, 0); g.clearRect(0, 0, c.W, c.H);
+      for (var i = 0; i < c.fl.length; i++) {
+        var p = c.fl[i]; g.globalAlpha = p.o;
+        if (p.type <= 0) { g.drawImage(p.type ? FLOU : ROND, p.x - p.s / 2, p.y - p.s / 2, p.s, p.s); continue; }
+        var co = Math.cos(p.rot), si = Math.sin(p.rot), kx = .22 + .78 * Math.abs(Math.cos(p.flip));   // le cristal tourne et bascule
+        g.setTransform(dp * co * kx, dp * si * kx, -dp * si, dp * co, dp * p.x, dp * p.y);
+        g.drawImage(CRIST[p.type - 1], -p.s / 2, -p.s / 2, p.s, p.s);
+        g.setTransform(dp, 0, 0, dp, 0, 0);
+      }
+      g.globalAlpha = 1;
+    };
+    if (c.host && "IntersectionObserver" in window) new IntersectionObserver(function(en){ c.vis = en[0].isIntersecting; }).observe(c.host);
+    couches.push(c); c.taille();
+    demarrer();
+    return c;
+  }
+  window.NX_NEIGE = NX_NEIGE;
+
+  var lance = false, avant = 0, sy0 = window.scrollY, rz;
+  function demarrer(){
+    if (lance) return; lance = true;
+    addEventListener("resize", function(){ clearTimeout(rz); rz = setTimeout(function(){ couches.forEach(function(c){ c.taille(); }); }, 120); });
+    if (reduce) return;
+    addEventListener("pointermove", function(e){
+      var now = performance.now() / 1000, dt = Math.max(.008, now - (souris.t || now - .016));
+      if (souris.x > -9000) { souris.vx = souris.vx * .5 + .5 * (e.clientX - souris.x) / dt; souris.vy = souris.vy * .5 + .5 * (e.clientY - souris.y) / dt; }
+      souris.x = e.clientX; souris.y = e.clientY; souris.t = now;
+    }, {passive: true});
+    requestAnimationFrame(function boucle(now){
+      requestAnimationFrame(boucle);
+      if (document.hidden) { avant = 0; return; }
+      var t = now / 1000, dt = avant ? Math.min(.05, t - avant) : .016; avant = t;
+      // rafales : de temps en temps, le vent forcit d'un côté puis retombe, et les tourbillons s'emballent
+      if (t > vent.proch) { vent.cible = (Math.random() < .5 ? -1 : 1) * (12 + Math.random() * 18); vent.fin = t + 2.5 + Math.random() * 3; vent.proch = t + 16 + Math.random() * 14; }
+      if (t > vent.fin) vent.cible = 0;
+      vent.a += (vent.cible - vent.a) * Math.min(1, dt * (vent.cible ? .9 : .4)); vent.turb = Math.min(1, Math.abs(vent.a) / 30);
+      var sy = window.scrollY, dy = sy - sy0; sy0 = sy;
+      if (Math.abs(dy) > 400) dy = 0;                           // saut d'ancre : on ne fait pas voler la neige
+      souris.vx *= .9; souris.vy *= .9;
+      couches.forEach(function(c){ if (c.vis && c.W) { c.pas(dt, t, dy); c.dessin(); } });
+    });
+  }
+
+
 
   /* ---------- le bandeau du haut ---------- */
   var nav = document.querySelector(".site-nav");
@@ -77,6 +429,7 @@
     nav.insertBefore(deco, nav.firstChild);
     var cta = nav.querySelector(".sn-cta");
     if (cta) cta.appendChild(svg("nx-hat-cta", "0 0 124 100", '<use href="#nx-hat"/>'));
+    guirlande(nav, deco);                                                     // guirlande LED et boules de Noël
   }
   // la bande au-dessus du bandeau montre toujours le haut du décor : on ne voit jamais la page défiler derrière
   var band = document.createElement("div"); band.className = "nx-topband"; band.setAttribute("aria-hidden", "true");
@@ -87,6 +440,10 @@
   [].slice.call(document.querySelectorAll("[data-bg]")).forEach(function(el){
     var c = (el.getAttribute("data-bg") || "").toLowerCase(); if (BLEU[c]) el.setAttribute("data-bg", BLEU[c]);
   });
+
+  /* ---------- la neige qui tombe et virevolte, sur toute la page (accueil compris) ---------- */
+  var neige = document.createElement("canvas"); neige.className = "nx-neige-tombe"; neige.setAttribute("aria-hidden", "true"); document.body.appendChild(neige);
+  NX_NEIGE(neige, accueil ? {zMin: .12} : {});
 
   if (accueil) return;   // l'accueil a son propre décor (noel.js)
 
@@ -111,29 +468,4 @@
   var foot = document.querySelector("footer");
   if (foot) { var fc = document.createElement("div"); fc.className = "nx-croute nx-croute-haut"; fc.setAttribute("aria-hidden", "true"); foot.insertBefore(fc, foot.firstChild); }
 
-  /* ---------- la neige qui tombe, sur toute la page ---------- */
-  var cv = document.createElement("canvas"); cv.className = "nx-neige-tombe"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
-  if (!cv.getContext) return;
-  var cx = cv.getContext("2d"), W = 0, H = 0, flakes = [], last = 0, dpr = Math.min(2, devicePixelRatio || 1);
-  var spr = document.createElement("canvas"); spr.width = spr.height = 64;
-  (function(){ var g = spr.getContext("2d"), rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    rg.addColorStop(0, "rgba(255,255,255,1)"); rg.addColorStop(.35, "rgba(240,246,255,.75)"); rg.addColorStop(1, "rgba(220,232,255,0)"); g.fillStyle = rg; g.fillRect(0, 0, 64, 64); })();
-  function mk(){ var big = Math.random() < .08; return {x: Math.random() * W, y: Math.random() * H, s: big ? 7 + Math.random() * 9 : 1.5 + Math.random() * 3.6, v: big ? .9 + Math.random() * 1.1 : .3 + Math.random() * .8, a: Math.random() * 6.28, o: big ? .3 + Math.random() * .3 : .4 + Math.random() * .5}; }
-  function size(){
-    W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    flakes = []; for (var q = Math.min(170, Math.round(W * H / 9000)); q--;) flakes.push(mk());
-    draw();
-  }
-  function draw(){
-    cx.clearRect(0, 0, W, H);
-    flakes.forEach(function(p){
-      if (!reduce) { p.a += .015; p.y += p.v; p.x += Math.sin(p.a) * .45; }
-      if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
-      cx.globalAlpha = p.o; cx.drawImage(spr, p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
-    });
-    cx.globalAlpha = 1;
-  }
-  size(); addEventListener("resize", size);
-  if (reduce) return;
-  (function loop(now){ requestAnimationFrame(loop); if (document.hidden || now - last < 30) return; last = now; draw(); })(0);
 })();

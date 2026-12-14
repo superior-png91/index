@@ -10,10 +10,13 @@ html.noel #ouverture.op{margin-top:calc(-1 * (var(--nav-h,64px) + var(--nav-top,
 /* l'échiquier commence sous « Venez au cours » (et sa neige ne touche pas le bouton) */
 html.noel #ouverture.op .op-stage{background:#0b1430;padding-top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 150px)}
 /* le bandeau flotte plus bas qu'avant : l'échiquier est un peu moins haut pour tenir dans l'écran */
-@media (min-width:861px){html.noel #ouverture .op-wrap{max-width:min(660px,calc(100svh - 330px))}}
+/* (sauf en paysage jusqu'à 1300 × 900 : là, la page règle elle-même la taille de l'échiquier) */
+@media (min-width:1301px),(min-width:861px) and (min-height:901px),(min-width:861px) and (orientation:portrait){html.noel #ouverture .op-wrap{max-width:min(660px,calc(100svh - 330px))}}
 @media (max-width:860px){html.noel #ouverture.op .op-stage{padding-top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 96px)}}
 @media (orientation:landscape) and (max-height:900px) and (max-width:1300px){
-  html.noel #ouverture.op .op-stage{padding-top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 50px)}
+  html.noel #ouverture.op .op-stage{padding-top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 88px)}
+  /* l'échiquier, un peu plus petit, passe sous la ligne « a1 » au lieu de la chevaucher */
+  html.noel #ouverture .op-right{zoom:.86}
 }
 /* « a1 · Club d'échecs de loisirs » et les deux boutons, sous le bandeau qui flotte */
 html.noel #ouverture .op-eyebrow,html.noel #ouverture .fi-skip{top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 18px + env(safe-area-inset-top,0px))}
@@ -41,7 +44,6 @@ html.noel .nx-photo::after{content:"";position:absolute;inset:0;background:
 /* ---------- la neige qui tombe : petits flocons derrière, gros flocons flous devant le titre ---------- */
 html.noel .nx-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 html.noel .nx-snow.back{z-index:-1}
-html.noel .nx-snow.front{z-index:4}
 html.noel .nx-fg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 html.noel .nx-fg .nx-flake{position:absolute}
 
@@ -88,3 +90,6 @@ html.noel #ouverture .tz-title .l1{color:#fff6e4;text-shadow:0 0 .1em rgba(255,2
 
 /* la réglette des dates se fige juste sous le bandeau, qui flotte un peu plus bas */
 html.noel .pin-stage{top:calc(var(--nav-h,62px) + var(--nav-top))}
+
+/* la guirlande LED autour du cadre de l'échiquier (sous la neige posée en haut du cadre) */
+html.noel .nx-led-cadre{position:absolute;pointer-events:none;overflow:visible}

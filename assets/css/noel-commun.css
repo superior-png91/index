@@ -33,7 +33,7 @@ html.noel .nx-flake{width:var(--s,44px);height:var(--s,44px);margin:calc(var(--s
 @media (min-width:1041px){
   html.noel{--u:calc(100vw / 1792)}
   /* le bandeau : bleu nuit, plus haut, décollé du haut de l'écran, filet clair en bas, neige posée dessus */
-  html.noel .site-nav{margin-top:calc(55 * var(--u));background:rgba(11,21,50,.86);border-bottom:1px solid rgba(214,196,160,.45);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  html.noel .site-nav{margin-top:var(--nav-top);background:rgba(11,21,50,.86);border-bottom:1px solid rgba(214,196,160,.45);box-shadow:0 10px 30px rgba(0,0,0,.35)}
   html.noel .site-nav .sn-wrap{max-width:none;height:calc(90 * var(--u));padding:0 calc(100 * var(--u)) 0 calc(90 * var(--u))}
   html.noel .nx-navsnow{--k:calc(.8 * var(--u));filter:brightness(.94) drop-shadow(0 1px 1px rgba(0,0,0,.25));left:calc(400 * var(--u));width:calc(100% - 400 * var(--u));-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%);mask-image:linear-gradient(90deg,transparent,#000 3%)}
   /* logo et nom du club */
@@ -64,6 +64,8 @@ html.noel .nx-flake{width:var(--s,44px);height:var(--s,44px);margin:calc(var(--s
 html.noel{--nav-top:22px}
 html.noel .site-nav{top:var(--nav-top)}
 @media (min-width:1041px){html.noel{--nav-top:calc(55 * var(--u))}}
+/* écran peu haut (portable 1280 × 720…) : le bandeau flotte moins bas, pour laisser la place à la page */
+@media (min-width:1041px) and (max-height:820px){html.noel{--nav-top:calc(26 * var(--u))}}
 /* bande fixe au-dessus du menu : le haut du décor, exactement comme à l'arrivée sur la page */
 html.noel .nx-topband{position:fixed;left:0;top:0;width:100%;height:calc(var(--nav-top) + 2px);z-index:49;pointer-events:none;
   --pw:max(100vw,calc(100svh * 2304 / 1296));--ph:calc(var(--pw) * 1296 / 2304);
@@ -91,3 +93,25 @@ html.noel footer{position:relative}
 html.noel .nx-neige-tombe{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none;opacity:.85}
 /* un peu d'air sous l'en-tête, pour que les cristaux de neige ne touchent pas le texte qui suit */
 html.noel .nx-hero{margin-bottom:34px}
+
+/* =====================================================================
+   LA GUIRLANDE LED ET LES BOULES DE NOËL DU BANDEAU (posées par noel-commun.js)
+   ===================================================================== */
+/* la guirlande en festons, accrochée sous le bord du bandeau */
+html.noel .nx-led{position:absolute;left:0;top:calc(100% - 2px);overflow:visible;pointer-events:none}
+html.noel .nx-bulbe .b{fill:var(--c);animation:nx-led var(--t,2.2s) ease-in-out infinite;animation-delay:var(--d,0s)}
+html.noel .nx-bulbe .h{fill:var(--c);opacity:.5;filter:blur(3px);animation:nx-led-halo var(--t,2.2s) ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes nx-led{0%,100%{opacity:1}50%{opacity:.28}}
+@keyframes nx-led-halo{0%,100%{opacity:.6}50%{opacity:0}}
+/* les boules : un fil doré qui descend du haut de l'écran, la boule dans un espace libre du bandeau */
+html.noel .nx-boules{position:absolute;left:0;top:0;width:100%;height:0;pointer-events:none}
+html.noel .nx-boule{position:absolute;width:0;height:0;transform-origin:0 0;will-change:transform}
+html.noel .nx-boule-in{position:absolute;left:0;top:0;transform-origin:0 0;animation:nx-sway var(--p,3.2s) ease-in-out infinite;animation-delay:var(--q,0s)}
+html.noel .nx-boule .fil{position:absolute;left:-.5px;top:0;width:1px;height:var(--fil);background:linear-gradient(rgba(216,181,108,.35),#e2bd73)}
+html.noel .nx-boule svg{position:absolute;left:calc(var(--d) / -2);top:calc(var(--fil) - var(--d) * .075);width:var(--d);height:auto;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+@keyframes nx-sway{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
+html.noel .nx-boule.sous .nx-boule-in{transition:opacity .45s,translate .45s,visibility .45s}
+html.noel .nx-boules.replie .nx-boule.sous .nx-boule-in{opacity:0;translate:0 -14px;visibility:hidden}
+@media (prefers-reduced-motion: reduce){html.noel .nx-bulbe .b,html.noel .nx-bulbe .h,html.noel .nx-boule-in{animation:none}}
+/* le temps d'un test (placement des boules), tous les éléments répondent au pointeur */
+html.noel.nx-sonde *{pointer-events:auto!important}
