@@ -27,6 +27,13 @@ AGENDA_CLUB = `
 26/12/2026 ; fermé ; ; Fermé pour les fêtes de fin d’année
 02/01/2027 ; fermé ; ; Fermé pour les fêtes du Nouvel An
 09/01/2027 ; ouvert ; 14 h – 18 h ; Journée portes ouvertes du Nouvel An
+03/04/2027 ; ouvert ; 14 h – 18 h ; Tournoi de Pâques
+01/05/2027 ; fermé ; ; Fête du Travail, club fermé
+08/05/2027 ; fermé ; ; Victoire 1945, club fermé
+04/09/2027 ; ouvert ; 14 h – 18 h ; Tournoi de l'Estival
+06/11/2027 ; ouvert ; 14 h – 18 h ; Assemblée Générale
+11/12/2027 ; ouvert ; 14 h – 18 h ; Tournoi de Noël
+25/12/2027 ; fermé ; ; Noël, club fermé
 
 `
 

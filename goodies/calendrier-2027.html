@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendrier 2027 · Les Fous d'Étréchy</title>
+<meta name="description" content="Le calendrier 2027 du club d'échecs Les Fous d'Étréchy : les samedis de jeu, les événements du club et les jours fériés, à imprimer en A4.">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Karla:wght@400;500;700&display=swap">
+<style>
+:root{--ebene:#1c1410;--bordeaux:#722F37;--or:#c9a063;--or-pale:#e8cf9a;--ivoire:#fbf6e9;--ligne:#e3d6bd;--gris:#6b6157;--bleu:#24406b;--serif:'Bodoni Moda',Didot,Georgia,serif;--sans:'Karla',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#3a2c22;font-family:var(--sans);color:var(--ebene)}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--ebene);border-bottom:1px solid #5a4636}
+.bar a,.bar button{font:600 14px var(--sans);color:var(--ebene);background:var(--or-pale);border:0;border-radius:999px;padding:10px 16px;text-decoration:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.bar .back{background:transparent;color:var(--or-pale);border:1px solid #7a6048}
+.bar .acts{display:flex;gap:8px;flex-wrap:wrap}
+.pages{padding:20px 0 40px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.sheet{width:210mm;height:297mm;background:var(--ivoire);position:relative;overflow:hidden;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.band{height:128mm;position:relative;flex:none}
+.band img{width:100%;height:100%;object-fit:cover;display:block}
+.band::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.couvband::after{display:none}
+.saison{z-index:1;position:absolute;left:12mm;bottom:8mm;font:italic 600 13mm/1 var(--serif);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.body{flex:1;padding:7mm 11mm 6mm;display:flex;flex-direction:column}
+.tri{font:500 3.4mm var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--bordeaux);margin-bottom:5mm}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;flex:1}
+.mois h3{font:600 9.5mm/1.1 var(--serif);margin-bottom:3mm;border-bottom:.4mm solid var(--or);padding-bottom:1.5mm}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font:700 3.3mm var(--sans);color:var(--gris);padding:1.5mm 0}
+td{font:500 4.6mm/1 var(--sans);text-align:center;height:10.6mm;position:relative}
+td.sam{background:#f3e3bf;font-weight:700}
+th.sam{color:var(--bordeaux)}
+td.dim{color:var(--gris)}
+td.fer{color:var(--bordeaux)}
+td.fer::after{content:"";position:absolute;left:50%;bottom:1.2mm;width:1.4mm;height:1.4mm;margin-left:-.7mm;border-radius:50%;background:var(--bordeaux)}
+td.event{background:var(--bordeaux);color:#fff}
+td.ferme{background:repeating-linear-gradient(135deg,#d9cdb7 0 1mm,#efe5d1 1mm 2mm);color:var(--gris);text-decoration:line-through}
+.mois ul{list-style:none;margin-top:3.5mm;font:400 3.4mm/1.5 var(--sans);color:#3a2f27}
+.mois li b{display:inline-block;min-width:6mm;color:var(--bordeaux)}
+.mois li.ferme b{color:var(--gris)}
+.leg{display:flex;flex-wrap:wrap;gap:2mm 7mm;font:400 3.2mm var(--sans);color:#3a2f27;padding-top:3mm;border-top:.3mm solid var(--ligne)}
+.leg span{display:inline-flex;align-items:center;gap:1.6mm}
+.k{display:inline-block;width:3.4mm;height:3.4mm;border:.2mm solid #c8b89c}
+.k.sam{background:#f3e3bf}.k.event{background:var(--bordeaux);border-color:var(--bordeaux)}
+.k.ferme{background:repeating-linear-gradient(135deg,#d9cdb7 0 .8mm,#efe5d1 .8mm 1.6mm)}
+.k.fer{border:0;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--bordeaux)}
+.pied{display:flex;justify-content:space-between;gap:4mm;margin-top:3mm;font:400 3mm var(--sans);color:var(--gris)}
+.couvband{height:165mm}
+.cbody{background:var(--ebene);color:var(--ivoire);padding:10mm 14mm}
+.cl{font:500 3.2mm var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
+.couv h1{font:600 22mm/1 var(--serif);margin:4mm 0 5mm}
+.couv h1 em{color:var(--or-pale)}
+.ct{font:italic 400 5mm/1.4 var(--serif);color:#e9dfcc;max-width:150mm}
+.cinfo{display:flex;gap:7mm;align-items:center;margin-top:auto}
+.couv .cbody{padding-bottom:12mm}
+.qr{width:30mm;height:30mm;background:#fff;padding:1.5mm;border-radius:2mm}
+.cinfo p{font:400 3.4mm/1.5 var(--sans);color:#e9dfcc}
+.cinfo .site{color:var(--or-pale);font-weight:700}
+.cinfo small{font-size:2.7mm;color:#bfae92}
+@page{size:A4;margin:0}
+@media print{
+ body{background:none} .bar{display:none} .pages{padding:0;gap:0;display:block;zoom:1!important}
+ .sheet{box-shadow:none;break-after:page;page-break-after:always} .sheet:last-child{break-after:auto}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body>
+<nav class="bar"><a class="back" href="../Goodies.html#calendrier-2027">← Retour au site</a>
+<span class="acts"><button type="button" onclick="window.print()">Imprimer</button><a href="calendrier-2027/calendrier-2027-les-fous-d-etrechy.pdf" download="Calendrier-2027-Les-Fous-d-Etrechy.pdf">Télécharger le PDF</a></span></nav>
+<main class="pages" id="pages">
+<section class="sheet couv">
+<div class="band couvband"><img src="calendrier-2027/couverture.jpg" alt=""></div>
+<div class="body cbody">
+<p class="cl">Les Fous d'Étréchy · Club d'échecs</p>
+<h1>Calendrier <em>2027</em></h1>
+<p class="ct">Une année d'échecs à Étréchy : tous les samedis de 14 h à 18 h à la Maison des Associations, tous niveaux, tous âges.</p>
+<div class="cinfo"><img class="qr" src="calendrier-2027/qr.png" alt="QR code vers lesfousdetrechy.fr"><p><b>Maison des Associations</b><br>1 rue du 11 Novembre 1918, Étréchy<br>lfde91580@gmail.com<br><span class="site">lesfousdetrechy.fr</span><br><small>Scannez pour retrouver l'agenda à jour du club.</small></p></div>
+</div></section>
+<section class="sheet">
+<div class="band"><img src="calendrier-2027/t1.jpg" alt="" loading="lazy"><span class="saison">Hiver 2027</span></div>
+<div class="body"><p class="tri">Janvier · Février · Mars</p><div class="grid3"><div class="mois"><h3>Janvier</h3>
+<table><thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th class="sam">S</th><th>D</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="fer">1</td><td class="sam ferme">2</td><td class="dim">3</td></tr><tr><td class="">4</td><td class="">5</td><td class="">6</td><td class="">7</td><td class="">8</td><td class="sam event">9</td><td class="dim">10</td></tr><tr><td class="">11</td><td class="">12</td><td class="">13</td><td class="">14</td><td class="">15</td><td class="sam">16</td><td class="dim">17</td></tr><tr><td class="">18</td><td class="">19</td><td class="">20</td><td class="">21</td><td class="">22</td><td class="sam">23</td><td class="dim">24</td></tr><tr><td class="">25</td><td class="">26</td><td class="">27</td><td class="">28</td><td class="">29</td><td class="sam">30</td><td class="dim">31</td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table>
+<ul><li class="fer"><b>1</b> Jour de l'An</li><li class="ferme"><b>2</b> Club fermé (fêtes du Nouvel An)</li><li class="event"><b>9</b> Portes ouvertes du Nouvel An</li></ul></div><div class="mois"><h3>Février</h3>
+<table><thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th class="sam">S</th><th>D</th></tr></thead><tbody><tr><td class="">1</td><td class="">2</td><td class="">3</td><td class="">4</td><td class="">5</td><td class="sam">6</td><td class="dim">7</td></tr><tr><td class="">8</td><td class="">9</td><td class="">10</td><td class="">11</td><td class="">12</td><td class="sam">13</td><td class="dim">14</td></tr><tr><td class="">15</td><td class="">16</td><td class="">17</td><td class="">18</td><td class="">19</td><td class="sam">20</td><td class="dim">21</td></tr><tr><td class="">22</td><td class="">23</td><td class="">24</td><td class="">25</td><td class="">26</td><td class="sam">27</td><td class="dim">28</td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table>
+<ul></ul></div><div class="mois"><h3>Mars</h3>
+<table><thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th class="sam">S</th><th>D</th></tr></thead><tbody><tr><td class="">1</td><td class="">2</td><td class="">3</td><td class="">4</td><td class="">5</td><td class="sam">6</td><td class="dim">7</td></tr><tr><td class="">8</td><td class="">9</td><td class="">10</td><td class="">11</td><td class="">12</td><td class="sam">13</td><td class="dim">14</td></tr><tr><td class="">15</td><td class="">16</td><td class="">17</td><td class="">18</td><td class="">19</td><td class="sam">20</td><td class="dim">21</td></tr><tr><td class="">22</td><td class="">23</td><td class="">24</td><td class="">25</td><td class="">26</td><td class="sam">27</td><td class="dim">28</td></tr><tr><td class="fer">29</td><td class="">30</td><td class="">31</td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table>
+<ul><li class="fer"><b>29</b> Lundi de Pâques</li></ul></div></div>
+<div class="leg"><span><i class="k sam"></i>Samedi : séance du club, 14 h – 18 h</span><span><i class="k event"></i>Événement du club</span><span><i class="k ferme"></i>Club fermé</span><span><i class="k fer"></i>Jour férié</span></div>
+<p class="pied"><span>Les Fous d'Étréchy · Club d'échecs de loisirs · 1 rue du 11 Novembre 1918, Étréchy</span><span>lesfousdetrechy.fr</span></p></div>
+</section><section class="sheet">
+<div class="band"><img src="calendrier-2027/t2.jpg" alt="" loading="lazy"><span class="saison">Printemps 2027</span></div>
+<div class="body"><p class="tri">Avril · Mai · Juin</p><div class="grid3"><div class="mois"><h3>Avril</h3>
+<table><thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th class="sam">S</th><th>D</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="">1</td><td class="">2</td><td class="sam event">3</td><td class="dim">4</td></tr><tr><td class="">5</td><td class="">6</td><td class="">7</td><td class="">8</td><td class="">9</td><td class="sam">10</td><td class="dim">11</td></tr><tr><td class="">12</td><td class="">13</td><td class="">14</td><td class="">15</td><td class="">16</td><td class="sam">17</td><td class="dim">18</td></tr><tr><td class="">19</td><td class="">20</td><td class="">21</td><td class="">22</td><td class="">23</td><td class="sam">24</td><td class="dim">25</td></tr><tr><td class="">26</td><td class="">27</td><td class="">28</td><td class="">29</td><td class="">30</td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table>
+<ul><li class="event"><b>3</b> Tournoi de Pâques</li></ul></div><div class="mois"><h3>Mai</h3>
+<table><thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th class="sam">S</th><th>D</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="sam fer ferme">1</td><td class="dim">2</td></tr><tr><td class="">3</td><td class="">4</td><td class="">5</td><td class="fer">6</td><td class="">7</td><td class="sam fer ferme">8</td><td class="dim">9</td></tr><tr><td class="">10</td><td class="">11</td><td class="">12</td><td class="">13</td><td class="">14</td><td class="sam">15</td><td class="dim">16</td></tr><tr><td class="fer">17</td><td class="">18</td><td class="">19</td><td class="">20</td><td class="">21</td><td class="sam">22</td><td class="dim">23</td></tr><tr><td class="">24</td><td class="">25</td><td class="">26</td><td class="">27</td><td class="">28</td><td class="sam">29</td><td class="dim">30</td></tr><tr><td class="">31</td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table>
+<ul><li class="ferme"><b>1</b> Fête du Travail · club fermé</li><li class="fer"><b>6</b> Ascension</li><li class="ferme"><b>8</b> Victoire 1945 · club fermé</li><li class="fer"><b>17</b> Lundi de Pentecôte</li></ul></div><div class="mois"><h3>Juin</h3>
+<table><thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th class="sam">S</th><th>D</th></tr></thead><tbody><tr><td class="v"></td><td class="">1</td><td class="">2</td><td class="">3</td><td class="">4</td><td class="sam">5</td><td class="dim">6</td></tr><tr><td class="">7</td><td class="">8</td><td class="">9</td><td class="">10</td><td class="">11</td><td class="sam">12</td><td class="dim">13</td></tr><tr><td class="">14</td><td class="">15</td><td class="">16</td><td class="">17</td><td class="">18</td><td class="sam">19</td><td class="dim">20</td></tr><tr><td class="">21</td><td class="">22</td><td class="">23</td><td class="">24</td><td class="">25</td><td class="sam">26</td><td class="dim">27</td></tr><tr><td class="">28</td><td class="">29</td><td class="">30</td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table>
+<ul></ul></div></div>
+<div class="leg"><span><i class="k sam"></i>Samedi : séance du club, 14 h – 18 h</span><span><i class="k event"></i>Événement du club</span><span><i class="k ferme"></i>Club fermé</span><span><i class="k fer"></i>Jour férié</span></div>
+<p class="pied"><span>Les Fous d'Étréchy · Club d'échecs de loisirs · 1 rue du 11 Novembre 1918, Étréchy</span><span>lesfousdetrechy.fr</span></p></div>
+</section><section class="sheet">
+<div class="band"><img src="calendrier-2027/t3.jpg" alt="" loading="lazy"><span class="saison">Été 2027</span></div>
+<div class="body"><p class="tri">Juillet · Août · Septembre</p><div class="grid3"><div class="mois"><h3>Juillet</h3>
+<table><thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th class="sam">S</th><th>D</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="">1</td><td class="">2</td><td class="sam">3</td><td class="dim">4</td></tr><tr><td class="">5</td><td class="">6</td><td class="">7</td><td class="">8</td><td class="">9</td><td class="sam">10</td><td class="dim">11</td></tr><tr><td class="">12</td><td class="">13</td><td class="fer">14</td><td class="">15</td><td class="">16</td><td class="sam">17</td><td class="dim">18</td></tr><tr><td class="">19</td><td class="">20</td><td class="">21</td><td class="">22</td><td class="">23</td><td class="sam">24</td><td class="dim">25</td></tr><tr><td class="">26</td><td class="">27</td><td class="">28</td><td class="">29</td><td class="">30</td><td class="sam">31</td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table>
+<ul><li class="fer"><b>14</b> Fête nationale</li></ul></div><div class="mois"><h3>Août</h3>
+<table><thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th class="sam">S</th><th>D</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="dim">1</td></tr><tr><td class="">2</td><td class="">3</td><td class="">4</td><td class="">5</td><td class="">6</td><td class="sam">7</td><td class="dim">8</td></tr><tr><td class="">9</td><td class="">10</td><td class="">11</td><td class="">12</td><td class="">13</td><td class="sam">14</td><td class="dim fer">15</td></tr><tr><td class="">16</td><td class="">17</td><td class="">18</td><td class="">19</td><td class="">20</td><td class="sam">21</td><td class="dim">22</td></tr><tr><td class="">23</td><td class="">24</td><td class="">25</td><td class="">26</td><td class="">27</td><td class="sam">28</td><td class="dim">29</td></tr><tr><td class="">30</td><td class="">31</td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table>
+<ul><li class="fer"><b>15</b> Assomption</li></ul></div><div class="mois"><h3>Septembre</h3>
+<table><thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th class="sam">S</th><th>D</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="">1</td><td class="">2</td><td class="">3</td><td class="sam event">4</td><td class="dim">5</td></tr><tr><td class="">6</td><td class="">7</td><td class="">8</td><td class="">9</td><td class="">10</td><td class="sam">11</td><td class="dim">12</td></tr><tr><td class="">13</td><td class="">14</td><td class="">15</td><td class="">16</td><td class="">17</td><td class="sam">18</td><td class="dim">19</td></tr><tr><td class="">20</td><td class="">21</td><td class="">22</td><td class="">23</td><td class="">24</td><td class="sam">25</td><td class="dim">26</td></tr><tr><td class="">27</td><td class="">28</td><td class="">29</td><td class="">30</td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table>
+<ul><li class="event"><b>4</b> Tournoi de l'Estival</li></ul></div></div>
+<div class="leg"><span><i class="k sam"></i>Samedi : séance du club, 14 h – 18 h</span><span><i class="k event"></i>Événement du club</span><span><i class="k ferme"></i>Club fermé</span><span><i class="k fer"></i>Jour férié</span></div>
+<p class="pied"><span>Les Fous d'Étréchy · Club d'échecs de loisirs · 1 rue du 11 Novembre 1918, Étréchy</span><span>lesfousdetrechy.fr</span></p></div>
+</section><section class="sheet">
+<div class="band"><img src="calendrier-2027/t4.jpg" alt="" loading="lazy"><span class="saison">Automne 2027</span></div>
+<div class="body"><p class="tri">Octobre · Novembre · Décembre</p><div class="grid3"><div class="mois"><h3>Octobre</h3>
+<table><thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th class="sam">S</th><th>D</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="">1</td><td class="sam">2</td><td class="dim">3</td></tr><tr><td class="">4</td><td class="">5</td><td class="">6</td><td class="">7</td><td class="">8</td><td class="sam">9</td><td class="dim">10</td></tr><tr><td class="">11</td><td class="">12</td><td class="">13</td><td class="">14</td><td class="">15</td><td class="sam">16</td><td class="dim">17</td></tr><tr><td class="">18</td><td class="">19</td><td class="">20</td><td class="">21</td><td class="">22</td><td class="sam">23</td><td class="dim">24</td></tr><tr><td class="">25</td><td class="">26</td><td class="">27</td><td class="">28</td><td class="">29</td><td class="sam">30</td><td class="dim">31</td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table>
+<ul></ul></div><div class="mois"><h3>Novembre</h3>
+<table><thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th class="sam">S</th><th>D</th></tr></thead><tbody><tr><td class="fer">1</td><td class="">2</td><td class="">3</td><td class="">4</td><td class="">5</td><td class="sam event">6</td><td class="dim">7</td></tr><tr><td class="">8</td><td class="">9</td><td class="">10</td><td class="fer">11</td><td class="">12</td><td class="sam">13</td><td class="dim">14</td></tr><tr><td class="">15</td><td class="">16</td><td class="">17</td><td class="">18</td><td class="">19</td><td class="sam">20</td><td class="dim">21</td></tr><tr><td class="">22</td><td class="">23</td><td class="">24</td><td class="">25</td><td class="">26</td><td class="sam">27</td><td class="dim">28</td></tr><tr><td class="">29</td><td class="">30</td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table>
+<ul><li class="fer"><b>1</b> Toussaint</li><li class="event"><b>6</b> Assemblée générale</li><li class="fer"><b>11</b> Armistice</li></ul></div><div class="mois"><h3>Décembre</h3>
+<table><thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th class="sam">S</th><th>D</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="">1</td><td class="">2</td><td class="">3</td><td class="sam">4</td><td class="dim">5</td></tr><tr><td class="">6</td><td class="">7</td><td class="">8</td><td class="">9</td><td class="">10</td><td class="sam event">11</td><td class="dim">12</td></tr><tr><td class="">13</td><td class="">14</td><td class="">15</td><td class="">16</td><td class="">17</td><td class="sam">18</td><td class="dim">19</td></tr><tr><td class="">20</td><td class="">21</td><td class="">22</td><td class="">23</td><td class="">24</td><td class="sam fer ferme">25</td><td class="dim">26</td></tr><tr><td class="">27</td><td class="">28</td><td class="">29</td><td class="">30</td><td class="">31</td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table>
+<ul><li class="event"><b>11</b> Tournoi de Noël</li><li class="ferme"><b>25</b> Noël · club fermé</li></ul></div></div>
+<div class="leg"><span><i class="k sam"></i>Samedi : séance du club, 14 h – 18 h</span><span><i class="k event"></i>Événement du club</span><span><i class="k ferme"></i>Club fermé</span><span><i class="k fer"></i>Jour férié</span></div>
+<p class="pied"><span>Les Fous d'Étréchy · Club d'échecs de loisirs · 1 rue du 11 Novembre 1918, Étréchy</span><span>lesfousdetrechy.fr</span></p></div>
+</section>
+</main>
+<script>
+(function(){var p=document.getElementById('pages');function f(){var w=document.documentElement.clientWidth-24,s=Math.min(1,w/793.7);p.style.zoom=s<1?s:'';}f();window.addEventListener('resize',f);
+window.addEventListener('beforeprint',function(){p.style.zoom='';});window.addEventListener('afterprint',f);})();
+</script>
+</body></html>
