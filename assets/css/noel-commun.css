@@ -1,0 +1,93 @@
+/* =====================================================================
+   LES FOUS D'ÉTRÉCHY · habillage de Noël commun à toutes les pages
+   Chargé par toutes les pages de Noël (accueil compris), après les styles du site.
+   Les décors sont posés par assets/js/noel-commun.js et ne captent jamais les clics.
+   ===================================================================== */
+html.noel{--nx-nuit:#081026;--nx-bleu:#14214a;--nx-rouge:#c8102e;--nx-neige:#f4f8ff}
+
+/* ---------- la barre du menu : bleu nuit, neige sur le bord, branches de sapin aux coins ---------- */
+html.noel .site-nav{background:rgba(9,16,38,.86);border-bottom-color:rgba(211,162,74,.38)}
+html.noel .nx-navdeco{position:absolute;inset:0;pointer-events:none;z-index:-1}
+html.noel .nx-navdeco svg{position:absolute;display:block;overflow:visible}
+html.noel .nx-navsnow{position:absolute;left:0;width:100%;--k:.7px;top:calc(-72 * var(--k));height:calc(110 * var(--k));background:url(../img/noel-neige.png) 0 0/auto 100% repeat-x}
+/* le bonnet de Père Noël sur « Nous rejoindre » */
+html.noel .site-nav .sn-cta{position:relative}
+html.noel .nx-hat-cta{position:absolute;right:-18px;top:-10px;width:50px;height:auto;transform:rotate(14deg);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+html.noel .site-nav{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* le menu « flotte » un peu sous le haut de l'écran à l'arrivée, avec le décor visible au-dessus ; il remonte se coller en haut au défilement */
+html.noel .site-nav{margin-top:22px}
+html.noel .site-nav{background:rgba(9,16,40,.72)}
+
+/* ---------- les couleurs de l'accueil de Noël : les bois bruns deviennent bleu nuit, l'or et l'ivoire restent ---------- */
+html.noel{--ebene:#070c20;--noyer:#0b1430;--noyer-2:#111d42;--acajou:#15224d;--line:#2a3a66;--ombre:#44547e}
+html.noel .site-nav,html.noel .site-menu,html.noel .site-foot{--sn-ebene:#070c20;--sn-noyer:#0b1430;--sn-line:#2a3a66}
+
+/* flocons dorés qui scintillent */
+html.noel .nx-flake{width:var(--s,44px);height:var(--s,44px);margin:calc(var(--s,44px) / -2) 0 0 calc(var(--s,44px) / -2);filter:drop-shadow(0 0 8px rgba(255,214,140,.75));animation:nx-spin var(--d,26s) linear infinite,nx-pulse 3.6s ease-in-out infinite;animation-delay:0s,var(--p,0s)}
+@keyframes nx-spin{to{rotate:360deg}}
+@keyframes nx-pulse{0%,100%{opacity:.95}50%{opacity:.55}}
+
+/* =====================================================================
+   BANDEAU DU HAUT À L'IDENTIQUE DE LA MAQUETTE (1 unité --u = 1 pixel de la maquette de 1792 px)
+   ===================================================================== */
+@media (min-width:1041px){
+  html.noel{--u:calc(100vw / 1792)}
+  /* le bandeau : bleu nuit, plus haut, décollé du haut de l'écran, filet clair en bas, neige posée dessus */
+  html.noel .site-nav{margin-top:calc(55 * var(--u));background:rgba(11,21,50,.86);border-bottom:1px solid rgba(214,196,160,.45);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  html.noel .site-nav .sn-wrap{max-width:none;height:calc(90 * var(--u));padding:0 calc(100 * var(--u)) 0 calc(90 * var(--u))}
+  html.noel .nx-navsnow{--k:calc(.8 * var(--u));filter:brightness(.94) drop-shadow(0 1px 1px rgba(0,0,0,.25));left:calc(400 * var(--u));width:calc(100% - 400 * var(--u));-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%);mask-image:linear-gradient(90deg,transparent,#000 3%)}
+  /* logo et nom du club */
+  html.noel .site-nav .sn-brand{gap:calc(16 * var(--u))}
+  html.noel .site-nav .sn-logo{width:calc(64 * var(--u));height:calc(64 * var(--u));border:2px solid #d9b36a;box-shadow:0 0 0 calc(3 * var(--u)) rgba(217,179,106,.25),0 6px 14px rgba(0,0,0,.45)}
+  html.noel .site-nav .sn-brand span:not(.sn-logo){display:inline;font-size:calc(27 * var(--u));color:#f3dfae}
+  /* les rubriques, en lettres à empattements */
+  html.noel .site-nav .sn-gnav{gap:calc(52 * var(--u))}
+  html.noel .site-nav .sn-dd-btn{padding:calc(10 * var(--u)) calc(4 * var(--u));font:500 calc(21 * var(--u))/1.2 var(--display);color:#f1d9a6;gap:calc(12 * var(--u))}
+  html.noel .site-nav .sn-dd-btn:hover,html.noel .site-nav .sn-dd.open .sn-dd-btn{background:none;color:#fff3d6}
+  html.noel .site-nav .sn-chev{width:calc(12 * var(--u));height:calc(12 * var(--u))}
+  /* « Nous rejoindre » : bouton doré bombé, neige dessus, bonnet au bout */
+  html.noel .site-nav .sn-gnav .sn-cta{margin-left:calc(-6 * var(--u));height:calc(57 * var(--u));padding:0 calc(36 * var(--u));font:500 calc(21 * var(--u))/1 var(--display);color:#1b130c;
+    background:linear-gradient(180deg,#fbe3ab 0%,#e8c27c 45%,#c9944a 100%);box-shadow:inset 0 2px 0 rgba(255,250,230,.7),inset 0 -3px 6px rgba(120,70,20,.35),0 6px 16px rgba(0,0,0,.4)}
+  html.noel .site-nav .sn-gnav .sn-cta::before{content:"";position:absolute;left:calc(4 * var(--u));right:calc(30 * var(--u));--k:calc(.85 * var(--u));top:calc(-72 * var(--k));height:calc(110 * var(--k));pointer-events:none;
+    background:url(../img/noel-neige.png) -40px 0/auto 100% repeat-x;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  html.noel .nx-hat-cta{width:calc(92 * var(--u));right:calc(-42 * var(--u));top:calc(-46 * var(--u));transform:rotate(16deg)}
+  /* le rond bleu, cerclé d'or */
+  html.noel .site-nav .sn-gnav .sn-fb{margin-left:calc(-4 * var(--u));padding:calc(3 * var(--u));border:2px solid #c9a35b;background:rgba(11,21,50,.6)}
+  html.noel .site-nav .sn-gnav .sn-fb-ic{width:calc(44 * var(--u));height:calc(44 * var(--u))}
+  html.noel .site-nav .sn-gnav .sn-fb-ic svg{width:calc(24 * var(--u));height:calc(24 * var(--u))}
+}
+@media (max-width:760px){html.noel .nx-hat-cta{width:40px;right:-14px;top:-18px}}
+@media (prefers-reduced-motion: reduce){html.noel .nx-flake{animation:none}}
+
+/* le bandeau reste figé à sa place pendant tout le défilement (molette, doigt, barre) :
+   il « colle » au même écart du haut que celui de l'arrivée, sans remonter */
+html.noel{--nav-top:22px}
+html.noel .site-nav{top:var(--nav-top)}
+@media (min-width:1041px){html.noel{--nav-top:calc(55 * var(--u))}}
+/* bande fixe au-dessus du menu : le haut du décor, exactement comme à l'arrivée sur la page */
+html.noel .nx-topband{position:fixed;left:0;top:0;width:100%;height:calc(var(--nav-top) + 2px);z-index:49;pointer-events:none;
+  --pw:max(100vw,calc(100svh * 2304 / 1296));--ph:calc(var(--pw) * 1296 / 2304);
+  background-repeat:no-repeat;background-size:var(--pw) var(--ph);background-position:calc((100vw - var(--pw)) / 2) calc((100svh - var(--ph)) / 2)}
+
+/* =====================================================================
+   LES AUTRES PAGES
+   ===================================================================== */
+/* l'en-tête : le décor peint, assombri à gauche (là où est le texte), fondu en bas dans la couleur de la page */
+html.noel .nx-hero{position:relative;isolation:isolate}
+html.noel .nx-hero-fond{position:absolute;inset:0;z-index:-1;pointer-events:none;background:center 42%/cover no-repeat}
+html.noel .nx-hero-fond::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(7,12,32,.94) 0%,rgba(7,12,32,.82) 38%,rgba(7,12,32,.45) 75%,rgba(7,12,32,.3) 100%),
+  linear-gradient(180deg,rgba(7,12,32,.35) 0%,rgba(7,12,32,0) 30%,rgba(7,12,32,0) 70%,var(--noyer) 100%)}
+html.noel .nx-hero > .nx-flake{position:absolute;z-index:1;pointer-events:none}
+@media (max-width:760px){html.noel .nx-hero > .nx-flake{display:none}html.noel .nx-hero-fond::after{background:linear-gradient(180deg,rgba(7,12,32,.7),rgba(7,12,32,.88) 60%,var(--noyer))}}
+/* la croûte de neige : en bas de l'en-tête, en haut du pied de page */
+html.noel .nx-croute{position:absolute;left:0;right:0;--k:.9px;height:calc(110 * var(--k));pointer-events:none;z-index:3;
+  background:url(../img/noel-neige.png) 0 0/auto 100% repeat-x;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+/* la neige déborde sous l'en-tête : elle ne touche pas les boutons et pastilles du bas de l'en-tête */
+html.noel .nx-croute-bas{bottom:calc(-62 * var(--k))}
+html.noel .nx-croute-haut{top:calc(-72 * var(--k))}
+html.noel footer{position:relative}
+/* la neige qui tombe, par-dessus la page mais sous le bandeau */
+html.noel .nx-neige-tombe{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none;opacity:.85}
+/* un peu d'air sous l'en-tête, pour que les cristaux de neige ne touchent pas le texte qui suit */
+html.noel .nx-hero{margin-bottom:34px}

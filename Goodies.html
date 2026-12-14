@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script src="assets/js/noel-dates.js?v=1"></script><!-- NOËL : période d'affichage (15/12/2026 → 6/01/2027) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Goodies du club · Les Fous d&#x27;Étréchy</title>
 <meta name="description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, le guide mémoire des ouvertures, le marque-page et le calendrier 2027.">
@@ -22,6 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Karla:wght@400;500;700&family=DM+Mono:wght@400;500&family=Noto+Sans+Symbols+2&display=swap">
 <link rel="stylesheet" href="assets/css/site.css?v=4">
 <link rel="stylesheet" href="assets/css/entete.css?v=2">
+<link rel="stylesheet" href="assets/css/noel-commun.css?v=1"><!-- NOËL : actif seulement pendant la période de noel-dates.js -->
 <style>
 /* ---------- GOODIES : en-tête sombre, vague dorée, fond érable, fiches ivoire encadrées d'ébène ---------- */
 :root{--ivoire-g:#F5EFE0;--ivoire-g2:#FBF6E9;--bordeaux:#722F37;--bordeaux-2:#4F1F25;--ligne-g:#D8CDB8}
@@ -289,6 +291,7 @@
 <footer data-site="foot"></footer>
 <script src="agenda.txt"></script>
 <script src="assets/js/site.js?v=19"></script>
+<script src="assets/js/noel-commun.js?v=1"></script>
 <button type="button" class="to-top off" id="toTop" aria-label="Revenir en haut de la page" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>!function(){var b=document.getElementById("toTop");if(!b)return;b.hidden=!1;var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches,w=!1;function f(){w=!1;(function(t){var g=document.querySelector(".sf-diag"),l=0;if(g){t.style.setProperty("--lift","0px");var a=t.getBoundingClientRect(),c=g.getBoundingClientRect();if(c.right>a.left-8&&c.left<a.right+8&&c.bottom>a.top-8&&c.top<a.bottom+8)l=a.bottom-c.top+10}t.style.setProperty("--lift",Math.max(0,l)+"px")})(b);var m=document.querySelector('[aria-controls="siteMenu"]');b.classList.toggle("off",window.scrollY<.9*window.innerHeight||!!(m&&m.getAttribute("aria-expanded")==="true"))}window.addEventListener("scroll",function(){w||(w=!0,requestAnimationFrame(f))},{passive:!0});window.addEventListener("resize",f);var m0=document.querySelector('[aria-controls="siteMenu"]');m0&&window.MutationObserver&&new MutationObserver(f).observe(m0,{attributes:!0,attributeFilter:["aria-expanded"]});b.addEventListener("click",function(){window.scrollTo({top:0,behavior:r?"auto":"smooth"})});f()}();</script>
 </body>

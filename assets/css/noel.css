@@ -1,0 +1,90 @@
+/* =====================================================================
+   LES FOUS D'ÉTRÉCHY · habillage de Noël de la page d'accueil
+   Chargé uniquement par index.html, après noel-commun.css.
+   Adapté à l'ouverture actuelle (la partie de l'Opéra sur l'échiquier, le grand titre par-dessus).
+   Le décor est posé par assets/js/noel.js et ne capte jamais les clics (pointer-events:none).
+   ===================================================================== */
+
+/* ---------- l'ouverture passe sous le bandeau : le décor commence tout en haut de l'écran ---------- */
+html.noel #ouverture.op{margin-top:calc(-1 * (var(--nav-h,64px) + var(--nav-top,22px)));background:var(--nx-nuit)}
+/* l'échiquier commence sous « Venez au cours » (et sa neige ne touche pas le bouton) */
+html.noel #ouverture.op .op-stage{background:#0b1430;padding-top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 150px)}
+/* le bandeau flotte plus bas qu'avant : l'échiquier est un peu moins haut pour tenir dans l'écran */
+@media (min-width:861px){html.noel #ouverture .op-wrap{max-width:min(660px,calc(100svh - 330px))}}
+@media (max-width:860px){html.noel #ouverture.op .op-stage{padding-top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 96px)}}
+@media (orientation:landscape) and (max-height:900px) and (max-width:1300px){
+  html.noel #ouverture.op .op-stage{padding-top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 50px)}
+}
+/* « a1 · Club d'échecs de loisirs » et les deux boutons, sous le bandeau qui flotte */
+html.noel #ouverture .op-eyebrow,html.noel #ouverture .fi-skip{top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 18px + env(safe-area-inset-top,0px))}
+html.noel #ouverture .fi-skip.fi-cours{top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 18px + 52px + env(safe-area-inset-top,0px))}
+html.noel #ouverture .op-eyebrow{color:#ead3a2}
+html.noel #ouverture .op-eyebrow .g{border-color:#d3a24a;background:rgba(11,21,50,.75);color:#f5ebd8}
+/* les boutons : ovales, contour doré fin, fond bleu nuit translucide */
+html.noel #ouverture .fi-skip{color:#f2d69c;border:1.5px solid #d8b56c;background:rgba(10,18,44,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+html.noel #ouverture .fi-skip:hover,html.noel #ouverture .fi-skip:focus-visible{background:#d8b56c;color:#0b1532}
+
+/* ---------- le décor peint (image), posé comme une photo de fond qui couvre l'écran ---------- */
+html.noel .nx-photo{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#0b1430;pointer-events:none;container-type:size}
+html.noel .nx-plate{position:absolute;--pw:max(100cqw,calc(100cqh * 2304 / 1296));--ph:calc(var(--pw) * 1296 / 2304);width:var(--pw);height:var(--ph);left:calc((100cqw - var(--pw)) / 2);top:calc((100cqh - var(--ph)) / 2);background:center/100% 100% no-repeat}
+/* le mot sur le panneau de bois de l'image (positions en % de l'image) */
+html.noel .nx-panneau{position:absolute;left:10.3%;top:46.2%;translate:-50% -50%;rotate:4deg;white-space:nowrap;display:flex;align-items:center;gap:.35em;font-family:var(--display);font-weight:500;font-size:calc(var(--pw) * .0188);letter-spacing:.01em;line-height:1;
+  color:#e9c98c;text-shadow:0 -1px 0 rgba(20,8,0,.75),0 1px 0 rgba(255,236,190,.35),0 0 .25em rgba(30,12,2,.55)}
+html.noel .nx-panneau{transition:opacity .4s}
+html.noel .nx-panneau.cache{opacity:0}
+html.noel .nx-panneau b{font-weight:300;font-family:var(--body);font-size:.95em;translate:0 -.04em}
+/* un voile bleu nuit : léger partout, plus marqué au centre, pour que le titre, la carte et l'échiquier ressortent */
+html.noel .nx-photo::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse 46% 40% at 50% 56%,rgba(8,14,36,.55),rgba(8,14,36,0) 78%),
+  linear-gradient(180deg,rgba(8,14,36,.18),rgba(8,14,36,.1) 50%,rgba(8,14,36,.3))}
+
+/* ---------- la neige qui tombe : petits flocons derrière, gros flocons flous devant le titre ---------- */
+html.noel .nx-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+html.noel .nx-snow.back{z-index:-1}
+html.noel .nx-snow.front{z-index:4}
+html.noel .nx-fg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+html.noel .nx-fg .nx-flake{position:absolute}
+
+/* ---------- le filet doré avec son flocon, sous « a1 · Club d'échecs de loisirs » ---------- */
+html.noel .nx-rule{position:absolute;left:50%;top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 18px + 44px + env(safe-area-inset-top,0px));translate:-50% 0;width:min(470px,60vw);height:20px;z-index:6;pointer-events:none}
+@media (max-width:1100px){html.noel .nx-rule{display:none}}
+
+/* ---------- la carte de la partie : bleu nuit, un peu de neige sur le haut ---------- */
+html.noel #ouverture .op-card{position:relative;background:rgba(9,16,40,.66);border-color:rgba(236,201,127,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 24px 50px -20px rgba(0,0,0,.7)}
+html.noel #ouverture .op-card::before{content:"";position:absolute;left:10px;right:10px;--k:.6px;top:calc(-72 * var(--k) - 1px);height:calc(110 * var(--k));pointer-events:none;
+  background:url(../img/noel-neige.png) -620px 0/auto 100% repeat-x;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+
+/* ---------- l'échiquier : un fond bleu nuit et le cadre (bois et filet doré) posés derrière lui, qui ne s'estompent pas,
+   avec un bourrelet de neige sur le haut du cadre. Au début du défilement, les cases sont encore pâles (effet d'origine) :
+   on voit ainsi un échiquier sombre dans son cadre, et non le décor à travers. ---------- */
+html.noel #ouverture .op-in{position:relative}
+html.noel .nx-board-back{position:absolute;pointer-events:none;background:#0a1228;--f:clamp(8px,1.5vw,15px);
+  box-shadow:0 0 0 clamp(6px,1.2vw,12px) #3a2414,0 0 0 var(--f) #d3a24a,0 40px 70px rgba(0,0,0,.65),0 0 90px rgba(255,190,90,.14)}
+html.noel .nx-board-back::after{content:"";position:absolute;--k:.66px;left:calc(-1 * var(--f) - 5px);right:calc(-1 * var(--f) - 5px);top:calc(-1 * var(--f) - 72 * var(--k) + 2px);height:calc(110 * var(--k));
+  background:url(../img/noel-neige.png) -300px 0/auto 100% repeat-x;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+html.noel #ouverture.nx-avec-fond .op-board{box-shadow:none}
+
+/* ---------- le titre : bonnet sur le « o » de « Fous », « d'Étréchy » qui luit ---------- */
+html.noel #ouverture .tz-title{position:relative}
+html.noel .nx-hat-o{position:absolute;left:var(--hx,0);top:var(--hy,0);width:.6em;height:auto;transform:rotate(9deg);pointer-events:none;filter:drop-shadow(0 .03em .05em rgba(0,0,0,.5));animation:nx-hatdrop 1s cubic-bezier(.3,1.5,.5,1) both;animation-delay:1.4s}
+@keyframes nx-hatdrop{from{transform:translateY(-1.2em) rotate(-25deg);opacity:0}to{transform:rotate(9deg);opacity:1}}
+html.noel.intro-on .nx-hat-o{animation-play-state:paused}
+/* « d'Étréchy » : lettres évidées dorées, plus épaisses et lumineuses */
+html.noel #ouverture .tz-title .l2,html.noel #ouverture .tz-title .l2 .ch{color:rgba(236,201,127,.1);-webkit-text-stroke:2.4px #f2d28c}
+html.noel #ouverture .tz-title .l2{filter:drop-shadow(0 0 2px rgba(255,214,140,.9)) drop-shadow(0 0 .12em rgba(255,170,60,.6)) drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+html.noel #ouverture .tz-title .l1{color:#fff6e4;text-shadow:0 0 .1em rgba(255,214,150,.55),0 .04em .12em rgba(0,0,0,.45)}
+@media (max-width:760px){html.noel #ouverture .tz-title .l2,html.noel #ouverture .tz-title .l2 .ch{-webkit-text-stroke-width:1.6px}}
+
+/* ---------- petits écrans : on garde l'essentiel ---------- */
+@media (max-width:760px){
+  html.noel .nx-fg .nx-flake:nth-child(n+4){display:none}
+  html.noel .nx-fg .nx-flake{scale:.6}
+}
+@media (prefers-reduced-motion: reduce){
+  html.noel .nx-hat-o{animation:none}
+}
+
+/* la réglette des dates se fige juste sous le bandeau, qui flotte un peu plus bas */
+html.noel .pin-stage{top:calc(var(--nav-h,62px) + var(--nav-top))}
