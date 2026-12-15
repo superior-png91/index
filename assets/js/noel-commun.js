@@ -32,6 +32,8 @@
     '<filter id="nxGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
     '<filter id="nxWin" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
     '<radialGradient id="nxLight"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffd877"/><stop offset="1" stop-color="#ff9d2e"/></radialGradient>' +
+    ["#ffd36b", "#ff4d5e", "#8dffb0", "#7fd3ff", "#fff1cf", "#ff9f43"].map(function(c, i){
+      return '<radialGradient id="nxLed' + i + '"><stop offset="0" stop-color="' + c + '" stop-opacity=".9"/><stop offset=".45" stop-color="' + c + '" stop-opacity=".35"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>'; }).join("") +
     '<radialGradient id="nxHalo"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset=".35" stop-color="#ff9c35" stop-opacity=".28"/><stop offset="1" stop-color="#ff8a20" stop-opacity="0"/></radialGradient>' +
     '<radialGradient id="nxFlameGlow"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffc85a" stop-opacity=".7"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient>' +
     '<linearGradient id="nxGold" gradientUnits="userSpaceOnUse" x1="-50" y1="-50" x2="50" y2="50"><stop offset="0" stop-color="#fff3cc"/><stop offset=".45" stop-color="#ecc97f"/><stop offset="1" stop-color="#b8812f"/></linearGradient>' +
@@ -156,7 +158,7 @@
           var a = Math.atan2(dy, dx) * 180 / Math.PI + 90, c = COUL[k % COUL.length];
           // l'allumage de chaque LED est piloté par le programmateur (jeux de lumière au hasard)
           bulbes += '<g class="nx-bulbe" data-c="' + (k % COUL.length) + '" style="--c:' + c + '" transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + a.toFixed(1) + ')">' +
-            '<circle class="h" cx="0" cy="8" r="10"/>' +
+            '<circle class="h" cx="0" cy="8" r="12.5" fill="url(#nxLed' + (k % COUL.length) + ')"/>' +
             '<rect x="-2.2" y="-1" width="4.4" height="4" rx="1" fill="#1d2a1d"/>' +
             '<path class="b" d="M0 2.6c3.1 0 3.4 3.6 3.4 6 0 2.8-1.6 4.9-3.4 4.9S-3.4 11.4-3.4 8.6c0-2.4.3-6 3.4-6z"/>' +
             '<ellipse cx="-1.1" cy="6.4" rx=".9" ry="1.8" fill="#fff" opacity=".55"/></g>';
@@ -575,7 +577,7 @@
 
   /* ---------- la neige qui tombe et virevolte, sur toute la page (accueil compris) ---------- */
   var neige = document.createElement("canvas"); neige.className = "nx-neige-tombe"; neige.setAttribute("aria-hidden", "true"); document.body.appendChild(neige);
-  NX_NEIGE(neige, accueil ? {zMin: .12} : {});
+  NX_NEIGE(neige, {});
 
   if (accueil) return;   // l'accueil a son propre décor (noel.js)
 

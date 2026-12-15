@@ -3,7 +3,6 @@
    Chargé uniquement par index.html, après site.js et noel-commun.js.
    Sur l'ouverture (la partie de l'Opéra sur l'échiquier) :
    - le décor peint (village enneigé, lanterne, roi et cavalier en bois, cadeaux) avec « ÉTRÉCHY → » sur le panneau ;
-   - la neige lointaine derrière l'échiquier (la neige de devant est celle de toute la page) ;
    - une guirlande LED autour du cadre de l'échiquier ;
    - des flocons dorés, le filet doré sous « a1 », le bonnet sur le « o » de « Fous ».
    Le menu (neige, bonnet sur « Nous rejoindre ») et la bande du haut sont gérés par noel-commun.js.
@@ -37,26 +36,36 @@
   var pan = ph.querySelector(".nx-panneau"), card = document.getElementById("opCard");
   function checkPan(){
     if (!pan || !card) return;
-    var a = pan.getBoundingClientRect(), b = card.getBoundingClientRect(), m = 10;
-    var hit = a.right > b.left - m && a.left < b.right + m && a.bottom > b.top - m && a.top < b.bottom + m;
-    pan.classList.toggle("cache", hit || a.left < 4);          // masqué aussi s'il sort de l'écran à gauche
+    // si l'écran coupe le début du mot, on le décale un peu vers la droite (il reste sur la planche du panneau)
+    pan.style.marginLeft = "0px";
+    var a = pan.getBoundingClientRect();
+    if (a.left < 6 && a.left > -22) { pan.style.marginLeft = (6 - a.left).toFixed(1) + "px"; a = pan.getBoundingClientRect(); }
+    // masqué seulement si la carte recouvre vraiment les lettres : le mot est penché (9,6°) et vu en perspective,
+    // on teste donc des points le long du bas réel des lettres, pas le rectangle qui l'englobe
+    var b = card.getBoundingClientRect(), fs = parseFloat(getComputedStyle(pan).fontSize) || 20;
+    var th = 9.6 * Math.PI / 180, w = pan.offsetWidth * Math.cos(23 * Math.PI / 180), cx = (a.left + a.right) / 2, cy = (a.top + a.bottom) / 2, hit = false;
+    for (var k = 0; k <= 6; k++) {
+      // bas des capitales (≈ 0,35 em sous le milieu) ; la flèche, au bout, est centrée sur la ligne : son bas est plus haut
+      var u = k / 6 - .5, bas = u > .3 ? .15 : .35, x = cx + u * w * Math.cos(th), y = cy + u * w * Math.sin(th) + fs * bas * Math.cos(th);
+      if (x > b.left && x < b.right && y > b.top + 3 && y < b.bottom) hit = true;
+    }
+    pan.classList.toggle("cache", hit || a.left < 0 || a.right > innerWidth);   // masqué aussi s'il sort de l'écran
   }
   addEventListener("resize", checkPan); addEventListener("load", checkPan); setTimeout(checkPan, 50); setTimeout(checkPan, 1500);
   if ("ResizeObserver" in window && card) new ResizeObserver(checkPan).observe(card);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(checkPan);
 
   /* ---------- 2. la neige de fond (derrière l'échiquier et la carte) ---------- */
-  var back = document.createElement("canvas"); back.className = "nx-snow back"; back.setAttribute("aria-hidden", "true");
-  stage.insertBefore(back, ph.nextSibling);
+  // (la neige est une seule couche, celle de toute la page, posée par noel-commun.js : c'est bien plus léger)
 
   /* ---------- 3. les flocons dorés, dans les coins laissés libres ---------- */
   var fg = document.createElement("div"); fg.className = "nx-fg"; fg.setAttribute("aria-hidden", "true");
   [[9, 27, 46, 30, 0], [24, 37, 30, 22, -1.2], [4, 46, 26, 26, -2], [33, 90, 36, 34, -.6], [14, 86, 26, 24, -2.4], [96, 52, 32, 32, -1.6], [43, 21, 26, 20, -3]].forEach(function(p){
-    var s = svg("nx-flake", "-50 -50 100 100", '<use href="#nx-flake"/>');
+    var s = svg("nx-flake", "-50 -50 100 100", '<circle r="46" fill="url(#nxHalo)" opacity=".5"/><use href="#nx-flake"/>');
     s.setAttribute("style", "left:" + p[0] + "%;top:" + p[1] + "%;--s:" + p[2] + "px;--d:" + p[3] + "s;--p:" + p[4] + "s");
     fg.appendChild(s);
   });
-  stage.insertBefore(fg, back.nextSibling);
+  stage.insertBefore(fg, ph.nextSibling);
 
   /* ---------- 4. le filet doré avec son flocon, sous « a1 · Club d'échecs de loisirs » ---------- */
   stage.appendChild(svg("nx-rule", "0 0 470 20",
@@ -85,7 +94,7 @@
         for (var i = 0; i < n; i++) {
           var t = (i + .5) / n, x = c[0] + (c[2] - c[0]) * t, y = c[1] + (c[3] - c[1]) * t;
           out += '<g class="nx-bulbe" data-c="' + (k % COUL.length) + '" style="--c:' + COUL[k % COUL.length] + '" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + (etroit ? c[4] + (k % 2 ? 0 : 180) : c[4] - 90) + ')">' +
-            '<circle class="h" cx="0" cy="7" r="9"/><rect x="-2" y="-1" width="4" height="3.4" rx="1" fill="#1d2a1d"/>' +
+            '<circle class="h" cx="0" cy="7" r="11.5" fill="url(#nxLed' + (k % COUL.length) + ')"/><rect x="-2" y="-1" width="4" height="3.4" rx="1" fill="#1d2a1d"/>' +
             '<path class="b" d="M0 2.2c2.8 0 3.1 3.2 3.1 5.4 0 2.5-1.4 4.4-3.1 4.4S-3.1 10.1-3.1 7.6c0-2.2.3-5.4 3.1-5.4z"/>' +
             '<ellipse cx="-1" cy="5.6" rx=".8" ry="1.6" fill="#fff" opacity=".55"/></g>';
           k++;
@@ -124,7 +133,94 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeHat);
   }
 
-  /* ---------- 6. la neige derrière l'échiquier : des flocons lointains, avec le même vent et les mêmes tourbillons
-     que la neige de toute la page (moteur NX_NEIGE de noel-commun.js) ---------- */
-  if (window.NX_NEIGE) window.NX_NEIGE(back, {host: stage, zMin: 0, zMax: .5, defile: false});
+  /* ---------- 7. le halo lumineux du titre, dessiné une fois pour toutes ----------
+     Le contour doré de « d'Étréchy » qui luit et l'ombre du titre sont des filtres que le navigateur recalcule
+     à chaque image dès que quelque chose bouge à l'écran (ici la neige) : très coûteux sur un grand écran.
+     On les dessine donc une seule fois, à l'identique, dans une image fixe placée derrière les lettres,
+     puis on retire les filtres. On redessine si la taille de l'écran change. */
+  (function(){
+    var titre = sec.querySelector(".tz-title"); if (!titre || !document.createElement("canvas").toBlob) return;
+    // le dessin se fait dans un canevas hors page, puis devient une simple image intégrée au titre (rien à recalculer ensuite)
+    var cv = document.createElement("canvas"), img = document.createElement("img");
+    img.className = "nx-halo-titre"; img.alt = ""; img.setAttribute("aria-hidden", "true"); img.decoding = "sync";
+    titre.insertBefore(img, titre.firstChild);
+    var url = null;
+    var essais = 0, rt;
+    // prêt quand : la page et les polices sont chargées, l'intro est terminée et les lettres ont fini d'apparaître
+    var charge = document.readyState === "complete", polices = !(document.fonts && document.fonts.status !== "loaded");
+    addEventListener("load", function(){ charge = true; });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ polices = true; });
+    function pret(){
+      if (!charge || !polices) return false;
+      var intro = document.getElementById("intro");
+      if (document.documentElement.classList.contains("intro-on") || (intro && !intro.hidden)) return false;
+      if (!titre.offsetWidth) return false;
+      if (titre.getAnimations && titre.getAnimations({subtree: true}).some(function(a){ return a.playState !== "finished"; })) return false;
+      return true;
+    }
+    function dessiner(){
+      // (les mesures se font sur la mise en page, que l'image ne modifie pas)
+      var W = titre.offsetWidth, H = titre.offsetHeight; if (!W || !H) return;
+      // un halo est flou par nature : une définition normale suffit, même sur un écran haute définition
+      var fs = parseFloat(getComputedStyle(titre).fontSize), pad = Math.max(70, fs * .3), dpr = 1;
+      img.style.left = -pad + "px"; img.style.top = -pad + "px"; img.style.width = (W + 2 * pad) + "px"; img.style.height = (H + 2 * pad) + "px";
+      cv.width = Math.round((W + 2 * pad) * dpr); cv.height = Math.round((H + 2 * pad) * dpr);
+      var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W + 2 * pad, H + 2 * pad);
+      var lettres = [].slice.call(titre.querySelectorAll(".l1 .ch, .l2 .ch"));
+      if (!lettres.length) return;
+      // place exacte de chaque lettre (position dans la page, sans tenir compte des effets de défilement)
+      var L = lettres.map(function(ch){
+        var x = 0, y = 0, el = ch; while (el && el !== titre) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+        var cs = getComputedStyle(ch), deux = !!ch.closest(".l2");
+        var font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+        g.font = font; var m = g.measureText(ch.textContent || " ");
+        var A = m.fontBoundingBoxAscent, D = m.fontBoundingBoxDescent, lh = parseFloat(cs.lineHeight) || ch.offsetHeight;
+        return {t: ch.textContent, font: font, x: x + pad, y: y + pad + (lh - (A + D)) / 2 + A, deux: deux, sw: parseFloat(cs.webkitTextStrokeWidth) || 2.4};
+      });
+      // comme sur la page, chaque ligne du titre est coupée à sa boîte (l'accent du É dépasse et n'apparaît pas) :
+      // on dessine donc d'abord les lettres coupées à leur ligne, dans des calques à part, puis on en tire les ombres
+      function calque(sel, trait){
+        var c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height;
+        var x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var ligne = titre.querySelector(sel); if (!ligne) return c;
+        var lx = 0, ly = 0, el = ligne; while (el && el !== titre) { lx += el.offsetLeft; ly += el.offsetTop; el = el.offsetParent; }
+        x.beginPath(); x.rect(lx + pad, ly + pad, ligne.offsetWidth, ligne.offsetHeight); x.clip();
+        L.forEach(function(l){
+          if (l.deux !== trait) return;
+          x.font = l.font;
+          if (trait) { x.lineWidth = l.sw; x.strokeStyle = "#000"; x.lineJoin = "round"; x.strokeText(l.t, l.x, l.y); }
+          else { x.fillStyle = "#000"; x.fillText(l.t, l.x, l.y); }
+        });
+        return c;
+      }
+      var C1 = calque(".l1", false), C2 = calque(".l2", true);
+      function ombre(couleur, flou, dx, dy, calques){
+        var OFF = 20000;                                           // on pose les calques hors du cadre : seule leur ombre y arrive
+        g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+        g.shadowColor = couleur; g.shadowBlur = flou * dpr; g.shadowOffsetX = OFF + dx * dpr; g.shadowOffsetY = dy * dpr;
+        calques.forEach(function(c){ g.drawImage(c, -OFF, 0); });
+        g.restore();
+      }
+      // les mêmes valeurs que les filtres d'origine (le flou d'une ombre de canevas vaut le rayon du filtre CSS)
+      ombre("rgba(0,0,0,.75)", 28, 0, 6, [C1, C2]);                                // l'ombre d'origine du titre
+      ombre("rgba(0,0,0,.6)", 10, 0, 4, [C2]);                                      // « d'Étréchy » : ombre portée
+      ombre("rgba(255,170,60,.6)", fs * .12, 0, 0, [C2]);                           // halo orangé
+      ombre("rgba(255,214,140,.9)", 2, 0, 0, [C2]);                                 // lueur dorée serrée
+      cv.toBlob(function(b){
+        if (!b) return;
+        if (url) URL.revokeObjectURL(url);
+        url = URL.createObjectURL(b);
+        img.onload = function(){ titre.classList.add("nx-halo-fige"); };     // les filtres ne sont retirés qu'une fois l'image prête
+        img.src = url;
+      }, "image/png");
+    }
+    function quand(){
+      if (pret()) { dessiner(); return; }
+      if (++essais < 80) setTimeout(quand, 400);                // on réessaie pendant une trentaine de secondes
+    }
+    setTimeout(quand, 600);
+    // si la taille change : les filtres reprennent le temps de redessiner l'image à la nouvelle taille
+    addEventListener("resize", function(){ titre.classList.remove("nx-halo-fige"); clearTimeout(rt); rt = setTimeout(function(){ essais = 0; quand(); }, 250); });
+  })();
+
 })();
