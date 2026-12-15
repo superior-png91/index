@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="assets/css/colonne.css?v=12">
 <!-- NOËL : styles actifs seulement pendant la période réglée dans assets/js/noel-dates.js -->
 <link rel="stylesheet" href="assets/css/noel-commun.css?v=5">
-<link rel="stylesheet" href="assets/css/noel.css?v=12">
+<link rel="stylesheet" href="assets/css/noel.css?v=13">
 <style>
 /* ---------- a1 · OUVERTURE : les trois films du club, en trapèze ----------
    Trois petites fenêtres muettes : celle du milieu de face, les deux autres inclinées.
@@ -555,6 +555,15 @@ for(i=0;i<F.length;i++){s=F[i];c=s.k;s.el.style.transform=tr;s.el.style.opacity=
 .to-top:focus-visible{outline:2px solid var(--or-pale);outline-offset:3px}
 .to-top.off{opacity:0;transform:translateY(12px);pointer-events:none}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
+/* tablettes en portrait (561 à 860 px de large) : les boutons « Passer au club » et « Venez au cours » restent visibles,
+   côte à côte sous la ligne « a1 » ; l'échiquier descend d'autant (sur téléphone, ils restent masqués faute de place) */
+@media (min-width:561px) and (max-width:860px) and (orientation:portrait){
+ .op-eyebrow{padding-inline:16px}
+ .fi-skip,.fi-skip.fi-cours{display:inline-block;right:auto;top:calc(var(--nav-h,64px) + 20px + 54px + env(safe-area-inset-top,0px))}
+ .fi-skip{left:calc(50% - 6px);translate:-100% 0}
+ .fi-skip.fi-cours{left:calc(50% + 6px);translate:0 0}
+ .op-stage{padding-top:calc(var(--nav-h,64px) + 56px + 94px)}
+}
 </style>
 <section id="ouverture" class="op" aria-label="Les Fous d'Étréchy : la partie de l'Opéra, jouée sur l'échiquier">
     <div class="op-stage">
@@ -845,7 +854,7 @@ if(a.length||b.length)s.hidden=!1}();</script>
 <script src="assets/js/noel.js?v=8"></script>
 <button type="button" class="to-top off" id="toTop" aria-label="Revenir en haut de la page" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>!function(){var b=document.getElementById("toTop");if(!b)return;b.hidden=!1;var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches,w=!1;function f(){w=!1;(function(t){var g=document.querySelector(".sf-diag"),l=0;if(g){t.style.setProperty("--lift","0px");var a=t.getBoundingClientRect(),c=g.getBoundingClientRect();if(c.right>a.left-8&&c.left<a.right+8&&c.bottom>a.top-8&&c.top<a.bottom+8)l=a.bottom-c.top+10}t.style.setProperty("--lift",Math.max(0,l)+"px")})(b);var m=document.querySelector('[aria-controls="siteMenu"]');b.classList.toggle("off",window.scrollY<.9*window.innerHeight||!!(m&&m.getAttribute("aria-expanded")==="true"))}window.addEventListener("scroll",function(){w||(w=!0,requestAnimationFrame(f))},{passive:!0});window.addEventListener("resize",f);var m0=document.querySelector('[aria-controls="siteMenu"]');m0&&window.MutationObserver&&new MutationObserver(f).observe(m0,{attributes:!0,attributeFilter:["aria-expanded"]});b.addEventListener("click",function(){window.scrollTo({top:0,behavior:r?"auto":"smooth"})});f()}();</script>
-<script src="assets/js/opera.js?v=7"></script>
+<script src="assets/js/opera.js?v=8"></script>
 <script src="assets/js/colonne.js?v=14"></script>
 <script>
 /* Hauteur du menu : la réglette se fige juste en dessous */

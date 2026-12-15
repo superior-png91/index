@@ -122,3 +122,9 @@ html.noel .nx-flamme .coeur{width:calc(var(--pw) * .02);height:calc(var(--pw) * 
 /* la lanterne de droite est plus proche : flamme et halo plus grands */
 html.noel .nx-flamme.lanterne .halo{width:calc(var(--pw) * .15);height:calc(var(--pw) * .17)}
 html.noel .nx-flamme.lanterne .coeur{width:calc(var(--pw) * .026);height:calc(var(--pw) * .047)}
+
+/* tablettes en portrait : les deux boutons côte à côte sous la ligne « a1 », l'échiquier descend d'autant */
+@media (min-width:561px) and (max-width:860px) and (orientation:portrait){
+  html.noel #ouverture .fi-skip,html.noel #ouverture .fi-skip.fi-cours{top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 18px + 54px + env(safe-area-inset-top,0px))}
+  html.noel #ouverture.op .op-stage{padding-top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 154px)}
+}
