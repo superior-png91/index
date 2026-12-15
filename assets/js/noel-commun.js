@@ -272,6 +272,35 @@
   }
 
   /* =====================================================================
+     LA NEIGE POSÉE SUR UNE VAGUE DORÉE
+     Un manteau de neige au bord irrégulier, posé juste au-dessus du filet doré de la vague
+     (la vague est étirée à la largeur de l'écran : l'épaisseur est recalculée en pixels à chaque redimensionnement).
+     ===================================================================== */
+  function neigeSurVague(sv){
+    var ligne = sv.querySelector(".wave-line"), g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "nx-vague-neige"); sv.appendChild(g);
+    var vb = (sv.getAttribute("viewBox") || "0 0 1440 120").split(/[\s,]+/).map(Number), L = ligne.getTotalLength();
+    var N = 160, base = [], bruit = [];
+    for (var i = 0; i <= N; i++) { var q = ligne.getPointAtLength(L * i / N); base.push([q.x, q.y]); }
+    for (var j = 0; j <= N; j++) bruit.push(.55 + .45 * Math.sin(j * .83) * Math.sin(j * .37 + 1.7) + .25 * Math.sin(j * 2.9));
+    function trace(){
+      var hpx = sv.getBoundingClientRect().height || 100, u = vb[3] / hpx;           // unités de la vague pour 1 pixel
+      var bas = 1.4 * u, haut = [], d = "";
+      for (var i = 0; i <= N; i++) {
+        var ep = (6 + 5 * Math.max(0, bruit[i])) * u;                                   // 6 à 11 px d'épaisseur
+        haut.push([base[i][0], base[i][1] - bas - ep]);
+      }
+      d = "M" + base[0][0] + " " + (base[0][1] - bas);
+      haut.forEach(function(p){ d += "L" + p[0].toFixed(1) + " " + p[1].toFixed(2); });
+      for (var k = N; k >= 0; k--) d += "L" + base[k][0].toFixed(1) + " " + (base[k][1] - bas).toFixed(2);
+      g.innerHTML = '<path d="' + d + 'Z" fill="url(#nxSnow)"/>' +
+        '<path d="' + d + 'Z" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+    }
+    trace();
+    var rt; addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(trace, 120); });
+  }
+
+  /* =====================================================================
      LA NEIGE QUI TOMBE ET VIREVOLTE
      - des flocons ronds et doux, près ou loin, et des cristaux qui tournoient sur eux-mêmes en tombant ;
      - un vent qui change doucement, des rafales de temps en temps, et des tourbillons
@@ -456,7 +485,11 @@
     var hb = document.createElement("div"); hb.className = "nx-hero-fond"; hb.setAttribute("aria-hidden", "true");
     hb.style.backgroundImage = "url(" + FOND + ")";
     hero.insertBefore(hb, hero.firstChild);
-    var hc = document.createElement("div"); hc.className = "nx-croute nx-croute-bas"; hc.setAttribute("aria-hidden", "true"); hero.appendChild(hc);
+    // si l'en-tête est suivi d'une vague dorée (Goodies, Bourse aux livres), la neige se pose sur la vague ;
+    // sinon, un bourrelet de neige souligne le bas de l'en-tête
+    var apres = hero.nextElementSibling, vague = apres && apres.matches(".has-wave") ? apres.querySelector("svg.wave") : null;
+    if (vague && vague.querySelector(".wave-line")) { hero.classList.add("nx-hero-vague"); neigeSurVague(vague); }
+    else { var hc = document.createElement("div"); hc.className = "nx-croute nx-croute-bas"; hc.setAttribute("aria-hidden", "true"); hero.appendChild(hc); }
     // quelques flocons dorés
     [[86, 22, 34, 30, 0], [93, 58, 22, 24, -1.4], [74, 78, 18, 26, -2.2], [62, 16, 16, 22, -.8]].forEach(function(p){
       var s = svg("nx-flake", "-50 -50 100 100", '<use href="#nx-flake"/>');
