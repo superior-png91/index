@@ -381,8 +381,10 @@
      Un manteau de neige au bord irrégulier, posé juste au-dessus du filet doré de la vague
      (la vague est étirée à la largeur de l'écran : l'épaisseur est recalculée en pixels à chaque redimensionnement).
      ===================================================================== */
-  function neigeSurVague(sv){
-    var ligne = sv.querySelector(".wave-line"), g = document.createElementNS(NS, "g");
+  function neigeSurVague(sv){ neigeSurLigne(sv, sv.querySelector(".wave-line")); }
+  // même manteau de neige posé sur n'importe quel filet doré d'un SVG étiré (vague, diagonale du fou…)
+  function neigeSurLigne(sv, ligne){
+    var g = document.createElementNS(NS, "g");
     g.setAttribute("class", "nx-vague-neige"); sv.appendChild(g);
     var vb = (sv.getAttribute("viewBox") || "0 0 1440 120").split(/[\s,]+/).map(Number), L = ligne.getTotalLength();
     var N = 160, base = [], bruit = [];
@@ -600,9 +602,12 @@
     hb.style.backgroundImage = "url(" + FOND + ")";
     hero.insertBefore(hb, hero.firstChild);
     // si l'en-tête est suivi d'une vague dorée (Goodies, Bourse aux livres), la neige se pose sur la vague ;
-    // sinon, un bourrelet de neige souligne le bas de l'en-tête
+    // s'il finit en diagonale dorée (Le club), sur la diagonale ; sinon, un bourrelet de neige souligne le bas de l'en-tête
     var apres = hero.nextElementSibling, vague = apres && apres.matches(".has-wave") ? apres.querySelector("svg.wave") : null;
+    // en-tête qui se termine en diagonale dorée avec le fou (page « Le club ») : la neige se pose sur la diagonale
+    var diag = hero.querySelector(".diag > svg:first-child"), diagLigne = diag && diag.querySelector(".diag-line");
     if (vague && vague.querySelector(".wave-line")) { hero.classList.add("nx-hero-vague"); neigeSurVague(vague); }
+    else if (diagLigne) { hero.classList.add("nx-hero-diag"); neigeSurLigne(diag, diagLigne); }
     else { var hc = document.createElement("div"); hc.className = "nx-croute nx-croute-bas"; hc.setAttribute("aria-hidden", "true"); hero.appendChild(hc); }
     // quelques flocons dorés
     [[86, 22, 34, 30, 0], [93, 58, 22, 24, -1.4], [74, 78, 18, 26, -2.2], [62, 16, 16, 22, -.8]].forEach(function(p){
