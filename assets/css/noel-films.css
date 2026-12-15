@@ -24,3 +24,16 @@ html.noel.nx-cadre-miroir #poster,html.noel.nx-cadre-miroir #vid,html.noel.nx-ca
 html.noel.nx-renaissance #poster,html.noel.nx-renaissance #vid{inset:auto!important;left:24%!important;top:18%!important;width:52%!important;height:64%!important}
 html.noel.nx-renaissance #haut,html.noel.nx-renaissance #droit{display:none!important}   /* moulures ajoutées au tableau d’origine */
 html.noel.nx-renaissance .nx-cadre{left:0;top:0;width:0;height:0}
+
+/* Écran en hauteur (tablette, smartphone), pendant les fêtes seulement : fond flou de l'image du film,
+   « Faites défiler » visible, compteur de la séquence plus clair */
+@media (max-aspect-ratio:1/1){
+  /* l'image du film, floutée et assombrie, en fond de la scène (comme sur ordinateur) */
+  html.noel .stage::before{content:"";position:absolute;inset:-60px;pointer-events:none;
+    background:var(--bgimg,url(../../poster.webp)) 50% 30%/cover no-repeat #0b0a12;filter:blur(7px) brightness(.42) saturate(1.15)}
+  /* « Faites défiler » de nouveau visible, en bas au centre, entre le bouton du son et le compteur */
+  html.noel .hint{display:flex;font-size:.6rem;letter-spacing:.14em;color:var(--ivoire,#f5ebd8);text-shadow:0 1px 3px rgba(0,0,0,.8)}
+  /* le compteur de la séquence, plus clair et plus lisible */
+  html.noel .hud{background:rgba(40,30,22,.5);border-color:color-mix(in srgb,var(--or,#d3a24a) 80%,transparent);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  html.noel .hud-v,html.noel .hud-v *{color:#fff6e4}
+}
