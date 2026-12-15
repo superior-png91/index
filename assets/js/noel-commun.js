@@ -16,7 +16,7 @@
   "use strict";
   // hors de la période de Noël (voir noel-dates.js), on ne fait rien
   if (!document.documentElement.classList.contains("noel")) return;
-  var NS = "http://www.w3.org/2000/svg", FOND = "assets/img/noel-fond.webp?v=4";
+  var NS = "http://www.w3.org/2000/svg", FOND = "assets/img/noel-fond.webp?v=5";
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var accueil = !!document.querySelector("#ouverture.op, #ouverture.live");
   function svg(cls, vb, inner, par){

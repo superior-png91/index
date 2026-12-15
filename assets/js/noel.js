@@ -17,7 +17,10 @@
   var sec = document.querySelector("#ouverture.op");
   var stage = sec && sec.querySelector(".op-stage");
   if (!stage) return;
-  var FOND = sec.getAttribute("data-noel-fond") || "assets/img/noel-fond.webp?v=4";
+  // sur ordinateur (souris, écran large), le sapin à côté de la lanterne a des boules LED de couleur qui clignotent ;
+  // sur tablette et téléphone, l'image d'origine
+  var ORDI = matchMedia("(hover:hover) and (pointer:fine) and (min-width:1041px)").matches;
+  var FOND = sec.getAttribute("data-noel-fond") || (ORDI ? "assets/img/noel-fond-sapin.webp?v=1" : "assets/img/noel-fond.webp?v=5");
 
   function svg(cls, vb, inner){
     var s = document.createElementNS(NS, "svg");
@@ -36,7 +39,7 @@
   // un halo de la même couleur s'allume et s'éteint doucement sur chacune, chacune à son rythme
   var LEDS_SAPIN = [[94.618,52.083,"#ff5fd7"],[93.924,57.176,"#46eb6e"],[91.406,56.481,"#50a0ff"],[95.964,59.336,"#ff5fd7"],[90.885,61.728,"#5aebff"],[89.844,67.593,"#ff4646"],[90.234,59.182,"#ffbe3c"],[89.106,60.185,"#5aebff"],[87.326,65.895,"#ff4646"],[92.882,50.926,"#ffbe3c"],[93.186,61.343,"#46eb6e"],[90.278,52.546,"#ff5fd7"],[91.58,46.296,"#50a0ff"],[92.318,43.056,"#50a0ff"],[93.142,46.065,"#ff4646"],[89.28,56.944,"#46eb6e"],[90.148,54.784,"#46eb6e"],[92.144,52.932,"#ff4646"],[93.62,48.38,"#ff4646"],[95.182,61.96,"#5aebff"],[88.325,65.741,"#ff5fd7"],[89.366,58.333,"#ffbe3c"],[88.064,63.272,"#ff4646"],[90.842,47.299,"#46eb6e"],[93.012,54.475,"#ffbe3c"],[91.884,59.028,"#ffbe3c"],[90.234,49.306,"#5aebff"],[87.587,66.667,"#46eb6e"],[88.325,68.056,"#50a0ff"],[95.139,56.713,"#ff4646"],[90.668,54.784,"#ff5fd7"],[91.493,49.769,"#ffbe3c"],[91.97,47.377,"#50a0ff"],[87.196,69.059,"#46eb6e"],[94.792,63.426,"#50a0ff"],[91.97,44.907,"#5aebff"],[96.007,61.96,"#ffbe3c"],[89.062,64.969,"#ff4646"],[89.497,54.475,"#5aebff"],[93.707,61.188,"#5aebff"],[92.535,48.534,"#ff5fd7"],[90.061,63.812,"#46eb6e"],[92.839,55.556,"#ff5fd7"],[88.802,67.052,"#50a0ff"]];
   var plate = ph.firstChild, frag = document.createDocumentFragment();
-  LEDS_SAPIN.forEach(function(l){
+  if (ORDI) LEDS_SAPIN.forEach(function(l){
     var e = document.createElement("i"); e.className = "nx-led-sapin";
     e.style.cssText = "left:" + l[0] + "%;top:" + l[1] + "%;--c:" + l[2] + ";--d:" + (1.4 + Math.random() * 2).toFixed(2) + "s;--p:-" + (Math.random() * 3.4).toFixed(2) + "s";
     frag.appendChild(e);
