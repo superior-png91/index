@@ -128,3 +128,11 @@ html.noel .nx-flamme.lanterne .coeur{width:calc(var(--pw) * .026);height:calc(va
   html.noel #ouverture .fi-skip,html.noel #ouverture .fi-skip.fi-cours{top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 18px + 54px + env(safe-area-inset-top,0px))}
   html.noel #ouverture.op .op-stage{padding-top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 154px)}
 }
+
+/* les boules LED de couleur du sapin à côté de la lanterne : peintes éteintes (couleur sombre) dans l'image,
+   chacune s'allume franchement puis s'éteint, à son rythme (opacité seule, sans flou) */
+html.noel .nx-led-sapin{position:absolute;width:calc(var(--pw) * .016);height:calc(var(--pw) * .016);translate:-50% -50%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,#fff 0,#fff 12%,var(--c) 34%,color-mix(in srgb,var(--c) 50%,transparent) 58%,transparent 100%);
+  opacity:0;will-change:opacity;animation:nxLedSapin var(--d) ease-in-out var(--p) infinite}
+@keyframes nxLedSapin{0%,30%{opacity:.08}42%,82%{opacity:1}94%,100%{opacity:.08}}
+@media (prefers-reduced-motion:reduce){html.noel .nx-led-sapin{animation:none;opacity:.85}}
