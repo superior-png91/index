@@ -383,7 +383,8 @@
      ===================================================================== */
   function neigeSurVague(sv){ neigeSurLigne(sv, sv.querySelector(".wave-line")); }
   // même manteau de neige posé sur n'importe quel filet doré d'un SVG étiré (vague, diagonale du fou…)
-  function neigeSurLigne(sv, ligne){
+  function neigeSurLigne(sv, ligne, ep0, epv){
+    ep0 = ep0 || 6; epv = epv || 5;
     var g = document.createElementNS(NS, "g");
     g.setAttribute("class", "nx-vague-neige"); sv.appendChild(g);
     var vb = (sv.getAttribute("viewBox") || "0 0 1440 120").split(/[\s,]+/).map(Number), L = ligne.getTotalLength();
@@ -394,7 +395,7 @@
       var hpx = sv.getBoundingClientRect().height || 100, u = vb[3] / hpx;           // unités de la vague pour 1 pixel
       var bas = 1.4 * u, haut = [], d = "";
       for (var i = 0; i <= N; i++) {
-        var ep = (6 + 5 * Math.max(0, bruit[i])) * u;                                   // 6 à 11 px d'épaisseur
+        var ep = (ep0 + epv * Math.max(0, bruit[i])) * u;                               // 6 à 11 px d'épaisseur par défaut
         haut.push([base[i][0], base[i][1] - bas - ep]);
       }
       d = "M" + base[0][0] + " " + (base[0][1] - bas);
@@ -405,6 +406,26 @@
     }
     trace();
     var rt; addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(trace, 120); });
+  }
+
+  /* la croûte de neige des autres en-têtes, découpée en fines bandes verticales décalées pour épouser une courbe
+     (filet doré ondulé du pied de page) : même texture et même épaisseur, sa base posée sur le filet */
+  function crouteSurCourbe(box, sv, ligne){
+    var hote = document.createElement("div"); hote.className = "nx-croute-courbe"; hote.setAttribute("aria-hidden", "true");
+    box.insertBefore(hote, sv.nextSibling);
+    var vb = (sv.getAttribute("viewBox") || "0 0 1440 60").split(/[\s,]+/).map(Number), L = ligne.getTotalLength(), pts = [];
+    for (var i = 0; i <= 200; i++) { var q = ligne.getPointAtLength(L * i / 200); pts.push([q.x, q.y]); }
+    function yA(x){ for (var i = 1; i < pts.length; i++) if (pts[i][0] >= x) { var a = pts[i - 1], b = pts[i], t = (x - a[0]) / ((b[0] - a[0]) || 1); return a[1] + (b[1] - a[1]) * t; } return pts[pts.length - 1][1]; }
+    function pose(){
+      var W = sv.clientWidth || box.clientWidth, H = sv.clientHeight || box.clientHeight; if (!W) return;
+      var k = parseFloat(getComputedStyle(hote).getPropertyValue("--k")) || .9, base = 77 * k, n = Math.max(24, Math.round(W / 14)), lw = W / n, html = "";
+      for (var i = 0; i < n; i++) {
+        var x = i * lw, y = yA((x + lw / 2) / W * vb[2]) / vb[3] * H;
+        html += '<i style="left:' + x.toFixed(1) + 'px;width:' + (lw + 1).toFixed(1) + 'px;top:' + (y - base).toFixed(1) + 'px;background-position:' + (-x).toFixed(1) + 'px 0"></i>';
+      }
+      hote.innerHTML = html;
+    }
+    pose(); var rt; addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(pose, 120); });
   }
 
   /* la même croûte de neige que sous les autres en-têtes (même épaisseur), inclinée pour suivre la diagonale dorée :
@@ -634,6 +655,10 @@
   }
   // de la neige posée sur le haut du pied de page
   var foot = document.querySelector("footer");
-  if (foot) { var fc = document.createElement("div"); fc.className = "nx-croute nx-croute-haut"; fc.setAttribute("aria-hidden", "true"); foot.insertBefore(fc, foot.firstChild); }
+  // pied de page avec un filet doré ondulé (page « Le club ») : la neige se pose sur le filet, le roi couché repose dessus ;
+  // sinon, la croûte de neige horizontale en haut du pied de page
+  var fw = foot && foot.querySelector(".foot-wave > svg:first-child"), fwl = fw && fw.querySelector(".fw-line");
+  if (fwl) { foot.classList.add("nx-foot-vague"); crouteSurCourbe(fw.parentNode, fw, fwl); }
+  else if (foot) { var fc = document.createElement("div"); fc.className = "nx-croute nx-croute-haut"; fc.setAttribute("aria-hidden", "true"); foot.insertBefore(fc, foot.firstChild); }
 
 })();

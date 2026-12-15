@@ -127,3 +127,9 @@ html.noel .nx-hero.nx-hero-diag{margin-bottom:0}
 html.noel .nx-croute.nx-croute-diag{right:auto;z-index:0}
 html.noel .nx-hero-diag .diag-fou{z-index:1}
 
+
+/* pied de page de la page « Le club » : la croûte de neige épouse le filet doré, le roi couché repose dessus */
+html.noel .nx-croute-courbe{position:absolute;inset:0;--k:.9px;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(5,10,30,.45))}
+html.noel .nx-croute-courbe i{position:absolute;height:calc(110 * var(--k));background:url(../img/noel-neige.png) 0 0/auto 100% repeat-x}
+html.noel footer.nx-foot-vague .fw-king{z-index:1;transform:translate(-50%,calc(-78% - 6px)) rotate(-90deg)}
+html.noel footer.nx-foot-vague .foot-wave{overflow:visible}
