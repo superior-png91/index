@@ -14,7 +14,7 @@ html.noel #ouverture.op .op-stage{background:#0b1430;padding-top:calc(var(--nav-
 @media (min-width:1301px),(min-width:861px) and (min-height:901px),(min-width:861px) and (orientation:portrait){html.noel #ouverture .op-wrap{max-width:min(660px,calc(100svh - 330px))}}
 @media (max-width:860px){html.noel #ouverture.op .op-stage{padding-top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 96px)}}
 @media (orientation:landscape) and (max-height:900px) and (max-width:1300px){
-  html.noel #ouverture.op .op-stage{padding-top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 88px)}
+  html.noel #ouverture.op .op-stage{padding-top:calc(var(--nav-top,22px) + var(--nav-h,64px) + 124px)}
   /* l'échiquier, un peu plus petit, passe sous la ligne « a1 » au lieu de la chevaucher */
   html.noel #ouverture .op-right{zoom:.86}
 }
