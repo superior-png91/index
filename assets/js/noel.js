@@ -17,10 +17,10 @@
   var sec = document.querySelector("#ouverture.op");
   var stage = sec && sec.querySelector(".op-stage");
   if (!stage) return;
-  // sur ordinateur (souris, écran large), le sapin à côté de la lanterne a des boules LED de couleur qui clignotent ;
-  // sur tablette et téléphone, l'image d'origine
+  // boules LED de couleur qui clignotent : sur ordinateur (souris, écran large), sur le sapin à côté de la lanterne ;
+  // sur tablette et téléphone, sur le sapin illuminé devant les maisons (chacun son image, peinte avec les boules éteintes)
   var ORDI = matchMedia("(hover:hover) and (pointer:fine) and (min-width:1041px)").matches;
-  var FOND = sec.getAttribute("data-noel-fond") || (ORDI ? "assets/img/noel-fond-sapin.webp?v=1" : "assets/img/noel-fond.webp?v=5");
+  var FOND = sec.getAttribute("data-noel-fond") || (ORDI ? "assets/img/noel-fond-sapin.webp?v=1" : "assets/img/noel-fond-mobile.webp?v=1");
 
   function svg(cls, vb, inner){
     var s = document.createElementNS(NS, "svg");
@@ -39,7 +39,8 @@
   // un halo de la même couleur s'allume et s'éteint doucement sur chacune, chacune à son rythme
   var LEDS_SAPIN = [[94.618,52.083,"#ff5fd7"],[93.924,57.176,"#46eb6e"],[91.406,56.481,"#50a0ff"],[95.964,59.336,"#ff5fd7"],[90.885,61.728,"#5aebff"],[89.844,67.593,"#ff4646"],[90.234,59.182,"#ffbe3c"],[89.106,60.185,"#5aebff"],[87.326,65.895,"#ff4646"],[92.882,50.926,"#ffbe3c"],[93.186,61.343,"#46eb6e"],[90.278,52.546,"#ff5fd7"],[91.58,46.296,"#50a0ff"],[92.318,43.056,"#50a0ff"],[93.142,46.065,"#ff4646"],[89.28,56.944,"#46eb6e"],[90.148,54.784,"#46eb6e"],[92.144,52.932,"#ff4646"],[93.62,48.38,"#ff4646"],[95.182,61.96,"#5aebff"],[88.325,65.741,"#ff5fd7"],[89.366,58.333,"#ffbe3c"],[88.064,63.272,"#ff4646"],[90.842,47.299,"#46eb6e"],[93.012,54.475,"#ffbe3c"],[91.884,59.028,"#ffbe3c"],[90.234,49.306,"#5aebff"],[87.587,66.667,"#46eb6e"],[88.325,68.056,"#50a0ff"],[95.139,56.713,"#ff4646"],[90.668,54.784,"#ff5fd7"],[91.493,49.769,"#ffbe3c"],[91.97,47.377,"#50a0ff"],[87.196,69.059,"#46eb6e"],[94.792,63.426,"#50a0ff"],[91.97,44.907,"#5aebff"],[96.007,61.96,"#ffbe3c"],[89.062,64.969,"#ff4646"],[89.497,54.475,"#5aebff"],[93.707,61.188,"#5aebff"],[92.535,48.534,"#ff5fd7"],[90.061,63.812,"#46eb6e"],[92.839,55.556,"#ff5fd7"],[88.802,67.052,"#50a0ff"]];
   var plate = ph.firstChild, frag = document.createDocumentFragment();
-  if (ORDI) LEDS_SAPIN.forEach(function(l){
+  var LEDS_SAPIN_MOBILE = [[33.941,55.247,"#ffbe3c"],[33.55,62.114,"#ff4646"],[34.852,72.608,"#ff5fd7"],[35.894,58.951,"#50a0ff"],[33.681,68.21,"#46eb6e"],[34.809,64.815,"#ff5fd7"],[36.936,72.068,"#46eb6e"],[36.719,68.981,"#ff4646"],[36.849,65.278,"#50a0ff"],[32.769,65.741,"#ff5fd7"],[31.988,76.08,"#ff4646"],[33.073,76.003,"#46eb6e"],[34.635,60.417,"#5aebff"],[35.417,59.182,"#50a0ff"],[36.024,76.389,"#5aebff"],[34.766,54.012,"#46eb6e"],[32.205,68.133,"#ffbe3c"],[35.503,56.636,"#ff5fd7"],[31.901,72.531,"#50a0ff"],[35.634,67.824,"#50a0ff"],[35.894,62.886,"#46eb6e"],[37.457,67.824,"#5aebff"],[32.335,63.503,"#50a0ff"],[36.024,65.201,"#50a0ff"],[38.672,75.694,"#ff4646"],[37.283,74.383,"#5aebff"],[35.069,57.022,"#ffbe3c"],[31.467,69.83,"#50a0ff"],[34.635,75.926,"#46eb6e"],[35.2,71.065,"#ff5fd7"],[36.285,61.265,"#46eb6e"],[33.42,70.525,"#ff4646"],[31.033,72.531,"#ffbe3c"],[36.806,64.043,"#ff4646"],[34.375,58.796,"#ff4646"],[33.724,63.117,"#ff4646"],[35.113,76.312,"#ff4646"],[33.16,73.765,"#ffbe3c"],[33.724,58.796,"#46eb6e"],[38.455,73.534,"#5aebff"],[33.16,60.108,"#ff5fd7"],[33.03,59.182,"#5aebff"],[30.642,76.157,"#ff5fd7"],[34.722,70.293,"#ffbe3c"],[33.681,73.997,"#46eb6e"],[33.941,65.278,"#ff5fd7"],[30.512,74.691,"#ffbe3c"],[33.42,55.941,"#50a0ff"],[34.679,52.701,"#5aebff"],[34.288,61.343,"#ffbe3c"],[32.118,71.373,"#5aebff"],[34.635,51.157,"#ff5fd7"]];
+  (ORDI ? LEDS_SAPIN : LEDS_SAPIN_MOBILE).forEach(function(l){
     var e = document.createElement("i"); e.className = "nx-led-sapin";
     e.style.cssText = "left:" + l[0] + "%;top:" + l[1] + "%;--c:" + l[2] + ";--d:" + (1.4 + Math.random() * 2).toFixed(2) + "s;--p:-" + (Math.random() * 3.4).toFixed(2) + "s";
     frag.appendChild(e);
