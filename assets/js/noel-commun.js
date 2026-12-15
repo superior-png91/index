@@ -16,7 +16,7 @@
   "use strict";
   // hors de la période de Noël (voir noel-dates.js), on ne fait rien
   if (!document.documentElement.classList.contains("noel")) return;
-  var NS = "http://www.w3.org/2000/svg", FOND = "assets/img/noel-fond.webp";
+  var NS = "http://www.w3.org/2000/svg", FOND = "assets/img/noel-fond.webp?v=2";
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var accueil = !!document.querySelector("#ouverture.op, #ouverture.live");
   function svg(cls, vb, inner, par){
@@ -79,13 +79,66 @@
        ou quand on fait défiler la page.
      Rien de tout cela ne capte les clics.
      ===================================================================== */
+  /* =====================================================================
+     LE PROGRAMMATEUR DES GUIRLANDES LED
+     Comme une vraie guirlande à programmes : toutes les 6 à 14 secondes, un nouveau jeu de lumière
+     est tiré au hasard (jamais deux fois le même de suite), avec une vitesse et un sens au hasard :
+     scintillement, vague, respiration, étincelles, chenillard, une couleur à la fois, ou tout allumé.
+     Chaque guirlande a son propre programmateur : celle du bandeau et celle de l'échiquier ne sont pas en phase.
+     ===================================================================== */
+  var programmes = [], ledAvant = 0, ledLance = false;
+  var JEUX = ["scintille", "vague", "respire", "etincelles", "chenillard", "couleurs", "fixe"];
+  function hasard(a, b){ return a + Math.random() * (b - a); }
+  function NX_LED(liste, p){
+    p = p || {mode: null, fin: 0, prm: {}};
+    p.b = [].slice.call(liste).map(function(el, i){ return {el: el, i: i, c: +el.getAttribute("data-c") || 0, l: 1, cible: 1, fin: 0, ecrit: -1}; });
+    if (programmes.indexOf(p) < 0) programmes.push(p);
+    if (!reduce && !ledLance) { ledLance = true; requestAnimationFrame(boucleLed); }
+    return p;
+  }
+  function choisirJeu(p, t){
+    var choix = JEUX.filter(function(j){ return j !== p.mode && !(j === "fixe" && p.mode === null); });
+    var m = choix[Math.random() * choix.length | 0], P = {};
+    if (m === "scintille") { P.on = hasard(.45, .75); P.dmin = hasard(.08, .25); P.dmax = hasard(.4, 1.3); P.k = 16; }
+    else if (m === "vague") { P.lg = hasard(5, 16); P.v = (Math.random() < .5 ? -1 : 1) * hasard(.35, 1.3); P.p = hasard(1.5, 4); P.k = 12; }
+    else if (m === "respire") { P.w = hasard(.9, 2.4); P.dc = hasard(.6, 2.2); P.k = 6; }
+    else if (m === "etincelles") { P.pf = hasard(.12, .3); P.k = 24; }
+    else if (m === "chenillard") { P.g = 2 + (Math.random() * 3 | 0); P.per = hasard(.18, .7); P.sens = Math.random() < .5 ? -1 : 1; P.k = 14; }
+    else if (m === "couleurs") { P.per = hasard(.5, 1.6); P.k = 8; }
+    else P.k = 4;
+    p.mode = m; p.prm = P; p.fin = t + (m === "fixe" ? hasard(3, 6) : hasard(6, 14));
+  }
+  function boucleLed(now){
+    requestAnimationFrame(boucleLed);
+    var t = now / 1000;
+    if (document.hidden || t - ledAvant < 1 / 24) return;            // 24 images par seconde suffisent
+    var dt = ledAvant ? Math.min(.1, t - ledAvant) : .04; ledAvant = t;
+    programmes.forEach(function(p){
+      if (!p.b.length || !p.b[0].el.isConnected) return;
+      if (t > p.fin) choisirJeu(p, t);
+      var P = p.prm, m = p.mode, n = p.b.length;
+      p.b.forEach(function(b){
+        var c = 1;
+        if (m === "scintille") { if (t > b.fin) { b.cible = Math.random() < P.on ? hasard(.75, 1) : hasard(.06, .25); b.fin = t + hasard(P.dmin, P.dmax); } c = b.cible; }
+        else if (m === "vague") { var w = .5 + .5 * Math.cos((b.i / P.lg - t * P.v) * 6.2832); c = .1 + .9 * Math.pow(w, P.p); }
+        else if (m === "respire") c = .2 + .8 * (.5 + .5 * Math.sin(t * P.w + b.c * P.dc));
+        else if (m === "etincelles") { if (t > b.fin) { var f = Math.random() < P.pf; b.cible = f ? .05 : hasard(.8, 1); b.fin = t + (f ? hasard(.05, .16) : hasard(.25, 1.8)); } c = b.cible; }
+        else if (m === "chenillard") c = ((b.i + P.sens * Math.floor(t / P.per)) % P.g + P.g) % P.g === 0 ? 1 : .1;
+        else if (m === "couleurs") c = (b.c + Math.floor(t / P.per)) % 3 === 0 ? 1 : .14;
+        b.l += (c - b.l) * Math.min(1, dt * P.k);
+        if (Math.abs(b.l - b.ecrit) > .01) { b.ecrit = b.l; b.el.style.setProperty("--l", b.l.toFixed(3)); }
+      });
+    });
+  }
+  window.NX_LED = NX_LED;
+
   function guirlande(nav, deco){
     var COUL = ["#ffd36b", "#ff4d5e", "#8dffb0", "#7fd3ff", "#fff1cf", "#ff9f43"];
     var led = document.createElementNS(NS, "svg"); led.setAttribute("class", "nx-led"); led.setAttribute("aria-hidden", "true"); led.setAttribute("focusable", "false");
     deco.appendChild(led);
     var boules = document.createElement("div"); boules.className = "nx-boules"; boules.setAttribute("aria-hidden", "true");
     deco.insertBefore(boules, deco.firstChild);           // les fils passent derrière la neige du bandeau
-    var liste = [], creux = [], sagG = 0;
+    var liste = [], creux = [], sagG = 0, progNav = null;
 
     function construireLed(){
       var w = nav.clientWidth; if (!w) return;
@@ -101,9 +154,8 @@
           var x = u * u * x0 + 2 * u * t * cxq + t * t * x1, y = 2 * u * t * cy;
           var dx = 2 * u * (cxq - x0) + 2 * t * (x1 - cxq), dy = 2 * u * cy - 2 * t * cy;
           var a = Math.atan2(dy, dx) * 180 / Math.PI + 90, c = COUL[k % COUL.length];
-          // la vague : chaque LED s'allume un peu après sa voisine ; quelques-unes scintillent à leur rythme
-          var style = "--c:" + c + ";--d:-" + (k * .14).toFixed(2) + "s" + (k % 5 === 2 ? ";--t:.9s" : "");
-          bulbes += '<g class="nx-bulbe" style="' + style + '" transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + a.toFixed(1) + ')">' +
+          // l'allumage de chaque LED est piloté par le programmateur (jeux de lumière au hasard)
+          bulbes += '<g class="nx-bulbe" data-c="' + (k % COUL.length) + '" style="--c:' + c + '" transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + a.toFixed(1) + ')">' +
             '<circle class="h" cx="0" cy="8" r="10"/>' +
             '<rect x="-2.2" y="-1" width="4.4" height="4" rx="1" fill="#1d2a1d"/>' +
             '<path class="b" d="M0 2.6c3.1 0 3.4 3.6 3.4 6 0 2.8-1.6 4.9-3.4 4.9S-3.4 11.4-3.4 8.6c0-2.4.3-6 3.4-6z"/>' +
@@ -114,24 +166,58 @@
       led.setAttribute("viewBox", "0 -4 " + w.toFixed(1) + " " + (2 * sag + 22));
       led.setAttribute("style", "width:" + w + "px;height:" + (2 * sag + 22) + "px");
       led.innerHTML = '<path d="' + fil + '" fill="none" stroke="#15301f" stroke-width="1.6"/><path d="' + fil + '" fill="none" stroke="#3b6b45" stroke-width=".6" opacity=".6"/>' + bulbes;
+      progNav = NX_LED(led.querySelectorAll(".nx-bulbe"), progNav);
     }
 
-    // une boule de Noël (dessin vectoriel) : rouge à bande dorée, or à pois rouges, bleu glacé à flocon, vert sapin
+    // une boule de Noël (dessin vectoriel) : rouge à bande dorée, or à pois rouges, bleu glacé à flocons, vert sapin à paillettes.
+    // Les motifs (« mot ») sont placés en longitude sur la sphère : en faisant varier l'angle de la boule, ils défilent
+    // d'un bord à l'autre, se resserrent près des bords et passent derrière ; le reflet de lumière, lui, reste fixe.
+    var MOTIFS = {
+      // rouge : des losanges rouges sur la bande dorée, et deux petites étincelles
+      r: [0, 1, 2, 3, 4, 5].map(function(i){ return [i * 1.0472, "bande", '<path d="M0-2.5 1.8 0 0 2.5-1.8 0z" fill="#a50d24"/>']; })
+         .concat([[.6, -9, '<circle r=".9" fill="#fff" opacity=".8"/>'], [3.5, 8, '<circle r=".8" fill="#fff" opacity=".7"/>']]),
+      // or : des pois rouges à différentes hauteurs
+      o: [[0, -6, 2.3], [.9, 4, 2.1], [1.8, -2, 2.4], [2.7, 8, 1.8], [3.6, -9, 1.9], [4.5, 1, 2.3], [5.4, -4, 2], [1.3, 10, 1.4], [3.1, 2, 1.6], [5, 9, 1.5]]
+         .map(function(d){ return [d[0], d[1], '<circle r="' + d[2] + '" fill="#c8102e"/>']; }),
+      // bleu glacé : deux flocons blancs de part et d'autre, et des points de givre
+      b: [[0, 0, 7], [3.1416, 0, 7], [1.57, -9, 2.6], [4.71, 9, 2.6]].map(function(d){
+           return [d[0], d[1], '<g stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".92">' + [0, 60, 120].map(function(a){
+             return '<path transform="rotate(' + a + ') scale(' + (d[2] / 8).toFixed(2) + ')" d="M0-8V8M-2.5-6 0-4 2.5-6M-2.5 6 0 4 2.5 6"/>'; }).join("") + '</g>']; }),
+      // vert sapin : des paillettes dorées
+      v: [[0, -7, .9], [.7, 6, .8], [1.4, -11, .7], [2.1, 9, .9], [2.8, -4, .8], [3.5, 11, .7], [4.2, -9, .9], [4.9, 5, .8], [5.6, -2, .7], [1, 1, .6], [3.9, -1, .6]]
+         .map(function(d){ return [d[0], d[1], '<circle r="' + d[2] + '" fill="#fff6d8"/>']; })
+    };
     function dessinBoule(v){
       var g = {r: ["#ff8a8a", "#d3152f", "#6a0614"], o: ["#fff2c4", "#e2b04f", "#8a5a18"], b: ["#e6f6ff", "#6fb6e6", "#1d4f86"], v: ["#9be3a9", "#1f7a3d", "#0b3a1c"]}[v];
       var id = "nxb" + Math.random().toString(36).slice(2, 7);
-      var deco = {
+      var fond = {
         r: '<path d="M-15.6-3.5Q0-.5 15.6-3.5L15.9 2.5Q0 5.5-15.9 2.5z" fill="#ecc97f"/><path d="M-15.6-3.5Q0-.5 15.6-3.5" stroke="#fff3c8" stroke-width=".7" fill="none" opacity=".8"/>',
-        o: '<g fill="#c8102e"><circle cx="-8" cy="-5" r="2.2"/><circle cx="3" cy="-9" r="1.8"/><circle cx="8" cy="2" r="2.4"/><circle cx="-3" cy="6" r="2"/><circle cx="-10" cy="5" r="1.4"/></g>',
-        b: '<g stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".9">' + [0, 60, 120].map(function(a){ return '<path transform="rotate(' + a + ')" d="M0-8V8M-2.5-6 0-4 2.5-6M-2.5 6 0 4 2.5 6"/>'; }).join("") + '</g>',
-        v: '<path d="M-16 0Q0 4 16 0" stroke="#ecc97f" stroke-width="2.2" fill="none"/><g fill="#fff6d8" opacity=".9"><circle cx="-6" cy="-7" r=".9"/><circle cx="5" cy="-10" r=".7"/><circle cx="9" cy="6" r=".8"/><circle cx="-9" cy="7" r=".7"/></g>'
+        o: '', b: '',
+        v: '<path d="M-16 0Q0 4 16 0" stroke="#ecc97f" stroke-width="2.2" fill="none"/>'
       }[v];
+      var mots = MOTIFS[v].map(function(m){ return '<g class="mot" data-lon="' + m[0].toFixed(3) + '" data-y="' + m[1] + '">' + m[2] + '</g>'; }).join("");
       return '<svg viewBox="-20 -27 40 47" aria-hidden="true" focusable="false"><defs><radialGradient id="' + id + '" cx=".35" cy=".3" r=".8">' +
-        '<stop offset="0" stop-color="' + g[0] + '"/><stop offset=".45" stop-color="' + g[1] + '"/><stop offset="1" stop-color="' + g[2] + '"/></radialGradient></defs>' +
+        '<stop offset="0" stop-color="' + g[0] + '"/><stop offset=".45" stop-color="' + g[1] + '"/><stop offset="1" stop-color="' + g[2] + '"/></radialGradient>' +
+        '<clipPath id="' + id + 'c"><circle r="15.6"/></clipPath>' +
+        '<radialGradient id="' + id + 'o" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>' +
         '<rect x="-4.5" y="-24" width="9" height="7" rx="1.5" fill="url(#nxGold)"/><path d="M-4.5-20.5h9" stroke="#8a5a18" stroke-width=".8"/>' +
-        '<circle r="16" fill="url(#' + id + ')"/>' + deco +
+        '<circle r="16" fill="url(#' + id + ')"/>' + fond +
+        '<g clip-path="url(#' + id + 'c)">' + mots + '</g>' +
+        '<circle r="16" fill="url(#' + id + 'o)"/>' +                         // l'ombre du bord, par-dessus les motifs : effet de volume
         '<ellipse cx="-6" cy="-8" rx="4.5" ry="2.6" transform="rotate(-35 -6 -8)" fill="#fff" opacity=".7"/><circle cx="-10" cy="-2" r="1.2" fill="#fff" opacity=".5"/>' +
         '<circle r="16" fill="none" stroke="#000" stroke-opacity=".18"/></svg>';
+    }
+    // place les motifs d'une boule pour l'angle de rotation « th » (en radians)
+    function tourner(b){
+      var R = 15.2;
+      for (var i = 0; i < b.mots.length; i++) {
+        var m = b.mots[i], phi = m.lon + b.th, c = Math.cos(phi);
+        if (c <= .04) { if (m.vis) { m.el.setAttribute("opacity", "0"); m.vis = false; } continue; }
+        var y = m.bande ? -.5 + 1.5 * (1 - Math.pow(Math.sin(phi) * R / 15.7, 2)) : m.y;
+        var ry = Math.sqrt(Math.max(0, R * R - y * y)), x = ry * Math.sin(phi);
+        m.el.setAttribute("transform", "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ") scale(" + c.toFixed(3) + " 1)");
+        m.el.setAttribute("opacity", (.35 + .65 * c).toFixed(2)); m.vis = true;
+      }
     }
 
     // les espaces libres du bandeau : à gauche du logo, entre le nom du club et les rubriques, après le dernier bouton
@@ -153,12 +239,18 @@
       var b = document.createElement("div"); b.className = "nx-boule" + (sous ? " sous" : "");
       b.style.left = x.toFixed(1) + "px"; b.style.top = haut.toFixed(1) + "px";
       b.style.setProperty("--fil", fil.toFixed(1) + "px"); b.style.setProperty("--d", d + "px");
-      b.style.setProperty("--p", (2.8 + (k % 4) * .45).toFixed(2) + "s"); b.style.setProperty("--q", (-k * .7).toFixed(1) + "s");
       b.innerHTML = '<div class="nx-boule-in"><i class="fil"></i>' + dessinBoule(VAR[k % 4]) + '</div>';
       boules.appendChild(b);
-      liste.push({el: b, x: x, y: ySouris, a: 0, w: 0});
+      // un pendule : plus le fil est long, plus la boule se balance lentement ; chacune a son rythme et sa position de départ
+      var T = 1.35 + fil / 55 + hasard(-.15, .15);
+      var mots = [].slice.call(b.querySelectorAll(".mot")).map(function(el){
+        var y = el.getAttribute("data-y"); return {el: el, lon: +el.getAttribute("data-lon"), y: +y || 0, bande: y === "bande", vis: true}; });
+      // la vrille : le fil se tord d'un côté puis de l'autre (oscillation lente, 7 à 14 s), autour d'un angle de repos qui dérive au hasard
+      var o = {el: b, x: x, y: ySouris, a: hasard(-.05, .05), w: hasard(-.08, .08), w0: 6.2832 / T, n: 0, nc: 0, nf: 0, vl: 0, lag: hasard(.2, 1.2),
+        mots: mots, th: hasard(0, 6.28), om: hasard(-.5, .5), th0: 0, kt: Math.pow(6.2832 / hasard(7, 14), 2), tf: 0, tc: 0};
+      o.th0 = o.th; tourner(o);
+      liste.push(o);
     }
-    // sous la guirlande, une zone est libre si aucun texte, bouton ou image ne s'y trouve (au chargement de la page)
     // sous la guirlande, une zone est libre si aucun texte, bouton ou image ne s'y trouve (au chargement de la page)
     var INLINE = /^(A|BUTTON|IMG|INPUT|SELECT|TEXTAREA|VIDEO|PICTURE|LABEL)$/, BLOC = /^(P|H[1-6]|LI|SPAN|EM|B|STRONG|SMALL|FIGURE|DD|DT|BLOCKQUOTE)$/;
     // pendant le test, tous les éléments répondent au pointeur (certains textes l'ignorent d'habitude)
@@ -237,20 +329,31 @@
     addEventListener("load", tout);
     if (reduce) return;
 
-    // le balancement : un petit ressort par boule, réveillé par la souris ou le défilement
-    var actif = false, prev = 0;
-    function pousser(i, v){ var b = liste[i]; b.w = Math.max(-6, Math.min(6, b.w + v)); if (!actif) { actif = true; prev = 0; requestAnimationFrame(pas); } }
+    // le balancement : chaque boule est un petit pendule, poussé par de petits souffles d'air tirés au hasard
+    // (qui changent toutes les 0,6 à 3 secondes, parfois plus forts), par les rafales qui font tourbillonner la neige,
+    // par la souris qui la frôle et par le défilement de la page
+    var prev = 0;
+    function pousser(i, v, tour){ var b = liste[i]; if (!b) return; b.w = Math.max(-6, Math.min(6, b.w + v)); if (tour) b.om = Math.max(-4, Math.min(4, b.om + tour)); }
     function pas(now){
-      var dt = prev ? Math.min(.05, (now - prev) / 1000) : .016; prev = now;
-      var vivant = false;
+      requestAnimationFrame(pas);
+      if (document.hidden) { prev = 0; return; }
+      var t = now / 1000, dt = prev ? Math.min(.05, t - prev) : .016; prev = t;
       liste.forEach(function(b){
-        b.w += (-38 * b.a - 1.6 * b.w) * dt; b.a += b.w * dt;
+        if (t > b.nf) { b.nc = hasard(-1, 1) * (Math.random() < .18 ? 2.4 : 1); b.nf = t + hasard(.6, 3); }
+        b.n += (b.nc - b.n) * Math.min(1, dt * hasard(.8, 2.2));
+        b.vl += ((vent.a || 0) - b.vl) * Math.min(1, dt / b.lag);           // la rafale arrive sur chaque boule avec un petit retard
+        var k2 = b.w0 * b.w0, F = k2 * (.045 * b.n + .0035 * b.vl);
+        b.w += (F - k2 * b.a - .55 * b.w) * dt; b.a += b.w * dt;
         if (b.a > .9) { b.a = .9; b.w *= -.4; } else if (b.a < -.9) { b.a = -.9; b.w *= -.4; }
-        if (Math.abs(b.a) > .002 || Math.abs(b.w) > .01) vivant = true;
         b.el.style.transform = "rotate(" + (b.a * 57.3).toFixed(2) + "deg)";
+        // la rotation sur elle-même : retour lent vers l'angle de repos du fil, qui change au hasard (parfois d'un demi-tour ou plus)
+        if (t > b.tf) { b.th0 = b.th + hasard(-1, 1) * (Math.random() < .3 ? hasard(2.5, 5) : hasard(.6, 2)); b.tf = t + hasard(4, 12); }
+        b.om += (-b.kt * (b.th - b.th0) - .22 * b.om + .25 * b.n * b.kt) * dt;
+        b.om = Math.max(-4, Math.min(4, b.om)); b.th += b.om * dt;
+        tourner(b);
       });
-      if (vivant) requestAnimationFrame(pas); else actif = false;
     }
+    requestAnimationFrame(pas);
     var px = null, pt = 0;
     addEventListener("pointermove", function(e){
       var now = performance.now(), vx = 0;
@@ -260,7 +363,7 @@
       var r = nav.getBoundingClientRect();
       liste.forEach(function(b, i){
         var dx = e.clientX - (r.left + b.x), dy = e.clientY - (b.y);
-        if (Math.abs(dx) < 28 && Math.abs(dy) < 30) pousser(i, Math.max(-3, Math.min(3, vx * 2.2)) || (dx < 0 ? .8 : -.8));
+        if (Math.abs(dx) < 28 && Math.abs(dy) < 30) pousser(i, Math.max(-3, Math.min(3, vx * 2.2)) || (dx < 0 ? .8 : -.8), Math.max(-1.2, Math.min(1.2, vx * 1.4)));
       });
     }, {passive: true});
     var sy = scrollY;

@@ -18,7 +18,7 @@
   var sec = document.querySelector("#ouverture.op");
   var stage = sec && sec.querySelector(".op-stage");
   if (!stage) return;
-  var FOND = sec.getAttribute("data-noel-fond") || "assets/img/noel-fond.webp";
+  var FOND = sec.getAttribute("data-noel-fond") || "assets/img/noel-fond.webp?v=2";
 
   function svg(cls, vb, inner){
     var s = document.createElementNS(NS, "svg");
@@ -73,7 +73,7 @@
     // une guirlande LED tout autour du cadre doré (sous la neige en haut)
     var leds = document.createElementNS(NS, "svg"); leds.setAttribute("class", "nx-led-cadre"); leds.setAttribute("aria-hidden", "true"); leds.setAttribute("focusable", "false");
     bb.appendChild(leds);
-    var COUL = ["#ffd36b", "#ff4d5e", "#8dffb0", "#7fd3ff", "#fff1cf", "#ff9f43"], lw = 0, lh = 0;
+    var COUL = ["#ffd36b", "#ff4d5e", "#8dffb0", "#7fd3ff", "#fff1cf", "#ff9f43"], lw = 0, lh = 0, progCadre = null;
     var ledsCadre = function(w, h){
       if (Math.abs(w - lw) < 1 && Math.abs(h - lh) < 1) return; lw = w; lh = h;
       var f = parseFloat(getComputedStyle(bb).getPropertyValue("--f")) || 15, m = f - 1.5, X0 = -m, Y0 = -m, X1 = w + m, Y1 = h + m;
@@ -84,7 +84,7 @@
         var L = Math.hypot(c[2] - c[0], c[3] - c[1]), n = Math.max(2, Math.round(L / pas));
         for (var i = 0; i < n; i++) {
           var t = (i + .5) / n, x = c[0] + (c[2] - c[0]) * t, y = c[1] + (c[3] - c[1]) * t;
-          out += '<g class="nx-bulbe" style="--c:' + COUL[k % COUL.length] + ';--d:-' + (k * .11).toFixed(2) + 's' + (k % 7 === 3 ? ';--t:.8s' : '') + '" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + (etroit ? c[4] + (k % 2 ? 0 : 180) : c[4] - 90) + ')">' +
+          out += '<g class="nx-bulbe" data-c="' + (k % COUL.length) + '" style="--c:' + COUL[k % COUL.length] + '" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + (etroit ? c[4] + (k % 2 ? 0 : 180) : c[4] - 90) + ')">' +
             '<circle class="h" cx="0" cy="7" r="9"/><rect x="-2" y="-1" width="4" height="3.4" rx="1" fill="#1d2a1d"/>' +
             '<path class="b" d="M0 2.2c2.8 0 3.1 3.2 3.1 5.4 0 2.5-1.4 4.4-3.1 4.4S-3.1 10.1-3.1 7.6c0-2.2.3-5.4 3.1-5.4z"/>' +
             '<ellipse cx="-1" cy="5.6" rx=".8" ry="1.6" fill="#fff" opacity=".55"/></g>';
@@ -95,6 +95,7 @@
       leds.style.left = (-f - 16) + "px"; leds.style.top = (-f - 16) + "px";
       leds.style.width = (w + 2 * f + 32) + "px"; leds.style.height = (h + 2 * f + 32) + "px";
       leds.innerHTML = '<rect x="' + X0 + '" y="' + Y0 + '" width="' + (X1 - X0) + '" height="' + (Y1 - Y0) + '" fill="none" stroke="#15301f" stroke-width="1.2" opacity=".8"/>' + out;
+      if (window.NX_LED) progCadre = window.NX_LED(leds.querySelectorAll(".nx-bulbe"), progCadre);   // jeux de lumière au hasard, indépendants du bandeau
     };
     var syncBoard = function(){
       var a = board.getBoundingClientRect(), b = opIn.getBoundingClientRect();
