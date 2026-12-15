@@ -415,6 +415,7 @@
      Une seule boucle d'animation pour toutes les couches ; elle s'arrête quand l'onglet est caché.
      Avec « réduire les animations », la neige reste immobile.
      ===================================================================== */
+  var elanNeige = {f: 1, t0: 0, d: 1};                         // élan de départ (voir NX_NEIGE.elan)
   var couches = [], vent = {t: 0, a: 0, cible: 0, fin: 0, proch: 5 + Math.random() * 5, turb: 0}, souris = {x: -9999, y: -9999, vx: 0, vy: 0, t: 0};
   function sprite(n, dessin){ var c = document.createElement("canvas"); c.width = c.height = n; dessin(c.getContext("2d"), n); return c; }
   var ROND = sprite(64, function(g){ var r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -480,6 +481,9 @@
     };
     var R = {u: 0, v: 0};
     c.pas = function(dt, t, dy){
+      // élan de départ : la neige tombe plus vite au début, puis ralentit en douceur jusqu'au rythme calme
+      var el = 1, age = t - elanNeige.t0;
+      if (age >= 0 && age < elanNeige.d) { var u = age / elanNeige.d; el = 1 + (elanNeige.f - 1) * (1 - u) * (1 - u); }
       var W = c.W, H = c.H, ox = 0, oy = 0;
       if (c.host) { var hr = c.host.getBoundingClientRect(); ox = hr.left; oy = hr.top; }
       var wv = 7 * Math.sin(t * .05) + 4 * Math.sin(t * .13 + 1.3) + vent.a, k = Math.min(1, dt * 1.3);
@@ -490,7 +494,7 @@
         if (dy && c.defile) { p.y -= dy * (.25 + .75 * p.z); p.vy -= Math.max(-70, Math.min(70, dy * 1.1)) * p.z * .4; }
         remous(p.x, p.y, t, R);
         var tx = wv * (.35 + .65 * p.z) + R.u * pz + Math.sin(t * p.bal + p.ph) * (4 + 6 * p.z);
-        var ty = p.chute + R.v * pz * .75;
+        var ty = p.chute * el + R.v * pz * .75;
         p.vx += (tx - p.vx) * k; p.vy += (ty - p.vy) * k;
         if (mfr) {                                            // la souris fait tourbillonner les flocons proches
           var ddx = p.x - mx, ddy = p.y - my, d2 = ddx * ddx + ddy * ddy;
@@ -527,6 +531,11 @@
     return c;
   }
   window.NX_NEIGE = NX_NEIGE;
+  // NX_NEIGE.elan(f, d) : la neige tombe « f » fois plus vite, puis revient à son rythme en « d » secondes
+  NX_NEIGE.elan = function(f, d){
+    elanNeige = {f: f, t0: performance.now() / 1000, d: d};
+    couches.forEach(function(c){ c.fl.forEach(function(p){ p.vy = p.chute * f; }); });
+  };
 
   var lance = false, avant = 0, sy0 = window.scrollY, rz;
   function demarrer(){

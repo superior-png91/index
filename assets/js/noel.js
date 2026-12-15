@@ -27,7 +27,7 @@
 
   /* ---------- 1. le décor peint, avec le mot écrit sur le panneau de bois de l'image ---------- */
   var ph = document.createElement("div"); ph.className = "nx-photo"; ph.setAttribute("aria-hidden", "true");
-  ph.innerHTML = '<div class="nx-plate"><span class="nx-panneau">ÉTRÉCHY <b>→</b></span></div>';
+  ph.innerHTML = '<div class="nx-plate"><span class="nx-flamme lampadaire"><i class="halo"></i><i class="coeur"></i></span><span class="nx-flamme lanterne"><i class="halo"></i><i class="coeur"></i></span><span class="nx-panneau">ÉTRÉCHY <b>→</b></span></div>';
   ph.firstChild.style.backgroundImage = "url(" + FOND + ")";
   stage.insertBefore(ph, stage.firstChild);
   sec.classList.add("nx-avec-fond");
@@ -132,6 +132,42 @@
     placeHat(); addEventListener("resize", placeHat);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeHat);
   }
+
+  /* ---------- 6. les flammes du lampadaire (à gauche) et de la lanterne (à droite) qui scintillent ----------
+     Comme des bougies : un tremblement rapide, une ondulation lente, et de temps en temps
+     une petite baisse brusque (un courant d'air), tirés au hasard ; chaque flamme a son propre caractère.
+     Le halo éclaire le verre et la neige autour. */
+  (function(){
+    var flammes = [].slice.call(ph.querySelectorAll(".nx-flamme")).map(function(fl){
+      return {halo: fl.children[0], coeur: fl.children[1], n1: 0, n2: 0, creux: 0, nerf: .8 + Math.random() * .5};
+    });
+    if (!flammes.length || reduce) return;
+    var av = 0, vu = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function(en){ vu = en[0].isIntersecting; }).observe(sec);
+    (function bouge(now){
+      requestAnimationFrame(bouge);
+      if (!vu || document.hidden || now - av < 33) return;              // une trentaine d'images par seconde suffisent
+      var dt = av ? Math.min(.1, (now - av) / 1000) : .033; av = now;
+      flammes.forEach(function(f){
+        f.n1 = f.n1 * Math.pow(.02, dt) + (Math.random() * 2 - 1) * 1.6 * f.nerf * Math.sqrt(dt);   // tremblement rapide
+        f.n2 = f.n2 * Math.pow(.4, dt) + (Math.random() * 2 - 1) * .5 * Math.sqrt(dt);              // ondulation lente
+        f.creux *= Math.pow(.015, dt);
+        if (Math.random() < dt * .35) f.creux = .3 + Math.random() * .35;                            // courant d'air
+        var v = Math.max(.15, Math.min(1, .72 + .32 * f.n1 + .3 * f.n2 - f.creux));
+        f.halo.style.opacity = v.toFixed(3);
+        f.halo.style.transform = "scale(" + (.9 + .14 * v).toFixed(3) + ")";
+        f.coeur.style.opacity = (.45 + .55 * v).toFixed(3);
+        f.coeur.style.transform = "scale(" + (.85 + .2 * v).toFixed(3) + "," + (.78 + .35 * v).toFixed(3) + ") skewX(" + (f.n1 * 5).toFixed(2) + "deg)";
+      });
+    })(0);
+  })();
+
+  /* ---------- 6 bis. au démarrage, la neige tombe plus vite, puis se calme (dès que l'intro est finie) ---------- */
+  (function attendre(){
+    var intro = document.getElementById("intro");
+    if (document.documentElement.classList.contains("intro-on") || (intro && !intro.hidden)) return setTimeout(attendre, 150);
+    if (window.NX_NEIGE && window.NX_NEIGE.elan && !reduce) window.NX_NEIGE.elan(2, 10);
+  })();
 
   /* ---------- 7. le halo lumineux du titre, dessiné une fois pour toutes ----------
      Le contour doré de « d'Étréchy » qui luit et l'ombre du titre sont des filtres que le navigateur recalcule
