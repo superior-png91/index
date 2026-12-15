@@ -407,6 +407,22 @@
     var rt; addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(trace, 120); });
   }
 
+  /* la même croûte de neige que sous les autres en-têtes (même épaisseur), inclinée pour suivre la diagonale dorée :
+     sa base repose sur le filet doré, ses pointes de glace débordent un peu dessous ; le fou reste devant */
+  function crouteSurDiagonale(box){
+    var c = document.createElement("div"); c.className = "nx-croute nx-croute-diag"; c.setAttribute("aria-hidden", "true");
+    box.insertBefore(c, box.querySelector(".diag-fou"));
+    function pose(){
+      var W = box.clientWidth, h = box.clientHeight, k = parseFloat(getComputedStyle(c).getPropertyValue("--k")) || .9, base = 77 * k;
+      c.style.width = Math.hypot(W, h).toFixed(1) + "px";
+      c.style.top = (h - base).toFixed(1) + "px";
+      c.style.transformOrigin = "0 " + base.toFixed(1) + "px";
+      c.style.transform = "rotate(" + (-Math.atan2(h, W)).toFixed(5) + "rad)";
+    }
+    pose();
+    var rt; addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(pose, 100); });
+  }
+
   /* =====================================================================
      LA NEIGE QUI TOMBE ET VIREVOLTE
      - des flocons ronds et doux, près ou loin, et des cristaux qui tournoient sur eux-mêmes en tombant ;
@@ -607,7 +623,7 @@
     // en-tête qui se termine en diagonale dorée avec le fou (page « Le club ») : la neige se pose sur la diagonale
     var diag = hero.querySelector(".diag > svg:first-child"), diagLigne = diag && diag.querySelector(".diag-line");
     if (vague && vague.querySelector(".wave-line")) { hero.classList.add("nx-hero-vague"); neigeSurVague(vague); }
-    else if (diagLigne) { hero.classList.add("nx-hero-diag"); neigeSurLigne(diag, diagLigne); }
+    else if (diagLigne) { hero.classList.add("nx-hero-diag"); crouteSurDiagonale(diag.parentNode); }
     else { var hc = document.createElement("div"); hc.className = "nx-croute nx-croute-bas"; hc.setAttribute("aria-hidden", "true"); hero.appendChild(hc); }
     // quelques flocons dorés
     [[86, 22, 34, 30, 0], [93, 58, 22, 24, -1.4], [74, 78, 18, 26, -2.2], [62, 16, 16, 22, -.8]].forEach(function(p){

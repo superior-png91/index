@@ -122,6 +122,8 @@ html.noel .nx-hero-vague .nx-hero-fond::after{background:
   linear-gradient(180deg,rgba(7,12,32,.35) 0%,rgba(7,12,32,0) 30%,rgba(7,12,32,0) 70%,var(--noyer) 100%)}
 @media (max-width:760px){html.noel .nx-hero-vague .nx-hero-fond::after{background:linear-gradient(180deg,rgba(7,12,32,.7),rgba(7,12,32,.88) 60%,var(--noyer))}}
 html.noel .nx-vague-neige{filter:drop-shadow(0 2px 2px rgba(5,10,30,.45))}
-/* en-tête qui finit en diagonale dorée (Le club) : pas d'espace sous l'en-tête, la neige est posée sur la diagonale, derrière le fou */
+/* en-tête qui finit en diagonale dorée (Le club) : pas d'espace sous l'en-tête, la croûte de neige suit la diagonale, derrière le fou */
 html.noel .nx-hero.nx-hero-diag{margin-bottom:0}
+html.noel .nx-croute.nx-croute-diag{right:auto;z-index:0}
+html.noel .nx-hero-diag .diag-fou{z-index:1}
 
