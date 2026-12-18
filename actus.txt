@@ -25,7 +25,7 @@ ACTUS_ECHECS = `
 
 =====================================================================
 
-02/12/2026 ; 17/12/2026 ; Classement mondial : Carlsen ne compte plus que 12 points d'avance ; Sur la liste FIDE de décembre, Magnus Carlsen reste numéro un mondial à 2804 points, devant Fabiano Caruana et Hikaru Nakamura, tous deux à 2792. Premier Français, Maxime Vachier-Lagrave est 26e à 2712. ; https://www.europe-echecs.com/art/carlsen-n-a-plus-que-12-petits-points-d-avance-au-classement-mondial-10168.html ; Europe Échecs
+07/12/2026 ; 31/12/2026 ; Vachier-Lagrave partage la victoire au Super Rapid de Londres ; Au Super Rapid du London Chess, Maxime Vachier-Lagrave termine à 9 points sur 10, à égalité avec Magnus Carlsen et Nihal Sarin. Le règlement ne prévoyant pas de départage, les trois joueurs se partagent la première place. ; https://www.europe-echecs.com/art/super-rapid-du-london-chess-2026-bilan-10178.html ; Europe Échecs
 10/12/2026 ; 24/12/2026 ; Javokhir Sindarov sacré champion du monde ; Près de Genève, l'Ouzbek Javokhir Sindarov, 21 ans, bat le tenant du titre Gukesh Dommaraju sur le score de 7,5 à 5,5. Une nulle dans la 13e partie, le 10 décembre, lui suffit pour devenir le 19e champion du monde d'échecs, la 14e partie n'étant pas jouée. ; https://www.fide.com/javokhir-sindarov-is-the-new-world-champion/ ; FIDE
 11/12/2026 ; 24/12/2026 ; Championnats du monde de rapide et de blitz à Istanbul ; Du 26 au 30 décembre, la FIDE organise à Istanbul, en Turquie, les championnats du monde de parties rapides (15 minutes plus 10 secondes par coup) et de blitz (3 minutes plus 2 secondes). Magnus Carlsen avait remporté les deux titres en 2025. ; https://www.capakaspa.info/evenement/championnat-du-monde-echecs-rapide-et-blitz-2026/ ; CapaKaspa
 
