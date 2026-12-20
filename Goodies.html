@@ -5,13 +5,13 @@
 <script src="assets/js/noel-dates.js?v=3"></script><!-- NOËL : période d'affichage (15/12/2026 → 6/01/2027) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Goodies du club · Les Fous d&#x27;Étréchy</title>
-<meta name="description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, le guide mémoire des ouvertures, le marque-page et le calendrier 2027.">
+<meta name="description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, les guides mémoire des ouvertures et des finales, le marque-page et le calendrier 2027.">
 <link rel="canonical" href="https://lesfousdetrechy.fr/Goodies.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Les Fous d'Étréchy">
 <meta property="og:title" content="Goodies du club · Les Fous d&#x27;Étréchy">
-<meta property="og:description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, le guide mémoire des ouvertures, le marque-page et le calendrier 2027.">
+<meta property="og:description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, les guides mémoire des ouvertures et des finales, le marque-page et le calendrier 2027.">
 <meta property="og:url" content="https://lesfousdetrechy.fr/Goodies.html">
 <meta property="og:image" content="https://lesfousdetrechy.fr/assets/img/partage-club.jpg">
 <meta property="og:image:width" content="1200">
@@ -95,6 +95,25 @@
 .bookmark:hover,.bookmark:focus-visible{transform:rotate(0) translateY(-4px)}
 .bookmark img{display:block;width:100%;height:auto}
 .bookmark:focus-visible,.cover:focus-visible,.sheet:focus-visible,.phone:focus-visible{outline:2px solid var(--bordeaux);outline-offset:4px}
+/* portefeuille n° 4 : deux guides rangés dans la même fiche, un onglet chacun */
+.porte .onglets{display:flex;gap:8px;padding:16px clamp(26px,3.4vw,46px) 0;background:linear-gradient(#EDE4D0,var(--ivoire-g2) 85%);border-bottom:1.5px solid var(--bordeaux)}
+.porte .onglets button{display:inline-flex;align-items:center;gap:10px;min-height:46px;margin-bottom:-1.5px;padding:0 20px 0 14px;border:1.5px solid var(--ligne-g);border-bottom-color:var(--bordeaux);border-radius:10px 10px 0 0;background:#E6DBC3;color:#5E4A3A;font:700 .95rem var(--body);cursor:pointer;transition:background .2s,color .2s}
+.porte .onglets button small{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:999px;background:rgba(114,47,55,.12);color:var(--bordeaux);font:500 .72rem var(--mono);letter-spacing:.06em}
+.porte .onglets button[aria-selected="true"]{background:var(--ivoire-g2);border-color:var(--bordeaux);border-bottom-color:var(--ivoire-g2);color:var(--bordeaux)}
+.porte .onglets button[aria-selected="true"] small{background:var(--bordeaux);color:var(--ivoire-g2)}
+.porte .onglets button:hover{color:var(--bordeaux)}
+.porte .onglets button:focus-visible{outline:2px solid var(--bordeaux);outline-offset:2px}
+.porte .onglets .ct{display:none}.volet{scroll-margin-top:200px}.volet[hidden]{display:none}
+.volet.entre{animation:volet .35s ease}
+@keyframes volet{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pile{position:relative;justify-self:center;width:min(100%,330px);margin-right:28px}
+.pile .sheet{position:relative;z-index:1;width:100%}
+.pile-dos{position:absolute;inset:0;z-index:0;display:block;padding:0;border:0;background:#fff;cursor:pointer;transform:translate(26px,-12px) rotate(4deg);box-shadow:0 1px 2px rgba(42,37,32,.12),0 14px 30px -16px rgba(79,31,37,.45);transition:transform .3s ease}
+.pile-dos img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.93)}
+.pile-dos:hover{transform:translate(40px,-16px) rotate(6deg)}
+.pile-dos:focus-visible{outline:2px solid var(--bordeaux);outline-offset:4px}
+@media (max-width:860px){.pile{width:min(calc(100% - 28px),280px)}.porte .onglets{gap:6px}.porte .onglets button{flex:1 1 0;justify-content:center;gap:8px;padding:0 8px;white-space:nowrap}}
+@media (max-width:480px){.porte .onglets .lg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.porte .onglets .ct{display:inline}}
 /* rangée de pièces en ombre chinoise au bas de la partie beige, comme la rubrique Applications */
 .skyline{position:absolute;left:0;right:0;bottom:-2px;z-index:1;display:flex;justify-content:space-evenly;align-items:flex-end;color:var(--ebene);pointer-events:none;padding-inline:max(16px,3vw)}
 .skyline svg{display:block;width:auto;flex:none}
@@ -106,7 +125,7 @@
 .to-top:hover{transform:translateY(-3px)}
 .to-top:focus-visible{outline:2px solid var(--or-pale);outline-offset:3px}
 .to-top.off{opacity:0;transform:translateY(12px);pointer-events:none}
-@media (prefers-reduced-motion:reduce){.cover,.sheet,.phone,.to-top{transition:none}.cover:hover,.sheet:hover,.phone:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.cover,.sheet,.phone,.to-top,.pile-dos{transition:none}.volet.entre{animation:none}.cover:hover,.sheet:hover,.phone:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -149,12 +168,12 @@
     <div class="wrap">
       <p class="eyebrow"><span class="sq">f7</span>Les Fous d'Étréchy · Goodies</p>
       <h1>Les goodies <em>du club</em></h1>
-      <p class="lead">Plaquette, feuille de partie, pendule, guide mémoire des ouvertures, marque-page et calendrier 2027 : de petits objets des Fous d'Étréchy, à feuilleter, à imprimer et à partager avec celles et ceux qui ont envie de pousser leur premier pion.</p>
+      <p class="lead">Plaquette, feuille de partie, pendule, guides mémoire des ouvertures et des finales, marque-page et calendrier 2027 : de petits objets des Fous d'Étréchy, à feuilleter, à imprimer et à partager avec celles et ceux qui ont envie de pousser leur premier pion.</p>
       <nav class="g-som" aria-label="Les goodies de la page">
         <a href="#les-64-legendes"><b>1</b>La plaquette</a>
         <a href="#grille-de-notation"><b>2</b>La grille de notation</a>
         <a href="#pendule"><b>3</b>La pendule</a>
-        <a href="#guide-des-ouvertures"><b>4</b>Le guide mémoire des ouvertures</a>
+        <a href="#guides-memoire"><b>4</b>Les guides mémoire</a>
         <a href="#marque-page"><b>5</b>Le marque-page 2027</a>
         <a href="#calendrier-2027"><b>6</b>Le calendrier 2027</a>
       </nav>
@@ -226,21 +245,48 @@
         </div>
       </article>
 
-      <article class="good" id="guide-des-ouvertures">
-        <p class="bar">Le guide<span>À consulter</span></p>
-        <div class="corps">
-          <a class="sheet" href="goodies/guide-memoire-des-ouvertures.html" aria-label="Ouvrir le guide mémoire des ouvertures">
-            <img src="assets/img/goodies-guide-ouvertures.webp" width="637" height="901" loading="lazy" decoding="async" alt="Couverture du guide mémoire des ouvertures des Fous d'Étréchy : le logo du club, le titre, le sommaire et un premier diagramme.">
-          </a>
+      <article class="good porte" id="guides-memoire">
+        <p class="bar">Les guides mémoire<span>Portefeuille · 2 guides</span></p>
+        <div class="onglets" role="tablist" aria-label="Les guides mémoire">
+          <button type="button" role="tab" id="onglet-ouvertures" aria-controls="guide-des-ouvertures" aria-selected="true"><small>4a</small><span class="lg">Les ouvertures</span><span class="ct" aria-hidden="true">Ouvertures</span></button>
+          <button type="button" role="tab" id="onglet-finales" aria-controls="guide-des-finales" aria-selected="false" tabindex="-1"><small>4b</small><span class="lg">Les finales</span><span class="ct" aria-hidden="true">Finales</span></button>
+        </div>
+
+        <div class="corps volet" role="tabpanel" id="guide-des-ouvertures" aria-labelledby="onglet-ouvertures">
+          <div class="pile">
+            <button type="button" class="pile-dos" data-onglet="onglet-finales" aria-label="Voir le guide mémoire des finales"><img src="assets/img/goodies-guide-finales.webp" width="828" height="1171" loading="lazy" decoding="async" alt=""></button>
+            <a class="sheet" href="goodies/guide-memoire-des-ouvertures.html" aria-label="Ouvrir le guide mémoire des ouvertures">
+              <img src="assets/img/goodies-guide-ouvertures.webp" width="637" height="901" loading="lazy" decoding="async" alt="Couverture du guide mémoire des ouvertures des Fous d'Étréchy : le logo du club, le titre, le sommaire et un premier diagramme.">
+            </a>
+          </div>
           <div>
-            <p class="num">Goodies n° 4</p>
-            <p class="k">Mémo du joueur</p>
+            <p class="num">Goodies n° 4 · guide 1 sur 2</p>
+            <p class="k">Pour bien commencer la partie</p>
             <h2>Le guide mémoire des <em>ouvertures</em></h2>
             <p>Les premiers coups des blancs, les réponses des noirs les plus jouées, et l'idée qui se cache derrière chacun. Un arbre des premiers coups, puis une fiche par ouverture : la ligne principale, la position atteinte, le code ECO et sa popularité.</p>
             <p>Jeux ouverts, Sicilienne, Française, Caro-Kann, jeux fermés, défenses indiennes, ouvertures de flanc, et pour finir les grands principes et les pièges à connaître.</p>
             <div class="facts"><div><small>Pages</small><b>9 fiches A4</b></div><div><small>Notation</small><b>Française</b></div><div><small>Fichier</small><b>PDF · 1,2 Mo</b></div></div>
             <div class="acts"><a class="plein" href="goodies/guide-memoire-des-ouvertures.html">Ouvrir le guide →</a><a href="assets/docs/guide-memoire-des-ouvertures.pdf" download="Guide-memoire-des-ouvertures-Les-Fous-d-Etrechy.pdf">Télécharger le PDF</a></div>
             <p class="hint">À l'écran, les flèches sous chaque diagramme rejouent la ligne coup par coup. Pour l'imprimer, utilisez le PDF en taille réelle (100 %).</p>
+          </div>
+        </div>
+
+        <div class="corps volet" role="tabpanel" id="guide-des-finales" aria-labelledby="onglet-finales" hidden>
+          <div class="pile">
+            <button type="button" class="pile-dos" data-onglet="onglet-ouvertures" aria-label="Voir le guide mémoire des ouvertures"><img src="assets/img/goodies-guide-ouvertures.webp" width="637" height="901" loading="lazy" decoding="async" alt=""></button>
+            <a class="sheet" href="goodies/guide-memoire-des-finales.html" aria-label="Ouvrir le guide mémoire des finales">
+              <img src="assets/img/goodies-guide-finales.webp" width="828" height="1171" loading="lazy" decoding="async" alt="Couverture du guide mémoire des finales des Fous d'Étréchy : le logo du club, le mode d'emploi, le sommaire et la position de Lucena sur l'échiquier.">
+            </a>
+          </div>
+          <div>
+            <p class="num">Goodies n° 4 · guide 2 sur 2</p>
+            <p class="k">Pour finir la partie</p>
+            <h2>Le guide mémoire des <em>finales</em></h2>
+            <p>Le pendant du guide des ouvertures, pour gagner les parties gagnées et sauver les parties perdues : les mats élémentaires, les finales de pions, les finales de tours avec les positions de Lucena et de Philidor, et les forteresses à connaître.</p>
+            <p>Chaque fiche donne la position, le camp qui a le trait, le résultat avec le meilleur jeu, la ligne en notation française, l'idée à retenir et le piège à éviter. En fin de livret, huit règles d'or et trois pièges classiques.</p>
+            <div class="facts"><div><small>Pages</small><b>6 pages A4</b></div><div><small>Fiches</small><b>20 finales</b></div><div><small>Fichier</small><b>PDF · 0,9 Mo</b></div></div>
+            <div class="acts"><a class="plein" href="goodies/guide-memoire-des-finales.html">Ouvrir le guide →</a><a href="assets/docs/guide-memoire-des-finales.pdf" download="Guide-memoire-des-finales-Les-Fous-d-Etrechy.pdf">Télécharger le PDF</a></div>
+            <p class="hint">À l'écran, les diagrammes se rejouent coup par coup ; sur téléphone, un toucher les ouvre en grand. Pour l'avoir sur papier, imprimez le PDF en taille réelle (100 %) : rangé à côté du guide des ouvertures, il complète le classeur.</p>
           </div>
         </div>
       </article>
@@ -290,8 +336,15 @@
 
 <footer data-site="foot"></footer>
 <script src="agenda.txt"></script>
-<script src="assets/js/site.js?v=19"></script>
+<script src="assets/js/site.js?v=20"></script>
 <script src="assets/js/noel-commun.js?v=11"></script>
+<script>!function(){var t=[].slice.call(document.querySelectorAll('.porte [role="tab"]'));if(!t.length)return;
+function ouvre(o,f,a){t.forEach(function(x){var on=x===o,p=document.getElementById(x.getAttribute("aria-controls"));x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;p.hidden=!on;p.classList.toggle("entre",on&&a)});if(f)o.focus()}
+t.forEach(function(x,i){x.addEventListener("click",function(){ouvre(x,!1,!0)});x.addEventListener("keydown",function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(e.key==="Home")k=-i;if(e.key==="End")k=t.length-1-i;if(k===void 0)return;e.preventDefault();ouvre(t[(i+k+t.length)%t.length],!0,!0)})});
+[].forEach.call(document.querySelectorAll(".pile-dos"),function(b){b.addEventListener("click",function(){ouvre(document.getElementById(b.getAttribute("data-onglet")),!0,!0)})});
+function hash(){var h=location.hash.slice(1);if(!h)return;var o=t.filter(function(x){return x.getAttribute("aria-controls")===h})[0];if(!o)return;ouvre(o,!1,!1);v()}
+function v(){var g=document.getElementById("guides-memoire");requestAnimationFrame(function(){g.scrollIntoView()})}
+hash();window.addEventListener("hashchange",hash);window.addEventListener("load",function(){if(t.some(function(x){return"#"+x.getAttribute("aria-controls")===location.hash}))setTimeout(v,0)})}();</script>
 <button type="button" class="to-top off" id="toTop" aria-label="Revenir en haut de la page" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>!function(){var b=document.getElementById("toTop");if(!b)return;b.hidden=!1;var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches,w=!1;function f(){w=!1;(function(t){var g=document.querySelector(".sf-diag"),l=0;if(g){t.style.setProperty("--lift","0px");var a=t.getBoundingClientRect(),c=g.getBoundingClientRect();if(c.right>a.left-8&&c.left<a.right+8&&c.bottom>a.top-8&&c.top<a.bottom+8)l=a.bottom-c.top+10}t.style.setProperty("--lift",Math.max(0,l)+"px")})(b);var m=document.querySelector('[aria-controls="siteMenu"]');b.classList.toggle("off",window.scrollY<.9*window.innerHeight||!!(m&&m.getAttribute("aria-expanded")==="true"))}window.addEventListener("scroll",function(){w||(w=!0,requestAnimationFrame(f))},{passive:!0});window.addEventListener("resize",f);var m0=document.querySelector('[aria-controls="siteMenu"]');m0&&window.MutationObserver&&new MutationObserver(f).observe(m0,{attributes:!0,attributeFilter:["aria-expanded"]});b.addEventListener("click",function(){window.scrollTo({top:0,behavior:r?"auto":"smooth"})});f()}();</script>
 </body>
