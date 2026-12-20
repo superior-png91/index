@@ -232,14 +232,11 @@ dialog.zoom::backdrop { background: rgba(26,20,16,.72); }
   .zh h3 { font-size: 19px; }
 }
 @media print { dialog.zoom { display: none !important; } .ctl .zo { display: none; } }
-/* Boutons de rejeu posés sur le bas du diagramme : ils ne prennent plus de place dans la fiche */
+/* À l'écran, les boutons de rejeu sont sous les mini-échiquiers : la feuille s'allonge un peu si une fiche en a besoin (l'impression reste en A4 exact) */
 @media screen {
-  .mini { position: relative; }
-  .mini .ctl { position: absolute; left: 0; right: 0; bottom: 5%; margin: 0; opacity: 0; transition: opacity .15s; }
-  .mini:hover .ctl, .mini:focus-within .ctl { opacity: 1; }
-  .ctl button { box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+  .page { height: auto; min-height: 297mm; }
+  .cards { grid-template-rows: none !important; grid-auto-rows: auto; }
 }
-@media screen and (pointer: coarse), screen and (max-width: 860px) { .mini .ctl { opacity: .92; } }
 </style>
 </head>
 <body>
