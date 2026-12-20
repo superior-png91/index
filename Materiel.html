@@ -189,6 +189,10 @@ background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.7) 0,
 .carte-boutique{margin:12px 0 0;font-size:.9rem;line-height:1.5;color:var(--sepia)}
 .carte-boutique a{color:var(--or-pale);text-decoration:underline;text-underline-offset:3px}
 .carte-titre{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,2.6vw,2rem);margin:clamp(30px,4vw,44px) 0 0;color:var(--ivoire)}.carte-titre em{color:var(--or-pale)}.carte-par{margin:4px 0 0;color:var(--sepia)}
+.carte-acts{display:flex;gap:10px;margin-top:14px}.carte-acts[hidden]{display:none}
+.carte-acts a{flex:1 1 0;justify-content:center;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid rgba(234,215,177,.45);border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--or-pale);transition:background .2s,color .2s}
+.carte-acts a:first-child{background:var(--or);border-color:var(--or);color:#1c1410}
+.carte-acts a:hover,.carte-acts a:focus-visible{background:var(--or-pale);color:#1c1410}
 .carte-aide{margin:22px 0 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sepia)}
 .carte3d .eclat{position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:screen;opacity:0;transform:translateX(-130%);
 background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.35) 42%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.35) 58%,rgba(255,255,255,0) 70%)}
@@ -347,6 +351,7 @@ background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.35) 
         </div></div>
       </div>
       <p class="carte-aide" id="carte-aide">Touchez la carte pour la retourner</p>
+      <div class="carte-acts" id="carte-acts" hidden><a href="https://www.alphaechecs.fr" target="_blank" rel="noopener" aria-label="Site web alphaechecs.fr (nouvel onglet)">Site web ↗</a><a href="mailto:contact@alphaechecs.fr" aria-label="Écrire à Alpha Échecs : contact@alphaechecs.fr">Écrire un e-mail</a></div>
       </aside>
     </div>
   </section>
@@ -476,7 +481,8 @@ background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.35) 
   var reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function etat(){ var v = c.classList.contains("retournee"); c.setAttribute("aria-pressed", v);
     liens.forEach(function(a){ a.tabIndex = v ? 0 : -1; });
-    if (aide) aide.textContent = v ? "Touchez le site ou l'adresse e-mail · touchez ailleurs pour retourner" : "Touchez la carte pour la retourner"; }
+    if (aide) aide.textContent = v ? "Touchez le site ou l'adresse e-mail · touchez ailleurs pour retourner" : "Touchez la carte pour la retourner";
+    var acts = document.getElementById("carte-acts"); if (acts) acts.hidden = !v; }
   var tb; function bascule(){ var av = !c.classList.contains("retournee"); c.dataset.sens = av ? "av" : "ar"; c.classList.remove("balaye"); void c.offsetWidth; c.classList.add("balaye"); clearTimeout(tb); tb = setTimeout(function(){ c.classList.remove("balaye"); }, 1800); c.classList.toggle("retournee"); etat(); }
   c.addEventListener("click", function(e){ if (e.target.closest && e.target.closest(".liens a")) return; bascule(); });
   c.addEventListener("keydown", function(e){ if (e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); bascule(); } });
