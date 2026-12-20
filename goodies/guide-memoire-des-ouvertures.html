@@ -154,6 +154,7 @@ b { font-weight: 700; }
 
 /* Vue agrandie d'un diagramme (toucher sur téléphone, clic sur ordinateur) */
 .mini svg { cursor: zoom-in; }
+.ctl .zo { width: 20px; margin-left: 4px; font-size: 12px; }
 .zoom { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(26,26,26,.72); }
 .zoom[hidden] { display: none; }
 .zoom-box { position: relative; width: min(560px, 100%); max-height: 100%; overflow-y: auto; background: var(--c-ivory-light); border-radius: 14px; padding: 16px 16px 18px; box-shadow: 0 24px 60px -12px rgba(0,0,0,.55); font-family: var(--font-sans); color: var(--c-black); }
@@ -905,13 +906,19 @@ b { font-weight: 700; }
     fig.querySelector('svg').outerHTML = draw(data.f[i], i > 0 ? data.m[i - 1] : null, true);
     mark(fig, i);
   }
+  // Bouton « Agrandir » sous chaque diagramme, comme dans le guide des finales
+  document.querySelectorAll('.mini .ctl').forEach(function (cap) {
+    var z = document.createElement('button');
+    z.type = 'button'; z.className = 'zo'; z.title = 'Agrandir'; z.setAttribute('aria-label', 'Agrandir le diagramme'); z.textContent = '⤢';
+    cap.appendChild(z);
+  });
   // Sur un écran où les feuilles sont réduites (téléphone), les petits boutons ouvrent la vue agrandie
   function petit() { var p = document.querySelector('.page'); return p && p.style.zoom && +p.style.zoom < 0.75; }
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('.ctl button'), bd = e.target.closest('.mini svg');
     if (!btn && !bd) return;
     var fig = e.target.closest('.mini');
-    if (bd || petit()) { ouvrir(fig); return; }
+    if (bd || petit() || btn.classList.contains('zo')) { ouvrir(fig); return; }
     var n = JSON.parse(fig.getAttribute('data-line')).f.length - 1;
     show(fig, step(+fig.getAttribute('data-i'), +btn.getAttribute('data-d'), n));
   });
