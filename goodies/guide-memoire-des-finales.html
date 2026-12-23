@@ -6,6 +6,18 @@
 <title>Guide mémoire des finales · Les Fous d'Étréchy</title>
 <meta name="author" content="Club d'Échecs Les Fous d'Étréchy">
 <meta name="description" content="Guide mémoire des finales d'échecs du club Les Fous d'Étréchy : mats élémentaires, finales de pions et de tours, positions de Lucena et Philidor, idées et pièges, en notation française.">
+<link rel="canonical" href="https://lesfousdetrechy.fr/goodies/guide-memoire-des-finales.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Les Fous d'Étréchy">
+<meta property="og:title" content="Guide mémoire des finales · Les Fous d'Étréchy">
+<meta property="og:description" content="Guide mémoire des finales d'échecs du club Les Fous d'Étréchy : mats élémentaires, finales de pions et de tours, positions de Lucena et Philidor, idées et pièges, en notation française.">
+<meta property="og:url" content="https://lesfousdetrechy.fr/goodies/guide-memoire-des-finales.html">
+<meta property="og:image" content="https://lesfousdetrechy.fr/assets/img/partage-guide-finales.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap">
@@ -237,6 +249,84 @@ dialog.zoom::backdrop { background: rgba(26,20,16,.72); }
   .page { height: auto; min-height: 297mm; }
   .cards { grid-template-rows: none !important; grid-auto-rows: auto; }
 }
+
+/* À l'écran, petits textes dorés un peu plus foncés pour rester lisibles (l'impression garde la teinte d'origine) */
+@media screen { :root { --c-gold-dark: #7C6142; } }
+.toc .t a { color: inherit; text-decoration: none; }
+@media screen { .toc .t a:hover { text-decoration: underline; text-decoration-color: var(--c-gold); } }
+html { scroll-padding-top: 72px; }
+.bar select { display: none; }
+
+/* Téléphone : une vraie mise en page sur une colonne, comme le guide des 120 pièges */
+@media screen and (max-width: 700px) {
+  .bar { padding: 8px 10px; gap: 8px; }
+  .bar .back { padding: 0 4px; margin-left: 0; white-space: nowrap; }
+  .bar .btn { padding: 0 12px; min-height: 44px; }
+  .bar select { display: block; flex: 1; min-width: 0; min-height: 44px; font: 600 13px var(--font-sans); padding: 8px 10px; border-radius: 2px; border: 1px solid var(--c-gold); background: var(--c-black-soft); color: var(--c-ivory-light); }
+  .book { padding: 10px 0 30px; gap: 12px; align-items: stretch; }
+  .page { width: auto; height: auto; min-height: 0; padding: 22px 14px 20px; box-shadow: none; overflow: visible; }
+  .page::before, .page::after { display: none; }
+  .pf { position: static; margin-top: 18px; font-size: 10px; letter-spacing: .06em; gap: 10px; }
+  .pf .pn { font-size: 13px; white-space: nowrap; }
+  .eyebrow { font-size: 11px; letter-spacing: .16em; }
+  .ph { margin-bottom: 16px; padding-bottom: 12px; }
+  .ph h2 { font-size: 28px; margin: 8px 0; }
+  .ph .intro { font-size: 16px; line-height: 1.45; max-width: none; }
+
+  /* Fiches : titre, ligne, grand échiquier, boutons, explication */
+  .cards, .cards.wide, .cards.traps { grid-template-columns: 1fr; grid-template-rows: none !important; grid-auto-rows: auto; gap: 14px; margin-bottom: 0; }
+  .card, .card.fin, .wide .card.fin, .card.trap { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 14px 14px 14px 16px; }
+  .card .ctx { display: contents; }
+  .card .ctx h3, .card.fin .ctx h3, .wide .card.fin .ctx h3, .card.trap h3 { order: 1; font-size: 20px; line-height: 1.2; margin: 0; }
+  .ctx .sub, .wide .card.fin .sub { order: 2; font-size: 15px; margin-top: 2px; }
+  .ctx .sub.vide { display: none; }
+  .ctx .meta, .card.fin .meta, .card.trap .meta { order: 3; margin: 8px 0 0; gap: 6px 10px; }
+  .mv, .card.fin .mv, .wide .card.fin .mv, .card.trap .mv { order: 4; font-size: 16px; line-height: 1.6; margin: 8px 0 10px; }
+  .card .mini, .wide .card.fin .mini, .card.trap .mini { order: 5; width: 100%; max-width: 420px; margin: 0 auto; }
+  .card .idea, .card.trap .idea { order: 6; font-size: 16px; line-height: 1.5; margin-top: 14px; }
+  .card.fin .txt { order: 6; display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+  .card.fin .txt .idea, .card.fin .txt .trap, .wide .card.fin .txt .idea, .wide .card.fin .txt .trap { font-size: 16px; line-height: 1.5; margin: 0; padding-left: 12px; order: 0; }
+  .lab { font-size: 11px; margin-bottom: 2px; }
+  .eco, .res { font-size: 12px; padding: 2px 6px; }
+  .pipl, .trait { font-size: 12px; } .trait { gap: 6px; } .trait::before { width: 11px; height: 11px; }
+  .pips { gap: 2px; } .pips i { width: 9px; height: 9px; }
+  .ctl { gap: 8px; margin-top: 10px; }
+  .ctl button, .ctl .zo { width: 56px; height: 44px; font-size: 22px; margin: 0; touch-action: manipulation; }
+  .card.note { padding: 18px; } .card.note h3 { font-size: 20px; margin: 8px 0; } .card.note p { font-size: 16px; }
+
+  /* Couverture et sommaire */
+  .cover .cv-top { display: block; padding: 0 0 18px; }
+  .cover .logo { width: 170px; margin: 0 auto 14px; }
+  .cover h1 { font-size: 36px; margin: 10px 0; } .cover .lead { font-size: 17px; }
+  .rule { margin-top: 16px; }
+  .cover .cv-body { display: flex; flex-direction: column; gap: 24px; padding-top: 18px; }
+  .cv-body h2 { font-size: 22px; margin-bottom: 8px; }
+  .cover .toc { order: -1; }
+  .toc ol { gap: 0; } .toc li { grid-template-columns: 1fr auto; gap: 0 10px; border-bottom: 1px dotted var(--c-gold); }
+  .toc .k, .toc .dots { display: none; }
+  .toc .t { font-size: 17px; } .toc .t a { display: block; padding: 11px 0; } .toc .p { font-size: 15px; }
+  .toc .pair { font-size: 15px; margin-top: 16px; padding-left: 12px; }
+  .howto dl { gap: 4px; } .howto dt { font-size: 12px; margin-top: 8px; } .howto dd { font-size: 15px; }
+  .start { grid-template-columns: 1fr; gap: 14px; margin: 0; padding-top: 18px; }
+  .start > svg { max-width: 420px; margin: 0 auto; }
+  .start .q { font-size: 22px; margin: 6px 0 8px; } .start p { font-size: 15px; margin-bottom: 8px; }
+
+  /* Arbre des premiers coups */
+  .tree { gap: 14px; }
+  .branch { grid-template-columns: 1fr; }
+  .trunk { padding: 14px 16px; gap: 4px; } .trunk .fm { font-size: 32px; } .trunk .fn { font-size: 17px; } .trunk .pipl { margin-left: 0; } .trunk p { font-size: 15px; margin-top: 4px; }
+  .leaves { padding: 8px 14px 8px 26px; gap: 0; } .leaves::before { left: 14px; top: 22px; bottom: 22px; }
+  .leaves li { grid-template-columns: 58px 1fr auto auto; gap: 10px; font-size: 16px; padding: 8px 0; } .leaves li::before { left: -12px; width: 8px; }
+  .leaves .rn { font-size: 16px; } .leaves .rp { font-size: 14px; } .leaves .pips i { width: 7px; height: 7px; }
+  .aside { font-size: 15px; margin-top: 14px; padding-left: 12px; }
+
+  /* Mémo */
+  .rules { grid-template-columns: 1fr; gap: 16px; margin-bottom: 22px; }
+  .rules li { font-size: 15px; line-height: 1.5; padding-left: 40px; } .rules li::before { width: 28px; height: 28px; font-size: 16px; top: 0; }
+  .rules li b { font-size: 17px; }
+  .sign { font-size: 17px; line-height: 1.45; margin: 20px 0 0; }
+}
+@media screen and (max-width: 360px) { .ctl button, .ctl .zo { width: 48px; } .bar .btn { padding: 0 8px; font-size: 12px; } .bar .back { font-size: 13px; } .leaves li { grid-template-columns: 52px 1fr auto auto; gap: 7px; } }
 </style>
 </head>
 <body>
@@ -244,6 +334,7 @@ dialog.zoom::backdrop { background: rgba(26,20,16,.72); }
 <div class="bar">
   <a class="back" href="../Goodies.html#guide-des-finales">← Retour au site</a>
   <strong>Guide mémoire des finales</strong>
+  <select id="nav" aria-label="Aller à un chapitre"><option value="p1">Sommaire</option><option value="mats">Les mats élémentaires</option><option value="pions">Les finales de pions</option><option value="tours">Les finales de tours</option><option value="autres">Les autres finales à connaître</option><option value="memo">Règles d'or et pièges</option></select>
   <button type="button" class="btn" onclick="window.print()">Imprimer · PDF</button>
 </div>
 <main class="book">
@@ -270,7 +361,7 @@ dialog.zoom::backdrop { background: rgba(26,20,16,.72); }
     </div>
     <div class="toc">
       <h2>Sommaire</h2>
-      <ol><li><span class="k">Roi seul</span><span class="t">Les mats <em>élémentaires</em></span><span class="dots"></span><span class="p">2</span></li><li><span class="k">Roi et pions</span><span class="t">Les finales de <em>pions</em></span><span class="dots"></span><span class="p">3</span></li><li><span class="k">Tours et pions</span><span class="t">Les finales de <em>tours</em></span><span class="dots"></span><span class="p">4</span></li><li><span class="k">Pièces mineures</span><span class="t">Les autres finales <em>à connaître</em></span><span class="dots"></span><span class="p">5</span></li><li><span class="k">Mémo</span><span class="t">Règles d'or et <em>pièges</em></span><span class="dots"></span><span class="p">6</span></li></ol>
+      <ol><li><span class="k">Roi seul</span><span class="t"><a href="#mats">Les mats <em>élémentaires</em></a></span><span class="dots"></span><span class="p">2</span></li><li><span class="k">Roi et pions</span><span class="t"><a href="#pions">Les finales de <em>pions</em></a></span><span class="dots"></span><span class="p">3</span></li><li><span class="k">Tours et pions</span><span class="t"><a href="#tours">Les finales de <em>tours</em></a></span><span class="dots"></span><span class="p">4</span></li><li><span class="k">Pièces mineures</span><span class="t"><a href="#autres">Les autres finales <em>à connaître</em></a></span><span class="dots"></span><span class="p">5</span></li><li><span class="k">Mémo</span><span class="t"><a href="#memo">Règles d'or et <em>pièges</em></a></span><span class="dots"></span><span class="p">6</span></li></ol>
       <p class="pair">Le pendant du <b>Guide mémoire des ouvertures</b> : rangez-les côte à côte dans votre classeur.</p>
     </div>
     <div class="start"><svg class="bd big" viewBox="0 0 638 638" role="img" aria-label="Diagramme"><use href="#plateau"/><use href="#white-king" x="244" y="19"/><use href="#black-king" x="394" y="94"/><use href="#white-pawn" x="244" y="94"/><use href="#black-rook" x="169" y="469"/><use href="#white-rook" x="319" y="544"/></svg><div><span class="eyebrow">La position la plus célèbre</span><p class="q">« Construire le pont »</p><p>Tour et pion contre tour : cette position, publiée par Lucena en 1497, est gagnante, et tout joueur de club devrait savoir la gagner les yeux fermés. Elle vous attend page 4.</p><p>Gardez ce guide à côté de l'échiquier : chaque fiche tient en un coup d'œil. Rejouez la ligne, retenez l'idée, et méfiez-vous du piège.</p></div></div>
@@ -680,7 +771,7 @@ dialog.zoom::backdrop { background: rgba(26,20,16,.72); }
     var fig = e.target.closest('.mini');
     if (!fig) return;
     var btn = e.target.closest('.ctl button');
-    if (!btn || btn.classList.contains('zo') || touch.matches) { openZoom(fig); return; }
+    if (!btn || btn.classList.contains('zo') || (touch.matches && btn.getBoundingClientRect().height < 36)) { openZoom(fig); return; }
     setMini(fig, step(+fig.getAttribute('data-i'), +btn.getAttribute('data-d'), dataOf(fig).f.length - 1));
   });
   // Remet la position de départ avant l'impression
@@ -692,10 +783,22 @@ dialog.zoom::backdrop { background: rgba(26,20,16,.72); }
   });
   // Feuilles A4 à la largeur des petits écrans
   function fit() {
-    var w = document.documentElement.clientWidth, z = Math.min(1, (w - 16) / 794);
+    var w = document.documentElement.clientWidth, z = w <= 700 ? 1 : Math.min(1, (w - 16) / 794);
     document.querySelectorAll('.page').forEach(function (p) { p.style.zoom = z < 1 ? z : ''; });
   }
   window.addEventListener('resize', fit); fit();
+
+  // Menu des chapitres (téléphone) : va au chapitre choisi et affiche celui en cours de lecture
+  var nav = document.getElementById('nav'), stops = [].map.call(nav.options, function (o) { return document.getElementById(o.value); }), att = false;
+  nav.addEventListener('change', function () { stops[nav.selectedIndex].scrollIntoView(); });
+  window.addEventListener('scroll', function () {
+    if (att) return; att = true;
+    requestAnimationFrame(function () {
+      att = false; var k = 0;
+      stops.forEach(function (x, i) { if (x.getBoundingClientRect().top < 140) k = i; });
+      nav.selectedIndex = k;
+    });
+  }, { passive: true });
 })();
 </script>
 </body>

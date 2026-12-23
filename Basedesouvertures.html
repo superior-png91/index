@@ -275,7 +275,7 @@ td.c { text-align: center; font-family: var(--mono); }
 .panel:fullscreen .feedback, .panel:fullscreen .consigne, .panel:fullscreen .comment { font-size: 19px; }
 .panel:fullscreen .movelist { font-size: 16px; max-height: none; }
 
-.footer-note { font-size: 12.5px; color: #8c7759; padding-block: 0 26px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); text-align: center; }
+.footer-note { font-size: 12.5px; color: #a48d6b; padding-block: 0 26px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); text-align: center; }
 
 /* ---------- Adaptation aux écrans ----------
    ≥ 1280 px : sommaire + leçon + échiquier collant.  900–1279 px (tablette paysage, petit portable) : sommaire replié
@@ -423,7 +423,7 @@ td.c { text-align: center; font-family: var(--mono); }
         <div class="feedback" id="feedback" aria-live="polite"></div>
         <div class="controls" id="controls"></div>
         <form class="typein" id="typein" autocomplete="off"><label for="typeMove">Jouer au clavier</label><input id="typeMove" placeholder="ex. Cf3, exd5, 0-0, e8=D" spellcheck="false" autocapitalize="off"><button class="btn" type="submit">Jouer</button></form>
-        <div class="movelist" id="movelist" aria-label="Coups joués"></div>
+        <div class="movelist" id="movelist" role="group" aria-label="Coups joués"></div>
         <div class="fen" id="fen"></div>
       </aside>
     </main>

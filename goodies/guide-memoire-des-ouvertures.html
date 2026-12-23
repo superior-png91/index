@@ -6,6 +6,17 @@
 <title>Guide mémoire des ouvertures · Les Fous d'Étréchy</title>
 <meta name="author" content="Club d'Échecs Les Fous d'Étréchy">
 <meta name="description" content="Guide mémoire des ouvertures d'échecs du club Les Fous d'Étréchy : premiers coups des blancs, réponses noires les plus jouées, noms, idées et pièges, en notation française.">
+<link rel="canonical" href="https://lesfousdetrechy.fr/goodies/guide-memoire-des-ouvertures.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Les Fous d'Étréchy">
+<meta property="og:title" content="Guide mémoire des ouvertures · Les Fous d'Étréchy">
+<meta property="og:description" content="Guide mémoire des ouvertures d'échecs du club Les Fous d'Étréchy : premiers coups des blancs, réponses noires les plus jouées, noms, idées et pièges, en notation française.">
+<meta property="og:url" content="https://lesfousdetrechy.fr/goodies/guide-memoire-des-ouvertures.html">
+<meta property="og:image" content="https://lesfousdetrechy.fr/assets/img/partage-guide-ouvertures.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -183,6 +194,84 @@ b { font-weight: 700; }
   .page { box-shadow: none; break-after: page; page-break-after: always; zoom: 1 !important; }
   .page:last-child { break-after: auto; page-break-after: auto; }
 }
+
+/* À l'écran, petits textes dorés un peu plus foncés pour rester lisibles (l'impression garde la teinte d'origine) */
+@media screen { :root { --c-gold-dark: #7C6142; } }
+.toc .t a { color: inherit; text-decoration: none; }
+@media screen { .toc .t a:hover { text-decoration: underline; text-decoration-color: var(--c-gold); } }
+html { scroll-padding-top: 72px; }
+.bar select { display: none; }
+
+/* Téléphone : une vraie mise en page sur une colonne, comme le guide des 120 pièges */
+@media screen and (max-width: 700px) {
+  .bar { padding: 8px 10px; gap: 8px; }
+  .bar .back { padding: 0 4px; margin-left: 0; white-space: nowrap; }
+  .bar .btn { padding: 0 12px; min-height: 44px; }
+  .bar select { display: block; flex: 1; min-width: 0; min-height: 44px; font: 600 13px var(--font-sans); padding: 8px 10px; border-radius: 2px; border: 1px solid var(--c-gold); background: var(--c-black-soft); color: var(--c-ivory-light); }
+  .book { padding: 10px 0 30px; gap: 12px; align-items: stretch; }
+  .page { width: auto; height: auto; min-height: 0; padding: 22px 14px 20px; box-shadow: none; overflow: visible; }
+  .page::before, .page::after { display: none; }
+  .pf { position: static; margin-top: 18px; font-size: 10px; letter-spacing: .06em; gap: 10px; }
+  .pf .pn { font-size: 13px; white-space: nowrap; }
+  .eyebrow { font-size: 11px; letter-spacing: .16em; }
+  .ph { margin-bottom: 16px; padding-bottom: 12px; }
+  .ph h2 { font-size: 28px; margin: 8px 0; }
+  .ph .intro { font-size: 16px; line-height: 1.45; max-width: none; }
+
+  /* Fiches : titre, ligne, grand échiquier, boutons, explication */
+  .cards, .cards.wide, .cards.traps { grid-template-columns: 1fr; grid-template-rows: none !important; grid-auto-rows: auto; gap: 14px; margin-bottom: 0; }
+  .card, .card.fin, .wide .card.fin, .card.trap { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 14px 14px 14px 16px; }
+  .card .ctx { display: contents; }
+  .card .ctx h3, .card.fin .ctx h3, .wide .card.fin .ctx h3, .card.trap h3 { order: 1; font-size: 20px; line-height: 1.2; margin: 0; }
+  .ctx .sub, .wide .card.fin .sub { order: 2; font-size: 15px; margin-top: 2px; }
+  .ctx .sub.vide { display: none; }
+  .ctx .meta, .card.fin .meta, .card.trap .meta { order: 3; margin: 8px 0 0; gap: 6px 10px; }
+  .mv, .card.fin .mv, .wide .card.fin .mv, .card.trap .mv { order: 4; font-size: 16px; line-height: 1.6; margin: 8px 0 10px; }
+  .card .mini, .wide .card.fin .mini, .card.trap .mini { order: 5; width: 100%; max-width: 420px; margin: 0 auto; }
+  .card .idea, .card.trap .idea { order: 6; font-size: 16px; line-height: 1.5; margin-top: 14px; }
+  .card.fin .txt { order: 6; display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+  .card.fin .txt .idea, .card.fin .txt .trap, .wide .card.fin .txt .idea, .wide .card.fin .txt .trap { font-size: 16px; line-height: 1.5; margin: 0; padding-left: 12px; order: 0; }
+  .lab { font-size: 11px; margin-bottom: 2px; }
+  .eco, .res { font-size: 12px; padding: 2px 6px; }
+  .pipl, .trait { font-size: 12px; } .trait { gap: 6px; } .trait::before { width: 11px; height: 11px; }
+  .pips { gap: 2px; } .pips i { width: 9px; height: 9px; }
+  .ctl { gap: 8px; margin-top: 10px; }
+  .ctl button, .ctl .zo { width: 56px; height: 44px; font-size: 22px; margin: 0; touch-action: manipulation; }
+  .card.note { padding: 18px; } .card.note h3 { font-size: 20px; margin: 8px 0; } .card.note p { font-size: 16px; }
+
+  /* Couverture et sommaire */
+  .cover .cv-top { display: block; padding: 0 0 18px; }
+  .cover .logo { width: 170px; margin: 0 auto 14px; }
+  .cover h1 { font-size: 36px; margin: 10px 0; } .cover .lead { font-size: 17px; }
+  .rule { margin-top: 16px; }
+  .cover .cv-body { display: flex; flex-direction: column; gap: 24px; padding-top: 18px; }
+  .cv-body h2 { font-size: 22px; margin-bottom: 8px; }
+  .cover .toc { order: -1; }
+  .toc ol { gap: 0; } .toc li { grid-template-columns: 1fr auto; gap: 0 10px; border-bottom: 1px dotted var(--c-gold); }
+  .toc .k, .toc .dots { display: none; }
+  .toc .t { font-size: 17px; } .toc .t a { display: block; padding: 11px 0; } .toc .p { font-size: 15px; }
+  .toc .pair { font-size: 15px; margin-top: 16px; padding-left: 12px; }
+  .howto dl { gap: 4px; } .howto dt { font-size: 12px; margin-top: 8px; } .howto dd { font-size: 15px; }
+  .start { grid-template-columns: 1fr; gap: 14px; margin: 0; padding-top: 18px; }
+  .start > svg { max-width: 420px; margin: 0 auto; }
+  .start .q { font-size: 22px; margin: 6px 0 8px; } .start p { font-size: 15px; margin-bottom: 8px; }
+
+  /* Arbre des premiers coups */
+  .tree { gap: 14px; }
+  .branch { grid-template-columns: 1fr; }
+  .trunk { padding: 14px 16px; gap: 4px; } .trunk .fm { font-size: 32px; } .trunk .fn { font-size: 17px; } .trunk .pipl { margin-left: 0; } .trunk p { font-size: 15px; margin-top: 4px; }
+  .leaves { padding: 8px 14px 8px 26px; gap: 0; } .leaves::before { left: 14px; top: 22px; bottom: 22px; }
+  .leaves li { grid-template-columns: 58px 1fr auto auto; gap: 10px; font-size: 16px; padding: 8px 0; } .leaves li::before { left: -12px; width: 8px; }
+  .leaves .rn { font-size: 16px; } .leaves .rp { font-size: 14px; } .leaves .pips i { width: 7px; height: 7px; }
+  .aside { font-size: 15px; margin-top: 14px; padding-left: 12px; }
+
+  /* Mémo */
+  .rules { grid-template-columns: 1fr; gap: 16px; margin-bottom: 22px; }
+  .rules li { font-size: 15px; line-height: 1.5; padding-left: 40px; } .rules li::before { width: 28px; height: 28px; font-size: 16px; top: 0; }
+  .rules li b { font-size: 17px; }
+  .sign { font-size: 17px; line-height: 1.45; margin: 20px 0 0; }
+}
+@media screen and (max-width: 360px) { .ctl button, .ctl .zo { width: 48px; } .bar .btn { padding: 0 8px; font-size: 12px; } .bar .back { font-size: 13px; } .leaves li { grid-template-columns: 52px 1fr auto auto; gap: 7px; } }
 </style>
 </head>
 <body>
@@ -190,6 +279,7 @@ b { font-weight: 700; }
 <div class="bar">
   <a class="back" href="../Goodies.html#guide-des-ouvertures">← Retour au site</a>
   <strong>Guide mémoire des ouvertures</strong>
+  <select id="nav" aria-label="Aller à un chapitre"><option value="p1">Sommaire</option><option value="p2">L'arbre des premiers coups</option><option value="jeux-ouverts">Les jeux ouverts</option><option value="sicilienne">La défense sicilienne</option><option value="autres-1e4">Les autres défenses à 1.e4</option><option value="jeux-fermes">Les jeux fermés</option><option value="indiennes">Les défenses indiennes</option><option value="flanc">Les ouvertures de flanc</option><option value="memo">Principes et pièges à connaître</option></select>
   <button type="button" class="btn" onclick="window.print()">Imprimer · PDF</button>
 </div>
 <main class="book">
@@ -216,7 +306,7 @@ b { font-weight: 700; }
     </div>
     <div class="toc">
       <h2>Sommaire</h2>
-      <ol><li><span class="k">1er coup</span><span class="t">L'<em>arbre</em> des premiers coups</span><span class="dots"></span><span class="p">2</span></li><li><span class="k">1.e4 e5</span><span class="t">Les jeux <em>ouverts</em></span><span class="dots"></span><span class="p">3</span></li><li><span class="k">1.e4 c5</span><span class="t">La défense <em>sicilienne</em></span><span class="dots"></span><span class="p">4</span></li><li><span class="k">1.e4 e6, c6, d5…</span><span class="t">Les autres <em>défenses</em> à 1.e4</span><span class="dots"></span><span class="p">5</span></li><li><span class="k">1.d4 d5</span><span class="t">Les jeux <em>fermés</em></span><span class="dots"></span><span class="p">6</span></li><li><span class="k">1.d4 Cf6</span><span class="t">Les défenses <em>indiennes</em></span><span class="dots"></span><span class="p">7</span></li><li><span class="k">1.Cf3, 1.c4…</span><span class="t">Les ouvertures de <em>flanc</em></span><span class="dots"></span><span class="p">8</span></li><li><span class="k">Mémo</span><span class="t">Principes et <em>pièges</em> à connaître</span><span class="dots"></span><span class="p">9</span></li></ol>
+      <ol><li><span class="k">1er coup</span><span class="t"><a href="#p2">L'<em>arbre</em> des premiers coups</a></span><span class="dots"></span><span class="p">2</span></li><li><span class="k">1.e4 e5</span><span class="t"><a href="#jeux-ouverts">Les jeux <em>ouverts</em></a></span><span class="dots"></span><span class="p">3</span></li><li><span class="k">1.e4 c5</span><span class="t"><a href="#sicilienne">La défense <em>sicilienne</em></a></span><span class="dots"></span><span class="p">4</span></li><li><span class="k">1.e4 e6, c6, d5…</span><span class="t"><a href="#autres-1e4">Les autres <em>défenses</em> à 1.e4</a></span><span class="dots"></span><span class="p">5</span></li><li><span class="k">1.d4 d5</span><span class="t"><a href="#jeux-fermes">Les jeux <em>fermés</em></a></span><span class="dots"></span><span class="p">6</span></li><li><span class="k">1.d4 Cf6</span><span class="t"><a href="#indiennes">Les défenses <em>indiennes</em></a></span><span class="dots"></span><span class="p">7</span></li><li><span class="k">1.Cf3, 1.c4…</span><span class="t"><a href="#flanc">Les ouvertures de <em>flanc</em></a></span><span class="dots"></span><span class="p">8</span></li><li><span class="k">Mémo</span><span class="t"><a href="#memo">Principes et <em>pièges</em> à connaître</a></span><span class="dots"></span><span class="p">9</span></li></ol>
     </div>
     <div class="start"><svg class="bd big" viewBox="0 0 638 638" role="img" aria-label="Diagramme"><use href="#plateau"/><use href="#black-rook" x="544" y="19"/><use href="#black-knight" x="469" y="19"/><use href="#black-bishop" x="394" y="19"/><use href="#black-king" x="319" y="19"/><use href="#black-queen" x="244" y="19"/><use href="#black-bishop" x="169" y="19"/><use href="#black-knight" x="94" y="19"/><use href="#black-rook" x="19" y="19"/><use href="#black-pawn" x="544" y="94"/><use href="#black-pawn" x="469" y="94"/><use href="#black-pawn" x="394" y="94"/><use href="#black-pawn" x="319" y="94"/><use href="#black-pawn" x="244" y="94"/><use href="#black-pawn" x="169" y="94"/><use href="#black-pawn" x="94" y="94"/><use href="#black-pawn" x="19" y="94"/><use href="#white-pawn" x="544" y="469"/><use href="#white-pawn" x="469" y="469"/><use href="#white-pawn" x="394" y="469"/><use href="#white-pawn" x="319" y="469"/><use href="#white-pawn" x="244" y="469"/><use href="#white-pawn" x="169" y="469"/><use href="#white-pawn" x="94" y="469"/><use href="#white-pawn" x="19" y="469"/><use href="#white-rook" x="544" y="544"/><use href="#white-knight" x="469" y="544"/><use href="#white-bishop" x="394" y="544"/><use href="#white-king" x="319" y="544"/><use href="#white-queen" x="244" y="544"/><use href="#white-bishop" x="169" y="544"/><use href="#white-knight" x="94" y="544"/><use href="#white-rook" x="19" y="544"/></svg><div><span class="eyebrow">Avant le premier coup</span><p class="q">« Les blancs jouent… »</p><p>Vingt premiers coups sont possibles, mais quatre d'entre eux, <b>1.e4</b>, <b>1.d4</b>, <b>1.Cf3</b> et <b>1.c4</b>, ouvrent presque toutes les parties de tournoi. Ce guide part de là, puis suit les réponses des noirs, des plus jouées aux plus rares.</p><p>Gardez-le à côté de l'échiquier : chaque fiche tient en un coup d'œil, avec la ligne principale, la position atteinte et l'idée à retenir.</p></div></div>
   </div>
@@ -277,7 +367,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense des deux cavaliers</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">C55–C59</span><span class="pips" title="Popularité : courante"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="pipl">courante</span></p>
     <p class="mv"><span>1.e4</span> <span>e5</span> <span>2.Cf3</span> <span>Cc6</span> <span>3.Fc4</span> <span><b>Cf6</b></span> <span><b>4.Cg5</b></span> <span><b>d5</b></span> <span><b>5.exd5</b></span> <span><b>Ca5</b></span></p>
     <p class="idea">Les noirs sortent le second cavalier au lieu du fou. Si Cg5, ils sacrifient souvent un pion pour l'initiative.</p>
@@ -287,7 +377,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Gambit Evans</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">C51–C52</span><span class="pips" title="Popularité : occasionnelle"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pipl">occasionnelle</span></p>
     <p class="mv"><span>1.e4</span> <span>e5</span> <span>2.Cf3</span> <span>Cc6</span> <span>3.Fc4</span> <span>Fc5</span> <span><b>4.b4</b></span></p>
     <p class="idea">Les blancs offrent le pion b4 pour gagner du temps avec c3 et d4. Un gambit romantique cher à Anderssen et Morphy.</p>
@@ -297,7 +387,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Partie écossaise</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">C44–C45</span><span class="pips" title="Popularité : courante"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="pipl">courante</span></p>
     <p class="mv"><span>1.e4</span> <span>e5</span> <span>2.Cf3</span> <span>Cc6</span> <span><b>3.d4</b></span> <span><b>exd4</b></span> <span><b>4.Cxd4</b></span></p>
     <p class="idea">Les blancs ouvrent le centre dès le 3ᵉ coup. Jeu clair et actif, remis au goût du jour par Kasparov.</p>
@@ -307,7 +397,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Partie des quatre cavaliers</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">C46–C49</span><span class="pips" title="Popularité : courante"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="pipl">courante</span></p>
     <p class="mv"><span>1.e4</span> <span>e5</span> <span>2.Cf3</span> <span>Cc6</span> <span><b>3.Cc3</b></span> <span><b>Cf6</b></span></p>
     <p class="idea">Développement symétrique et sain : quatre cavaliers sortis, on décide ensuite entre Fb5, d4 ou g3.</p>
@@ -327,7 +417,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense Philidor</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">C41</span><span class="pips" title="Popularité : occasionnelle"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pipl">occasionnelle</span></p>
     <p class="mv"><span>1.e4</span> <span>e5</span> <span>2.Cf3</span> <span><b>d6</b></span></p>
     <p class="idea">Les noirs tiennent e5 avec un pion. Solide mais passif ; le système moderne ajoute …Cf6, …Cbd7 et …Fe7.</p>
@@ -361,7 +451,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Variante du dragon</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">B70–B79</span><span class="pips" title="Popularité : courante"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="pipl">courante</span></p>
     <p class="mv"><span>1.e4</span> <span>c5</span> <span>2.Cf3</span> <span>d6</span> <span>3.d4</span> <span>cxd4</span> <span>4.Cxd4</span> <span>Cf6</span> <span>5.Cc3</span> <span><b>g6</b></span></p>
     <p class="idea">Le fou en fianchetto souffle le feu sur la grande diagonale. Contre l'attaque yougoslave (Fe3, Dd2, 0-0-0), course aux mats.</p>
@@ -381,7 +471,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Variante Scheveningue</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">B80–B89</span><span class="pips" title="Popularité : courante"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="pipl">courante</span></p>
     <p class="mv"><span>1.e4</span> <span>c5</span> <span>2.Cf3</span> <span>d6</span> <span>3.d4</span> <span>cxd4</span> <span>4.Cxd4</span> <span>Cf6</span> <span>5.Cc3</span> <span><b>e6</b></span></p>
     <p class="idea">Le « petit centre » d6-e6 : souple et compact. Les blancs lancent souvent l'attaque Keres avec g4.</p>
@@ -411,7 +501,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Dragon accéléré</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">B34–B39</span><span class="pips" title="Popularité : occasionnelle"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pipl">occasionnelle</span></p>
     <p class="mv"><span>1.e4</span> <span>c5</span> <span>2.Cf3</span> <span>Cc6</span> <span>3.d4</span> <span>cxd4</span> <span>4.Cxd4</span> <span><b>g6</b></span></p>
     <p class="idea">Le fianchetto avant …d6 permet parfois de pousser …d5 en un temps. Contre-plan blanc : l'étau Maroczy avec c4.</p>
@@ -431,7 +521,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Variante Alapine</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">B22</span><span class="pips" title="Popularité : très jouée"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="pipl">très jouée</span></p>
     <p class="mv"><span>1.e4</span> <span>c5</span> <span><b>2.c3</b></span></p>
     <p class="idea">Préparer d4 pour reprendre avec un pion et garder un centre. Réponses noires : 2…Cf6 ou 2…d5.</p>
@@ -525,7 +615,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense scandinave</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">B01</span><span class="pips" title="Popularité : courante"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="pipl">courante</span></p>
     <p class="mv"><span>1.e4</span> <span><b>d5</b></span> <span><b>2.exd5</b></span> <span><b>Dxd5</b></span> <span><b>3.Cc3</b></span> <span><b>Da5</b></span></p>
     <p class="idea">La dame sort tôt mais se cache en a5 (ou d6). Plan simple et rapide à apprendre ; variante moderne : 2…Cf6.</p>
@@ -545,7 +635,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense Alekhine</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">B02–B05</span><span class="pips" title="Popularité : occasionnelle"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pipl">occasionnelle</span></p>
     <p class="mv"><span>1.e4</span> <span><b>Cf6</b></span> <span><b>2.e5</b></span> <span><b>Cd5</b></span> <span><b>3.d4</b></span> <span><b>d6</b></span> <span><b>4.Cf3</b></span></p>
     <p class="idea">Le cavalier provoque l'avance des pions blancs pour les attaquer ensuite. Provocante et peu connue des adversaires.</p>
@@ -569,7 +659,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Gambit dame accepté</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">D20–D29</span><span class="pips" title="Popularité : courante"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="pipl">courante</span></p>
     <p class="mv"><span>1.d4</span> <span>d5</span> <span>2.c4</span> <span><b>dxc4</b></span> <span><b>3.Cf3</b></span> <span><b>Cf6</b></span> <span><b>4.e3</b></span></p>
     <p class="idea">Les noirs prennent puis rendent le pion pour développer librement. Les blancs récupèrent c4 avec Fxc4.</p>
@@ -579,7 +669,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense slave</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">D10–D19</span><span class="pips" title="Popularité : incontournable"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="pipl">incontournable</span></p>
     <p class="mv"><span>1.d4</span> <span>d5</span> <span>2.c4</span> <span><b>c6</b></span> <span><b>3.Cf3</b></span> <span><b>Cf6</b></span> <span><b>4.Cc3</b></span> <span><b>dxc4</b></span></p>
     <p class="idea">…c6 défend d5 sans enfermer le fou c8. Après …dxc4, les noirs gardent souvent le pion avec …b5 ou sortent …Ff5.</p>
@@ -589,7 +679,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense semi-slave</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">D43–D49</span><span class="pips" title="Popularité : très jouée"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="pipl">très jouée</span></p>
     <p class="mv"><span>1.d4</span> <span>d5</span> <span>2.c4</span> <span>c6</span> <span>3.Cf3</span> <span>Cf6</span> <span>4.Cc3</span> <span><b>e6</b></span></p>
     <p class="idea">Mélange de slave et de gambit refusé. Mène à des variantes très riches : Méran, Botvinnik, Moscou.</p>
@@ -599,7 +689,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense Tarrasch</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">D32–D34</span><span class="pips" title="Popularité : occasionnelle"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pipl">occasionnelle</span></p>
     <p class="mv"><span>1.d4</span> <span>d5</span> <span>2.c4</span> <span>e6</span> <span>3.Cc3</span> <span><b>c5</b></span></p>
     <p class="idea">Les noirs acceptent un pion isolé en d5 en échange d'un jeu de pièces très libre.</p>
@@ -609,7 +699,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Contre-gambit Albin</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">D08–D09</span><span class="pips" title="Popularité : surprise"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pipl">surprise</span></p>
     <p class="mv"><span>1.d4</span> <span>d5</span> <span>2.c4</span> <span><b>e5</b></span> <span><b>3.dxe5</b></span> <span><b>d4</b></span></p>
     <p class="idea">Le contre-gambit agressif : le pion d4 gêne les blancs. Attention au piège Lasker avec …Fb4+ et …dxe3, et la sous-promotion …fxg1=C+.</p>
@@ -619,7 +709,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Système de Londres</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">D00–D02 · A46–A48</span><span class="pips" title="Popularité : incontournable"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="pipl">incontournable</span></p>
     <p class="mv"><span>1.d4</span> <span>d5</span> <span><b>2.Ff4</b></span> <span><b>Cf6</b></span> <span><b>3.e3</b></span> <span><b>e6</b></span> <span><b>4.Cf3</b></span> <span><b>c5</b></span> <span><b>5.c3</b></span></p>
     <p class="idea">Le même schéma contre presque tout : Ff4, e3, Cf3, c3, Fd3, Cbd2. Peu de théorie, très prisé en club.</p>
@@ -629,7 +719,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Système Colle</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">D05</span><span class="pips" title="Popularité : courante"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="pipl">courante</span></p>
     <p class="mv"><span>1.d4</span> <span>d5</span> <span>2.Cf3</span> <span>Cf6</span> <span><b>3.e3</b></span> <span><b>e6</b></span> <span><b>4.Fd3</b></span> <span><b>c5</b></span> <span><b>5.c3</b></span></p>
     <p class="idea">Le fou de cases noires reste derrière les pions, mais e3-e4 libère le jeu. Plan simple pour viser le roque noir.</p>
@@ -639,7 +729,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Gambit Blackmar-Diemer</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">D00</span><span class="pips" title="Popularité : surprise"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pipl">surprise</span></p>
     <p class="mv"><span>1.d4</span> <span>d5</span> <span><b>2.e4</b></span> <span><b>dxe4</b></span> <span><b>3.Cc3</b></span> <span><b>Cf6</b></span> <span><b>4.f3</b></span></p>
     <p class="idea">Gambit de club : un pion contre une colonne f ouverte et une attaque rapide sur le roi. Risqué des deux côtés.</p>
@@ -649,7 +739,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense Tchigorine</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">D07</span><span class="pips" title="Popularité : surprise"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pipl">surprise</span></p>
     <p class="mv"><span>1.d4</span> <span>d5</span> <span>2.c4</span> <span><b>Cc6</b></span></p>
     <p class="idea">Les noirs développent le cavalier devant le pion c et jouent sur les pièces. Hors des sentiers battus.</p>
@@ -663,7 +753,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense nimzo-indienne</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">E20–E59</span><span class="pips" title="Popularité : incontournable"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="pipl">incontournable</span></p>
     <p class="mv"><span>1.d4</span> <span>Cf6</span> <span>2.c4</span> <span>e6</span> <span>3.Cc3</span> <span><b>Fb4</b></span></p>
     <p class="idea">Le fou cloue le cavalier qui prépare e4. Les noirs cèdent volontiers la paire de fous pour abîmer les pions blancs.</p>
@@ -673,7 +763,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense ouest-indienne</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">E12–E19</span><span class="pips" title="Popularité : courante"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="pipl">courante</span></p>
     <p class="mv"><span>1.d4</span> <span>Cf6</span> <span>2.c4</span> <span>e6</span> <span>3.Cf3</span> <span><b>b6</b></span></p>
     <p class="idea">Quand les blancs évitent la nimzo avec 3.Cf3, le fianchetto …Fb7 contrôle e4. Jeu sûr et positionnel.</p>
@@ -683,7 +773,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense bogo-indienne</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">E11</span><span class="pips" title="Popularité : occasionnelle"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pipl">occasionnelle</span></p>
     <p class="mv"><span>1.d4</span> <span>Cf6</span> <span>2.c4</span> <span>e6</span> <span>3.Cf3</span> <span><b>Fb4+</b></span></p>
     <p class="idea">Échec du fou comme dans la nimzo, mais contre 3.Cf3. Simple et solide ; souvent 4.Fd2.</p>
@@ -693,7 +783,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Ouverture catalane</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">E01–E09</span><span class="pips" title="Popularité : très jouée"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="pipl">très jouée</span></p>
     <p class="mv"><span>1.d4</span> <span>Cf6</span> <span>2.c4</span> <span>e6</span> <span><b>3.g3</b></span> <span><b>d5</b></span> <span><b>4.Fg2</b></span></p>
     <p class="idea">Gambit dame et fianchetto du roi : le fou g2 pèse sur la grande diagonale. Pression longue et durable.</p>
@@ -703,7 +793,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense est-indienne</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">E60–E99</span><span class="pips" title="Popularité : très jouée"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="pipl">très jouée</span></p>
     <p class="mv"><span>1.d4</span> <span>Cf6</span> <span>2.c4</span> <span><b>g6</b></span> <span><b>3.Cc3</b></span> <span><b>Fg7</b></span> <span><b>4.e4</b></span> <span><b>d6</b></span> <span><b>5.Cf3</b></span> <span><b>0-0</b></span> <span><b>6.Fe2</b></span> <span><b>e5</b></span></p>
     <p class="idea">Les blancs prennent le centre, les noirs frappent par …e5 et attaquent sur l'aile roi. Le choix de Fischer et Kasparov.</p>
@@ -713,7 +803,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense Grünfeld</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">D70–D99</span><span class="pips" title="Popularité : très jouée"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="pipl">très jouée</span></p>
     <p class="mv"><span>1.d4</span> <span>Cf6</span> <span>2.c4</span> <span>g6</span> <span>3.Cc3</span> <span><b>d5</b></span> <span><b>4.cxd5</b></span> <span><b>Cxd5</b></span> <span><b>5.e4</b></span> <span><b>Cxc3</b></span> <span><b>6.bxc3</b></span> <span><b>Fg7</b></span></p>
     <p class="idea">Les noirs laissent les blancs bâtir un gros centre puis le bombardent avec le fou g7, …c5 et …Cc6.</p>
@@ -723,7 +813,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense Benoni moderne</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">A60–A79</span><span class="pips" title="Popularité : occasionnelle"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pipl">occasionnelle</span></p>
     <p class="mv"><span>1.d4</span> <span>Cf6</span> <span>2.c4</span> <span><b>c5</b></span> <span><b>3.d5</b></span> <span><b>e6</b></span> <span><b>4.Cc3</b></span> <span><b>exd5</b></span> <span><b>5.cxd5</b></span> <span><b>d6</b></span></p>
     <p class="idea">Majorité de pions noirs à l'aile dame contre majorité blanche au centre. Jeu tactique avec …b5 ou …Te8.</p>
@@ -743,7 +833,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Défense hollandaise</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">A80–A99</span><span class="pips" title="Popularité : occasionnelle"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pipl">occasionnelle</span></p>
     <p class="mv"><span>1.d4</span> <span><b>f5</b></span> <span><b>2.c4</b></span> <span><b>Cf6</b></span> <span><b>3.g3</b></span> <span><b>e6</b></span></p>
     <p class="idea">…f5 contrôle e4 et prépare une attaque à l'aile roi. Variantes : Stonewall (…d5, …e6) ou Leningrad (…g6).</p>
@@ -753,7 +843,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Gambit de Budapest</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">A51–A52</span><span class="pips" title="Popularité : surprise"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pipl">surprise</span></p>
     <p class="mv"><span>1.d4</span> <span>Cf6</span> <span>2.c4</span> <span><b>e5</b></span> <span><b>3.dxe5</b></span> <span><b>Cg4</b></span></p>
     <p class="idea">Les noirs récupèrent généralement le pion e5 avec …Cc6 et …Fb4+. Une arme surprise riche en pièges.</p>
@@ -767,7 +857,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Ouverture Réti</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">A04–A09</span><span class="pips" title="Popularité : très jouée"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="pipl">très jouée</span></p>
     <p class="mv"><span>1.Cf3</span> <span>d5</span> <span><b>2.c4</b></span></p>
     <p class="idea">Le cavalier garde e5 et d4 ; c4 attaque d5 de côté. Souvent un fianchetto g3-Fg2. Peut transposer en gambit dame.</p>
@@ -817,7 +907,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Attaque Trompowsky</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">A45</span><span class="pips" title="Popularité : occasionnelle"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pipl">occasionnelle</span></p>
     <p class="mv"><span>1.d4</span> <span>Cf6</span> <span><b>2.Fg5</b></span></p>
     <p class="idea">Les blancs menacent de doubler les pions noirs avec Fxf6. Évite toutes les grandes théories indiennes.</p>
@@ -827,7 +917,7 @@ b { font-weight: 700; }
     <figcaption class="ctl"><button type="button" data-d="-1" title="Coup précédent" aria-label="Coup précédent">‹</button><button type="button" data-d="0" title="Début ou fin de la ligne" aria-label="Revenir au début ou à la fin de la ligne">↺</button><button type="button" data-d="1" title="Coup suivant" aria-label="Coup suivant">›</button></figcaption></figure>
   <div class="ctx">
     <h3>Ouverture Bird</h3>
-    <p class="sub">&nbsp;</p>
+    <p class="sub vide">&nbsp;</p>
     <p class="meta"><span class="eco">A02–A03</span><span class="pips" title="Popularité : surprise"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pipl">surprise</span></p>
     <p class="mv"><span><b>1.f4</b></span> <span><b>d5</b></span> <span><b>2.Cf3</b></span></p>
     <p class="idea">Une hollandaise inversée : f4 tient e5. Gare au gambit From 1…e5!? qui prend les blancs à froid.</p>
@@ -913,12 +1003,13 @@ b { font-weight: 700; }
     cap.appendChild(z);
   });
   // Sur un écran où les feuilles sont réduites (téléphone), les petits boutons ouvrent la vue agrandie
-  function petit() { var p = document.querySelector('.page'); return p && p.style.zoom && +p.style.zoom < 0.75; }
+  var touche = window.matchMedia('(pointer: coarse), (max-width: 860px)');
+  function petit(b) { return b && touche.matches && b.getBoundingClientRect().height < 36; }
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('.ctl button'), bd = e.target.closest('.mini svg');
     if (!btn && !bd) return;
     var fig = e.target.closest('.mini');
-    if (bd || petit() || btn.classList.contains('zo')) { ouvrir(fig); return; }
+    if (bd || petit(btn) || btn.classList.contains('zo')) { ouvrir(fig); return; }
     var n = JSON.parse(fig.getAttribute('data-line')).f.length - 1;
     show(fig, step(+fig.getAttribute('data-i'), +btn.getAttribute('data-d'), n));
   });
@@ -990,10 +1081,22 @@ b { font-weight: 700; }
   });
   // Feuilles A4 à la largeur des petits écrans
   function fit() {
-    var w = document.documentElement.clientWidth, z = Math.min(1, (w - 16) / 794);
+    var w = document.documentElement.clientWidth, z = w <= 700 ? 1 : Math.min(1, (w - 16) / 794);
     document.querySelectorAll('.page').forEach(function (p) { p.style.zoom = z < 1 ? z : ''; });
   }
   window.addEventListener('resize', fit); fit();
+
+  // Menu des chapitres (téléphone) : va au chapitre choisi et affiche celui en cours de lecture
+  var nav = document.getElementById('nav'), stops = [].map.call(nav.options, function (o) { return document.getElementById(o.value); }), att = false;
+  nav.addEventListener('change', function () { stops[nav.selectedIndex].scrollIntoView(); });
+  window.addEventListener('scroll', function () {
+    if (att) return; att = true;
+    requestAnimationFrame(function () {
+      att = false; var k = 0;
+      stops.forEach(function (x, i) { if (x.getBoundingClientRect().top < 140) k = i; });
+      nav.selectedIndex = k;
+    });
+  }, { passive: true });
 })();
 </script>
 </body>
