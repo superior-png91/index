@@ -5,13 +5,13 @@
 <script src="assets/js/noel-dates.js?v=3"></script><!-- NOËL : période d'affichage (15/12/2026 → 6/01/2027) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Goodies du club · Les Fous d&#x27;Étréchy</title>
-<meta name="description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, les guides mémoire des ouvertures et des finales, le marque-page et le calendrier 2027.">
+<meta name="description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, les guides mémoire des ouvertures et des finales, les 120 pièges dans les ouvertures, le marque-page et le calendrier 2027.">
 <link rel="canonical" href="https://lesfousdetrechy.fr/Goodies.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Les Fous d'Étréchy">
 <meta property="og:title" content="Goodies du club · Les Fous d&#x27;Étréchy">
-<meta property="og:description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, les guides mémoire des ouvertures et des finales, le marque-page et le calendrier 2027.">
+<meta property="og:description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, les guides mémoire des ouvertures et des finales, les 120 pièges dans les ouvertures, le marque-page et le calendrier 2027.">
 <meta property="og:url" content="https://lesfousdetrechy.fr/Goodies.html">
 <meta property="og:image" content="https://lesfousdetrechy.fr/assets/img/partage-club.jpg">
 <meta property="og:image:width" content="1200">
@@ -106,14 +106,16 @@
 .porte .onglets .ct{display:none}.volet{scroll-margin-top:200px}.volet[hidden]{display:none}
 .volet.entre{animation:volet .35s ease}
 @keyframes volet{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.pile{position:relative;justify-self:center;width:min(100%,330px);margin-right:28px}
+.pile{position:relative;isolation:isolate;justify-self:center;width:min(100%,330px);margin-right:52px}
 .pile .sheet{position:relative;z-index:1;width:100%}
 .pile-dos{position:absolute;inset:0;z-index:0;display:block;padding:0;border:0;background:#fff;cursor:pointer;transform:translate(26px,-12px) rotate(4deg);box-shadow:0 1px 2px rgba(42,37,32,.12),0 14px 30px -16px rgba(79,31,37,.45);transition:transform .3s ease}
 .pile-dos img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.93)}
 .pile-dos:hover{transform:translate(40px,-16px) rotate(6deg)}
+.pile-dos.d2{z-index:-1;transform:translate(50px,-24px) rotate(8deg)}.pile-dos.d2 img{filter:brightness(.86)}
+.pile-dos.d2:hover{transform:translate(64px,-28px) rotate(10deg)}
 .pile-dos:focus-visible{outline:2px solid var(--bordeaux);outline-offset:4px}
-@media (max-width:860px){.pile{width:min(calc(100% - 28px),280px)}.porte .onglets{gap:6px}.porte .onglets button{flex:1 1 0;justify-content:center;gap:8px;padding:0 8px;white-space:nowrap}}
-@media (max-width:480px){.porte .onglets .lg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.porte .onglets .ct{display:inline}}
+@media (max-width:860px){.pile{width:min(calc(100% - 52px),280px);margin-top:22px}.porte .onglets{gap:6px}.porte .onglets button{flex:1 1 0;justify-content:center;gap:8px;padding:0 8px;white-space:nowrap}}
+@media (max-width:480px){.porte .onglets{padding:12px 14px 0}.porte .onglets button{flex-direction:column;gap:3px;min-height:54px;padding:6px 4px 5px;font-size:.86rem}.porte .onglets button small{height:18px;min-width:26px;font-size:.66rem}.porte .onglets .lg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.porte .onglets .ct{display:inline}}
 /* rangée de pièces en ombre chinoise au bas de la partie beige, comme la rubrique Applications */
 .skyline{position:absolute;left:0;right:0;bottom:-2px;z-index:1;display:flex;justify-content:space-evenly;align-items:flex-end;color:var(--ebene);pointer-events:none;padding-inline:max(16px,3vw)}
 .skyline svg{display:block;width:auto;flex:none}
@@ -168,7 +170,7 @@
     <div class="wrap">
       <p class="eyebrow"><span class="sq">f7</span>Les Fous d'Étréchy · Goodies</p>
       <h1>Les goodies <em>du club</em></h1>
-      <p class="lead">Plaquette, feuille de partie, pendule, guides mémoire des ouvertures et des finales, marque-page et calendrier 2027 : de petits objets des Fous d'Étréchy, à feuilleter, à imprimer et à partager avec celles et ceux qui ont envie de pousser leur premier pion.</p>
+      <p class="lead">Plaquette, feuille de partie, pendule, guides mémoire des ouvertures et des finales, 120 pièges dans les ouvertures, marque-page et calendrier 2027 : de petits objets des Fous d'Étréchy, à feuilleter, à imprimer et à partager avec celles et ceux qui ont envie de pousser leur premier pion.</p>
       <nav class="g-som" aria-label="Les goodies de la page">
         <a href="#les-64-legendes"><b>1</b>La plaquette</a>
         <a href="#grille-de-notation"><b>2</b>La grille de notation</a>
@@ -246,21 +248,23 @@
       </article>
 
       <article class="good porte" id="guides-memoire">
-        <p class="bar">Les guides mémoire<span>Portefeuille · 2 guides</span></p>
+        <p class="bar">Les guides mémoire<span>Portefeuille · 3 guides</span></p>
         <div class="onglets" role="tablist" aria-label="Les guides mémoire">
           <button type="button" role="tab" id="onglet-ouvertures" aria-controls="guide-des-ouvertures" aria-selected="true"><small>4a</small><span class="lg">Les ouvertures</span><span class="ct" aria-hidden="true">Ouvertures</span></button>
           <button type="button" role="tab" id="onglet-finales" aria-controls="guide-des-finales" aria-selected="false" tabindex="-1"><small>4b</small><span class="lg">Les finales</span><span class="ct" aria-hidden="true">Finales</span></button>
+          <button type="button" role="tab" id="onglet-pieges" aria-controls="guide-des-pieges" aria-selected="false" tabindex="-1"><small>4c</small><span class="lg">Les pièges</span><span class="ct" aria-hidden="true">Pièges</span></button>
         </div>
 
         <div class="corps volet" role="tabpanel" id="guide-des-ouvertures" aria-labelledby="onglet-ouvertures">
           <div class="pile">
+            <button type="button" class="pile-dos d2" data-onglet="onglet-pieges" aria-label="Voir le guide des 120 pièges dans les ouvertures"><img src="assets/img/goodies-guide-pieges.webp" width="828" height="1172" loading="lazy" decoding="async" alt=""></button>
             <button type="button" class="pile-dos" data-onglet="onglet-finales" aria-label="Voir le guide mémoire des finales"><img src="assets/img/goodies-guide-finales.webp" width="828" height="1171" loading="lazy" decoding="async" alt=""></button>
             <a class="sheet" href="goodies/guide-memoire-des-ouvertures.html" aria-label="Ouvrir le guide mémoire des ouvertures">
               <img src="assets/img/goodies-guide-ouvertures.webp" width="637" height="901" loading="lazy" decoding="async" alt="Couverture du guide mémoire des ouvertures des Fous d'Étréchy : le logo du club, le titre, le sommaire et un premier diagramme.">
             </a>
           </div>
           <div>
-            <p class="num">Goodies n° 4 · guide 1 sur 2</p>
+            <p class="num">Goodies n° 4 · guide 1 sur 3</p>
             <p class="k">Pour bien commencer la partie</p>
             <h2>Le guide mémoire des <em>ouvertures</em></h2>
             <p>Les premiers coups des blancs, les réponses des noirs les plus jouées, et l'idée qui se cache derrière chacun. Un arbre des premiers coups, puis une fiche par ouverture : la ligne principale, la position atteinte, le code ECO et sa popularité.</p>
@@ -273,13 +277,14 @@
 
         <div class="corps volet" role="tabpanel" id="guide-des-finales" aria-labelledby="onglet-finales" hidden>
           <div class="pile">
-            <button type="button" class="pile-dos" data-onglet="onglet-ouvertures" aria-label="Voir le guide mémoire des ouvertures"><img src="assets/img/goodies-guide-ouvertures.webp" width="637" height="901" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="pile-dos d2" data-onglet="onglet-ouvertures" aria-label="Voir le guide mémoire des ouvertures"><img src="assets/img/goodies-guide-ouvertures.webp" width="637" height="901" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="pile-dos" data-onglet="onglet-pieges" aria-label="Voir le guide des 120 pièges dans les ouvertures"><img src="assets/img/goodies-guide-pieges.webp" width="828" height="1172" loading="lazy" decoding="async" alt=""></button>
             <a class="sheet" href="goodies/guide-memoire-des-finales.html" aria-label="Ouvrir le guide mémoire des finales">
               <img src="assets/img/goodies-guide-finales.webp" width="828" height="1171" loading="lazy" decoding="async" alt="Couverture du guide mémoire des finales des Fous d'Étréchy : le logo du club, le mode d'emploi, le sommaire et la position de Lucena sur l'échiquier.">
             </a>
           </div>
           <div>
-            <p class="num">Goodies n° 4 · guide 2 sur 2</p>
+            <p class="num">Goodies n° 4 · guide 2 sur 3</p>
             <p class="k">Pour finir la partie</p>
             <h2>Le guide mémoire des <em>finales</em></h2>
             <p>Le pendant du guide des ouvertures, pour gagner les parties gagnées et sauver les parties perdues : les mats élémentaires, les finales de pions, les finales de tours avec les positions de Lucena et de Philidor, et les forteresses à connaître.</p>
@@ -287,6 +292,25 @@
             <div class="facts"><div><small>Pages</small><b>6 pages A4</b></div><div><small>Fiches</small><b>20 finales</b></div><div><small>Fichier</small><b>PDF · 0,9 Mo</b></div></div>
             <div class="acts"><a class="plein" href="goodies/guide-memoire-des-finales.html">Ouvrir le guide →</a><a href="assets/docs/guide-memoire-des-finales.pdf" download="Guide-memoire-des-finales-Les-Fous-d-Etrechy.pdf">Télécharger le PDF</a></div>
             <p class="hint">À l'écran, les diagrammes se rejouent coup par coup ; sur téléphone, un toucher les ouvre en grand. Pour l'avoir sur papier, imprimez le PDF en taille réelle (100 %) : rangé à côté du guide des ouvertures, il complète le classeur.</p>
+          </div>
+        </div>
+        <div class="corps volet" role="tabpanel" id="guide-des-pieges" aria-labelledby="onglet-pieges" hidden>
+          <div class="pile">
+            <button type="button" class="pile-dos d2" data-onglet="onglet-finales" aria-label="Voir le guide mémoire des finales"><img src="assets/img/goodies-guide-finales.webp" width="828" height="1171" loading="lazy" decoding="async" alt=""></button>
+            <button type="button" class="pile-dos" data-onglet="onglet-ouvertures" aria-label="Voir le guide mémoire des ouvertures"><img src="assets/img/goodies-guide-ouvertures.webp" width="637" height="901" loading="lazy" decoding="async" alt=""></button>
+            <a class="sheet" href="goodies/120-pieges-dans-les-ouvertures.html" aria-label="Ouvrir le guide des 120 pièges dans les ouvertures">
+              <img src="assets/img/goodies-guide-pieges.webp" width="828" height="1172" loading="lazy" decoding="async" alt="Couverture du guide « 120 pièges dans les ouvertures » des Fous d'Étréchy : le logo du club, le mode d'emploi, la liste des vingt ouvertures et un premier piège à trouver.">
+            </a>
+          </div>
+          <div>
+            <p class="num">Goodies n° 4 · guide 3 sur 3</p>
+            <p class="k">Pour s'entraîner</p>
+            <h2><em>120 pièges</em> dans les ouvertures</h2>
+            <p>Vingt ouvertures, six pièges chacune, du premier mat oublié au sacrifice de maître international. Une fiche par ouverture, de la partie italienne aux débuts de flanc, où la difficulté monte du niveau novice au niveau maître international.</p>
+            <p>Sur chaque diagramme, l'erreur vient d'être jouée : à vous de la punir. Chaque fiche se note sur 21 points, et le corrigé, vérifié avec le moteur Stockfish, donne la suite gagnante, le coup qu'il fallait jouer pour éviter le piège et la partie d'origine.</p>
+            <div class="facts"><div><small>Pages</small><b>33 pages A4</b></div><div><small>Pièges</small><b>120 · 20 fiches</b></div><div><small>Fichier</small><b>PDF · 2,6 Mo</b></div></div>
+            <div class="acts"><a class="plein" href="goodies/120-pieges-dans-les-ouvertures.html">Ouvrir le guide →</a><a href="assets/docs/120-pieges-dans-les-ouvertures.pdf" download="120-pieges-dans-les-ouvertures-Les-Fous-d-Etrechy.pdf">Télécharger le PDF</a></div>
+            <p class="hint">À l'écran, les flèches rejouent la partie depuis le premier coup, un toucher agrandit le diagramme et « Voir la solution » mène au corrigé. Pour l'avoir sur papier, imprimez le PDF en taille réelle (100 %).</p>
           </div>
         </div>
       </article>
