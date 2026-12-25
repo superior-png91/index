@@ -5,13 +5,13 @@
 <script src="assets/js/noel-dates.js?v=3"></script><!-- NOËL : période d'affichage (15/12/2026 → 6/01/2027) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Goodies du club · Les Fous d&#x27;Étréchy</title>
-<meta name="description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, les guides mémoire des ouvertures et des finales, les 120 pièges dans les ouvertures, le marque-page et le calendrier 2027.">
+<meta name="description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, les guides mémoire des ouvertures et des finales, les 120 pièges dans les ouvertures, le marque-page, le calendrier 2027 et le jeu de 52 cartes sur les ouvertures.">
 <link rel="canonical" href="https://lesfousdetrechy.fr/Goodies.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Les Fous d'Étréchy">
 <meta property="og:title" content="Goodies du club · Les Fous d&#x27;Étréchy">
-<meta property="og:description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, les guides mémoire des ouvertures et des finales, les 120 pièges dans les ouvertures, le marque-page et le calendrier 2027.">
+<meta property="og:description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, les guides mémoire des ouvertures et des finales, les 120 pièges dans les ouvertures, le marque-page, le calendrier 2027 et le jeu de 52 cartes sur les ouvertures.">
 <meta property="og:url" content="https://lesfousdetrechy.fr/Goodies.html">
 <meta property="og:image" content="https://lesfousdetrechy.fr/assets/img/partage-club.jpg">
 <meta property="og:image:width" content="1200">
@@ -94,7 +94,10 @@
 .bookmark{display:block;justify-self:center;width:min(100%,104px);background:#fff;box-shadow:0 1px 2px rgba(42,37,32,.12),0 18px 40px -18px rgba(79,31,37,.55);transform:rotate(2deg);transition:transform .3s ease}
 .bookmark:hover,.bookmark:focus-visible{transform:rotate(0) translateY(-4px)}
 .bookmark img{display:block;width:100%;height:auto}
-.bookmark:focus-visible,.cover:focus-visible,.sheet:focus-visible,.phone:focus-visible{outline:2px solid var(--bordeaux);outline-offset:4px}
+.fan{display:block;justify-self:center;width:min(100%,460px);transition:transform .3s ease}
+.fan:hover,.fan:focus-visible{transform:translateY(-5px)}
+.fan img{display:block;width:100%;height:auto}
+.fan:focus-visible,.bookmark:focus-visible,.cover:focus-visible,.sheet:focus-visible,.phone:focus-visible{outline:2px solid var(--bordeaux);outline-offset:4px}
 /* portefeuille n° 4 : deux guides rangés dans la même fiche, un onglet chacun */
 .porte .onglets{display:flex;gap:8px;padding:16px clamp(26px,3.4vw,46px) 0;background:linear-gradient(#EDE4D0,var(--ivoire-g2) 85%);border-bottom:1.5px solid var(--bordeaux)}
 .porte .onglets button{display:inline-flex;align-items:center;gap:10px;min-height:46px;margin-bottom:-1.5px;padding:0 20px 0 14px;border:1.5px solid var(--ligne-g);border-bottom-color:var(--bordeaux);border-radius:10px 10px 0 0;background:#E6DBC3;color:#5E4A3A;font:700 .95rem var(--body);cursor:pointer;transition:background .2s,color .2s}
@@ -127,7 +130,7 @@
 .to-top:hover{transform:translateY(-3px)}
 .to-top:focus-visible{outline:2px solid var(--or-pale);outline-offset:3px}
 .to-top.off{opacity:0;transform:translateY(12px);pointer-events:none}
-@media (prefers-reduced-motion:reduce){.cover,.sheet,.phone,.to-top,.pile-dos{transition:none}.volet.entre{animation:none}.cover:hover,.sheet:hover,.phone:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.fan,.cover,.sheet,.phone,.to-top,.pile-dos{transition:none}.volet.entre{animation:none}.fan:hover,.cover:hover,.sheet:hover,.phone:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -170,7 +173,7 @@
     <div class="wrap">
       <p class="eyebrow"><span class="sq">f7</span>Les Fous d'Étréchy · Goodies</p>
       <h1>Les goodies <em>du club</em></h1>
-      <p class="lead">Plaquette, feuille de partie, pendule, guides mémoire des ouvertures et des finales, 120 pièges dans les ouvertures, marque-page et calendrier 2027 : de petits objets des Fous d'Étréchy, à feuilleter, à imprimer et à partager avec celles et ceux qui ont envie de pousser leur premier pion.</p>
+      <p class="lead">Plaquette, feuille de partie, pendule, guides mémoire des ouvertures et des finales, 120 pièges dans les ouvertures, marque-page, calendrier 2027 et jeu de 52 cartes : de petits objets des Fous d'Étréchy, à feuilleter, à imprimer et à partager avec celles et ceux qui ont envie de pousser leur premier pion.</p>
       <nav class="g-som" aria-label="Les goodies de la page">
         <a href="#les-64-legendes"><b>1</b>La plaquette</a>
         <a href="#grille-de-notation"><b>2</b>La grille de notation</a>
@@ -178,6 +181,7 @@
         <a href="#guides-memoire"><b>4</b>Les guides mémoire</a>
         <a href="#marque-page"><b>5</b>Le marque-page 2027</a>
         <a href="#calendrier-2027"><b>6</b>Le calendrier 2027</a>
+        <a href="#jeu-52-ouvertures"><b>7</b>Le jeu de 52 cartes</a>
       </nav>
     </div>
   </section>
@@ -351,6 +355,25 @@
         </div>
       </article>
 
+      <article class="good" id="jeu-52-ouvertures">
+        <p class="bar">Le jeu de cartes<span>À imprimer</span></p>
+        <div class="corps">
+          <a class="fan" href="goodies/jeu-52-ouvertures.html" aria-label="Voir les 52 cartes du jeu">
+            <img src="assets/img/goodies-jeu-52-ouvertures.webp" width="1000" height="666" loading="lazy" decoding="async" alt="Le jeu en éventail : le dos aubergine et or, puis l'as de pique, le roi de cœur, la dame de carreau et le valet de trèfle, chacun avec son échiquier.">
+          </a>
+          <div>
+            <p class="num">Goodies n° 7</p>
+            <p class="k">Pour jouer et apprendre</p>
+            <h2>52 cartes, <em>52 ouvertures</em></h2>
+            <p>Un vrai jeu de cartes, sans joker. Chaque carte montre une ouverture ou une grande variante, avec son code ECO, sa position, ses premiers coups et son idée. La couleur donne la famille d'ouvertures&nbsp;; dans chaque couleur, l'as est la position la plus jouée et le 2 la plus rare.</p>
+            <p>On y joue comme d'habitude, à la bataille, au bridge, au poker ou à la belote, ou autrement&nbsp;: tirez une carte et jouez la partie à partir de la position, ou faites deviner l'ouverture en lisant ses coups.</p>
+            <div class="facts"><div><small>Format</small><b>63 × 88 mm</b></div><div><small>Cartes</small><b>52, sans joker</b></div><div><small>Planches</small><b>6 feuilles A4</b></div></div>
+            <div class="acts"><a class="plein" href="goodies/jeu-52-ouvertures.html">Voir les 52 cartes →</a><a href="assets/docs/jeu-52-ouvertures-planches-a4.pdf" target="_blank" rel="noopener">Planches A4</a><a href="assets/docs/jeu-52-ouvertures-imprimeur.pdf" download="Jeu-52-ouvertures-Les-Fous-d-Etrechy-imprimeur.pdf">PDF pour imprimeur</a><a href="assets/docs/jeu-52-ouvertures-notice.pdf" target="_blank" rel="noopener">Règles du jeu</a></div>
+            <p class="hint">Imprimez les planches en taille réelle (100&nbsp;%), en recto verso avec retournement sur le bord long, puis découpez le long des traits de coupe.</p>
+          </div>
+        </div>
+      </article>
+
 
 
     </div>
@@ -360,7 +383,7 @@
 
 <footer data-site="foot"></footer>
 <script src="agenda.txt"></script>
-<script src="assets/js/site.js?v=20"></script>
+<script src="assets/js/site.js?v=21"></script>
 <script src="assets/js/noel-commun.js?v=11"></script>
 <script>!function(){var t=[].slice.call(document.querySelectorAll('.porte [role="tab"]'));if(!t.length)return;
 function ouvre(o,f,a){t.forEach(function(x){var on=x===o,p=document.getElementById(x.getAttribute("aria-controls"));x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;p.hidden=!on;p.classList.toggle("entre",on&&a)});if(f)o.focus()}
