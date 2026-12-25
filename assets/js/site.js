@@ -24,6 +24,7 @@ var MENU = [
   ]],
   ["Infos pratiques", [
     ["g7", "À vous de jouer",       "Saison, lieu, séances et contact", "Lesfousdetrechy.html#rejoindre"],
+    ["?",  "FAQ",                   "Essais, matériel, âge, parking",   "Faq.html"],
     ["g8", "Agenda",                "Tous les samedis, 14 h – 18 h",    "Lesfousdetrechy.html#agenda"],
     ["h7", "Adhérer",               "Cotisation, bulletin, statuts",    "Tarifs.html"],
     ["d5", "Infos utiles",          "Sites, chaînes et boutiques d'échecs", "Infosutiles.html"],
@@ -197,7 +198,7 @@ var CLUB = {
       '<div class="sf-id"><span class="sn-logo" aria-hidden="true"></span><div><b>Les Fous d\'Étréchy</b><br>Club d\'échecs de loisirs · association loi 1901 · RNA : W911006533 · SIRET : 133 513 416 00015 · APE : 94.99Z · Étréchy (91580), Essonne</div></div>' +
       '<nav class="sf-links" aria-label="Liens utiles"><a href="index.html">Accueil</a><a href="' + CLUB.rejoindre + '">Nous rejoindre</a><a href="' + CLUB.agenda + '">Agenda</a><a href="Coursdusamedi.html">Cours du samedi</a>' +
       '<a href="Lesbasesdesechecs.html">Les bases des échecs</a><a href="Basedesouvertures.html">La base des ouvertures</a><a href="Materiel.html">Le local et le matériel</a>' +
-      '<a href="Infosutiles.html">Infos utiles</a><a href="Lesfousdetrechy.html#documents">Documents du club</a><a href="Lesfousdetrechy.html#mentions">Mentions légales</a><a href="' + CLUB.facebook + '" target="_blank" rel="noopener">Groupe Facebook ↗</a></nav>' +
+      '<a href="Infosutiles.html">Infos utiles</a><a href="Faq.html">FAQ</a><a href="Lesfousdetrechy.html#documents">Documents du club</a><a href="Lesfousdetrechy.html#mentions">Mentions légales</a><a href="' + CLUB.facebook + '" target="_blank" rel="noopener">Groupe Facebook ↗</a></nav>' +
       '<span class="sf-diag">a1 → h8 · la grande diagonale</span></div>';
   }
 
