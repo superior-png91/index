@@ -5,13 +5,13 @@
 <script src="assets/js/noel-dates.js?v=3"></script><!-- NOËL : période d'affichage (15/12/2026 → 6/01/2027) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Goodies du club · Les Fous d&#x27;Étréchy</title>
-<meta name="description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, les guides mémoire des ouvertures et des finales, les 120 pièges dans les ouvertures, les 1000 problèmes de tactique, le marque-page, le calendrier 2027 et le jeu de 52 cartes sur les ouvertures.">
+<meta name="description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy, à télécharger et à imprimer : guides, 1000 problèmes de tactique, jeu de cartes, pendule, calendrier 2027.">
 <link rel="canonical" href="https://lesfousdetrechy.fr/Goodies.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Les Fous d'Étréchy">
 <meta property="og:title" content="Goodies du club · Les Fous d&#x27;Étréchy">
-<meta property="og:description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy : la plaquette « Les 64 Légendes de l&#x27;Échiquier », la grille de notation du club, la pendule d&#x27;échecs pour téléphone, les guides mémoire des ouvertures et des finales, les 120 pièges dans les ouvertures, les 1000 problèmes de tactique, le marque-page, le calendrier 2027 et le jeu de 52 cartes sur les ouvertures.">
+<meta property="og:description" content="Les goodies du club d&#x27;échecs Les Fous d&#x27;Étréchy, à télécharger et à imprimer : guides, 1000 problèmes de tactique, jeu de cartes, pendule, calendrier 2027.">
 <meta property="og:url" content="https://lesfousdetrechy.fr/Goodies.html">
 <meta property="og:image" content="https://lesfousdetrechy.fr/assets/img/partage-club.jpg">
 <meta property="og:image:width" content="1200">
@@ -198,7 +198,7 @@ span.pile-dos{pointer-events:none}
         <p class="bar">La plaquette<span>À feuilleter</span></p>
         <div class="corps">
           <a class="cover" href="Plaquette64legendes.html" aria-label="Ouvrir la plaquette Les 64 Légendes de l'Échiquier">
-            <img src="assets/img/goodies-plaquette-couverture.webp" width="1276" height="722" loading="lazy" decoding="async" alt="Couverture de la plaquette « Les 64 Légendes de l\'Échiquier » : le titre à gauche, et à droite les portraits de douze champions, de Philidor à Magnus Carlsen.">
+            <img src="assets/img/goodies-plaquette-couverture.webp" width="1276" height="722" loading="lazy" decoding="async" alt="Couverture de la plaquette « Les 64 Légendes de l'Échiquier » : le titre à gauche, et à droite les portraits de douze champions, de Philidor à Magnus Carlsen.">
           </a>
           <div>
             <p class="num">Goodies n° 1</p>
@@ -314,7 +314,7 @@ span.pile-dos{pointer-events:none}
             <h2><em>120 pièges</em> dans les ouvertures</h2>
             <p>Vingt ouvertures et six pièges pour chacune d'elles, du premier mat oublié au sacrifice de maître international. Une fiche par ouverture, de la partie italienne aux débuts de flanc, où la difficulté monte du niveau novice au niveau maître international.</p>
             <p>Sur chaque diagramme, l'erreur vient d'être jouée : à vous de la punir. Chaque fiche se note sur 21 points, et le corrigé, vérifié avec le moteur Stockfish, donne la suite gagnante, le coup qu'il fallait jouer pour éviter le piège et la partie d'origine.</p>
-            <div class="facts"><div><small>Pages</small><b>33 pages A4</b></div><div><small>Pièges</small><b>120 · 20 fiches</b></div><div><small>Fichier</small><b>PDF · 2,6 Mo</b></div></div>
+            <div class="facts"><div><small>Pages</small><b>33 pages A4</b></div><div><small>Pièges</small><b>120 · 20 fiches</b></div><div><small>Fichier</small><b>PDF · 2,7 Mo</b></div></div>
             <div class="acts"><a class="plein" href="goodies/120-pieges-dans-les-ouvertures.html">Ouvrir le guide →</a><a href="assets/docs/120-pieges-dans-les-ouvertures.pdf" download="120-pieges-dans-les-ouvertures-Les-Fous-d-Etrechy.pdf">Télécharger le PDF</a></div>
             <p class="hint">À l'écran, les flèches rejouent la partie depuis le premier coup, un toucher agrandit le diagramme et « Voir la solution » mène au corrigé. Pour l'avoir sur papier, imprimez le PDF en taille réelle (100 %).</p>
           </div>
@@ -407,7 +407,7 @@ span.pile-dos{pointer-events:none}
 <script src="assets/js/site.js?v=22"></script>
 <script src="assets/js/noel-commun.js?v=11"></script>
 <script>!function(){var t=[].slice.call(document.querySelectorAll('.porte [role="tab"]'));if(!t.length)return;
-function ouvre(o,f,a){t.forEach(function(x){var on=x===o,p=document.getElementById(x.getAttribute("aria-controls"));x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;p.hidden=!on;p.classList.toggle("entre",on&&a)});if(f)o.focus()}
+function ouvre(o,f,a){t.forEach(function(x){var on=x===o,p=document.getElementById(x.getAttribute("aria-controls"));x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;p.hidden=!on;p.classList.toggle("entre",on&&a)});if(f)o.focus();if(a)try{history.replaceState(null,"","#"+o.getAttribute("aria-controls"))}catch(e){}}
 t.forEach(function(x,i){x.addEventListener("click",function(){ouvre(x,!1,!0)});x.addEventListener("keydown",function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(e.key==="Home")k=-i;if(e.key==="End")k=t.length-1-i;if(k===void 0)return;e.preventDefault();ouvre(t[(i+k+t.length)%t.length],!0,!0)})});
 [].forEach.call(document.querySelectorAll(".pile-dos"),function(b){b.addEventListener("click",function(){ouvre(document.getElementById(b.getAttribute("data-onglet")),!0,!0)})});
 function hash(){var h=location.hash.slice(1);if(!h)return;var o=t.filter(function(x){return x.getAttribute("aria-controls")===h})[0];if(!o)return;ouvre(o,!1,!1);v()}

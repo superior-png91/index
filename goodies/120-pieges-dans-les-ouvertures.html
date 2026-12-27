@@ -501,6 +501,9 @@ html { scroll-padding-top: 72px; }
 @media screen and (max-width: 360px) { .ctl button, .card.sol .ctl button, .ctl .zo, .card.sol .ctl .zo { width: 48px; } }
 @media screen and (max-width: 360px) { .lvl { font-size: 11px; letter-spacing: 0; gap: 6px; } .lvl .pips i { width: 6px; height: 6px; } }
 @media screen { :root { --c-gold-dark: #7C6142; } }
+/* Pages hors écran non calculées : ouverture plus rapide sur téléphone */
+@media screen { .page:not(.cover) { content-visibility: auto; contain-intrinsic-size: auto 210mm auto 297mm; } .bar select, .bar .btn { min-height: 44px; } }
+@media screen and (max-width: 700px) { .page:not(.cover) { contain-intrinsic-size: auto 100vw auto 3600px; } }
 </style>
 </head>
 <body>

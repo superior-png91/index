@@ -20,7 +20,7 @@
   --c-ivory: #F5EFE0; --c-ivory-dark: #EDE4D0; --c-ivory-light: #FBF6E9;
   --c-black: #1A1A1A; --c-black-soft: #2A2520;
   --c-bordeaux: #722F37; --c-bordeaux-dark: #4F1F25; --c-bordeaux-light: #A04A52;
-  --c-gold: #B8956A; --c-gold-dark: #8C6F4D; --c-gray: #6B6157; --c-line: #D8CDB8;
+  --c-gold: #B8956A; --c-gold-dark: #7F6341; --c-gray: #6B6157; --c-line: #D8CDB8;
   --c-aubergine: #3A1240;
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
@@ -36,7 +36,7 @@ b { font-weight: 700; }
 .bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 10px 20px; background: var(--c-black-soft); color: var(--c-ivory-light); font-size: 14px; }
 .bar strong { font-family: var(--font-serif); font-size: 18px; font-weight: 700; }
-.bar .back { color: var(--c-gold); text-decoration: none; font-weight: 600; }
+.bar .back { color: var(--c-gold); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin-left: -8px; white-space: nowrap; }
 .bar .btn { font: 600 13px var(--font-sans); color: var(--c-ivory-light); background: var(--c-bordeaux); border: 0; padding: 9px 16px; border-radius: 2px; cursor: pointer; }
 .bar .btn:hover { background: var(--c-bordeaux-light); }
 @media (max-width: 640px) { .bar strong { display: none; } }
@@ -440,6 +440,7 @@ html { scroll-padding-top: 72px; }
   .score { display: none; } .sf { margin-bottom: 22px; } .sf h3 { font-size: 20px; } .sf h3 span { font-size: 15px; } .sf li { font-size: 16px; line-height: 1.5; grid-template-columns: 52px 1fr; } .sf li a { font-size: 16px; padding: 4px 0; } .sf li span { padding: 4px 0; } .sf li i { font-size: 14px; }
   .trk li { font-size: 14px; grid-template-columns: 26px 1fr 40px auto; padding: 8px 0; } .trk .t { font-size: 17px; } .trk .k { font-size: 12px; } .rights { padding: 16px; margin-top: 18px; } .rights p { font-size: 15px; }
 }
+@media screen { .bar select, .bar .btn { min-height: 44px; } }
 @media print { .page.fiche, .page.solp { content-visibility: visible; } .book { zoom: 1 !important; } }
 /* Ajustements */
 body { font-variant-numeric: lining-nums; }
