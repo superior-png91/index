@@ -25,7 +25,7 @@ ACTUS_ECHECS = `
 
 =====================================================================
 
-07/12/2026 ; 31/12/2026 ; Vachier-Lagrave partage la victoire au Super Rapid de Londres ; Au Super Rapid du London Chess, Maxime Vachier-Lagrave termine à 9 points sur 10, à égalité avec Magnus Carlsen et Nihal Sarin. Le règlement ne prévoyant pas de départage, les trois joueurs se partagent la première place. ; https://www.europe-echecs.com/art/super-rapid-du-london-chess-2026-bilan-10178.html ; Europe Échecs
+15/12/2026 ; 14/01/2027 ; Tata Steel 2027 : Firouzja absent du tournoi de Wijk aan Zee ; Le tournoi Masters se tiendra à Wijk aan Zee du 16 au 31 janvier 2027. Alireza Firouzja ne jouera finalement pas et le nouveau champion du monde Javokhir Sindarov est lui aussi absent. Wesley So, Arjun Erigaisi et Parham Maghsoodloo les remplacent. ; https://www.europe-echecs.com/art/tata-steel-chess-2027-joueurs-10188.html ; Europe Échecs
 30/12/2026 ; 13/01/2027 ; Magnus Carlsen champion du monde de blitz pour la dixième fois ; À Istanbul, le Norvégien bat le Turc Ediz Gurel en finale (2,5 à 0,5) et conserve son titre. Chez les femmes, la Chinoise Zhu Jiner s'impose 3 à 1 face à l'Anglaise Bodhana Sivanandan, finaliste à 11 ans. ; https://www.europe-echecs.com/art/championnat-du-monde-de-blitz-2026-deuxieme-journee-10199.html ; Europe Échecs
 28/12/2026 ; 07/01/2027 ; Pranav Venkatesh, champion du monde de parties rapides à 20 ans ; L'Indien l'emporte à Istanbul avec 10 points sur 13, devant Magnus Carlsen. Maxime Vachier-Lagrave termine 11e avec 9 points et Marc'Andria Maurizzi 17e. La Chinoise Lei Tingjie remporte le titre féminin. ; https://www.europe-echecs.com/art/championnat-du-monde-rapide-2026-ronde-9-a-13-10197.html ; Europe Échecs
 
